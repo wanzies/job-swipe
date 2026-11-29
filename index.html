@@ -2860,7 +2860,7 @@ root.innerHTML=`<div class="tk">
     <label class="tg-sw"><span>Daily 8am digest<small>Overdue, today, tomorrow and urgent in one message</small></span><input type="checkbox" id="tgDg" role="switch"></label>
     <div class="tg-acts"><button type="button" data-tg="test">Send test message</button><button type="button" data-tg="sync">Sync now</button></div>
     <p class="tg-st" id="tgSt" aria-live="polite"></p>
-    <p class="tk-hint">Messages come from @Wanziebot_bot. Only open tasks are sent: title, due date and time, urgency, category and case ref. Notes stay on this device.</p>
+    <p class="tk-hint">Messages come from @Wanziebot_bot. Add, complete, delete or change a task in Telegram (/add, /done, /del, /priority) and it will show up here. /plan suggests the best times. Only open tasks are synced: title, due date and time, urgency, category and case ref. Notes stay on this device.</p>
    </div></details></div>
 </div>`;
 const toastEl=document.createElement("div");toastEl.className="tk-toast";toastEl.id="tkToast";toastEl.setAttribute("role","status");toastEl.setAttribute("aria-live","polite");document.body.appendChild(toastEl);
@@ -2949,7 +2949,8 @@ async function toggleNf(){if(typeof Notification==="undefined"){toast("This brow
 function nfCheck(){if(!nfOn())return;const today=ymd();let last="";try{last=localStorage.getItem(NS)||""}catch(e){}if(last===today)return;
  const act=T.filter(t=>!t.dn&&t.d),td=act.filter(t=>t.d===today).length,od=act.filter(isOd).length;if(!td&&!od)return;
  try{new Notification("Tasks",{body:(td?td+" due today":"")+(td&&od?" · ":"")+(od?od+" overdue":""),tag:"dash-tasks"});localStorage.setItem(NS,today)}catch(e){}}
-/* Telegram reminders: open tasks (no notes) go to the owner's Apps Script web app, which messages @Wanziebot_bot hourly.
+/* Telegram reminders + two-way task sync: open tasks (no notes) go to the owner's Apps Script web app, which messages @Wanziebot_bot hourly.
+   Pending Telegram /add /done /del /priority ops are pulled, merged into dash-tasks-v1, then the open list is pushed back.
    The URL is useless without the sync key; the key lives only in this browser (dash-tasks-tg-v1), never in the repo. */
 const TGK="dash-tasks-tg-v1",TGURL="https://script.google.com/macros/s/AKfycbzRpKMVLUDE2fPWlyEazS41EJQ4s9qm80xWV3msj6P05sqkN9cQ80YQRuYmnXMLsDGvSg/exec";
 let tg=(()=>{try{const o=JSON.parse(localStorage.getItem(TGK)||"null");if(o&&typeof o==="object")return{k:String(o.k||""),on:o.on!==false,dg:o.dg!==false,last:+o.last||0,err:String(o.err||"")}}catch(e){}return{k:"",on:true,dg:true,last:0,err:""}})();
@@ -2968,13 +2969,29 @@ function tgUI(){const $k=id=>document.getElementById(id),has=!!tg.k;if(!$k("tgS"
  if(!has){s.textContent="Not set up";st.className="tg-st";st.innerHTML="Paste the sync key once to turn on Telegram reminders on this device."}
  else if(tg.err){s.textContent="Needs attention";s.classList.add("bad");st.className="tg-st bad";st.innerHTML="<b>"+esc(tg.err)+"</b>"+(tg.last?" · last synced "+esc(tgAgo(tg.last)):"")}
  else{s.textContent=tg.on?"On":"Paused";if(tg.on)s.classList.add("ok");st.className="tg-st";st.innerHTML=tg.last?"<b>"+(tg.on?"On":"Paused")+"</b> · last synced "+esc(tgAgo(tg.last)):"<b>Not synced yet</b>"}
- const h=$k("tkHint");if(h)h.textContent=has&&tg.on?"Saved on this device. Telegram reminders send open tasks (no notes) to your own Google script. Export a backup now and then.":"Saved on this device only (not synced or uploaded). Export a backup now and then. Reminders show while this page is open."}
+ const h=$k("tkHint");if(h)h.textContent=has&&tg.on?"Saved on this device. Telegram can add and update tasks (/add, /done, /del, /priority); they appear here automatically. Notes stay on this device. Export a backup now and then.":"Saved on this device only (not synced or uploaded). Export a backup now and then. Reminders show while this page is open."}
 async function tgPost(body){const r=await fetch(TGURL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow"});const j=await r.json().catch(()=>null);if(!j)throw new Error("Reminder service didn't answer");return j}
 const tgErr=j=>j&&j.err==="auth"?"Sync key not accepted":(j&&j.err)||"Sync failed";
-async function tgSync(){if(!tg.k)return;if(tgBusy){tgAgain=true;return}tgBusy=true;clearTimeout(tgT);
- const tasks=T.filter(t=>!t.dn).map(t=>({id:t.id,t:t.t,d:t.d,tm:t.tm,u:t.u,g:t.g,act:t.act,rf:t.rf}));
- try{const j=await tgPost({a:"sync",k:tg.k,tasks,enabled:tg.on,digest:tg.dg});if(j.ok){tg.last=Date.now();tg.err=""}else tg.err=tgErr(j)}
- catch(e){tg.err=navigator.onLine===false?"Offline · will sync when back online":"Couldn't reach the reminder service"}
+function applyTgOps(ops){if(!Array.isArray(ops)||!ops.length)return{n:0,ids:[]};const ids=[];let n=0;
+ for(const op of ops){if(!op||!op.opId)continue;ids.push(op.opId);const kind=op.kind,id=op.id||(op.task&&op.task.id)||"";
+  if(kind==="add"&&op.task){const x=clean([op.task])[0];if(!x)continue;const ex=find(x.id);if(ex)continue;x.n=x.n||"";T.push(x);n++}
+  else if(kind==="done"){const x=find(id);if(x&&!x.dn){x.dn=+op.dn||Date.now();n++}}
+  else if(kind==="del"){const x=find(id);if(x){T=T.filter(y=>y!==x);if(ui.ed===id)ui.ed=null;n++}}
+  else if(kind==="upd"){const x=find(id);if(!x)continue;let ch=false;if([0,1,2].includes(op.u)&&x.u!==op.u){x.u=op.u;ch=true}
+   if(op.task){const p=clean([Object.assign({},x,op.task,{id:x.id,n:x.n,dn:x.dn,c:x.c})])[0];if(p){if(p.t!==x.t){x.t=p.t;ch=true}if(p.d!==x.d){x.d=p.d;ch=true}if(p.tm!==x.tm){x.tm=p.tm;ch=true}if(p.g!==x.g){x.g=p.g;ch=true}if(p.act!==x.act){x.act=p.act;ch=true}if(p.rf!==x.rf){x.rf=p.rf;ch=true}if(p.u!==x.u){x.u=p.u;ch=true}}}
+   if(ch)n++}}
+ return{n,ids}}
+async function tgSync(){if(!tg.k)return;if(tgBusy){tgAgain=true;return}tgBusy=true;clearTimeout(tgT);tgAgain=false;
+ try{
+  const pull=await tgPost({a:"pull",k:tg.k});
+  if(pull&&pull.ok&&Array.isArray(pull.ops)&&pull.ops.length){const{n,ids}=applyTgOps(pull.ops);
+   if(n){try{localStorage.setItem(KEY,JSON.stringify({v:1,tasks:T}))}catch(e){}if(!ui.ed)render();toast(n===1?"Updated from Telegram":n+" updates from Telegram")}
+   if(ids.length){try{await tgPost({a:"ack",k:tg.k,ids})}catch(x){}}}
+  else if(pull&&!pull.ok)tg.err=tgErr(pull);
+  const tasks=T.filter(t=>!t.dn).map(t=>({id:t.id,t:t.t,d:t.d,tm:t.tm,u:t.u,g:t.g,act:t.act,rf:t.rf}));
+  const j=await tgPost({a:"sync",k:tg.k,tasks,enabled:tg.on,digest:tg.dg});
+  if(j.ok){tg.last=Date.now();if(pull&&pull.ok)tg.err=""}else tg.err=tgErr(j);
+ }catch(e){tg.err=navigator.onLine===false?"Offline · will sync when back online":"Couldn't reach the reminder service"}
  tgBusy=false;tgSave();tgUI();if(tgAgain){tgAgain=false;tgQueue()}}
 function tgQueue(){if(!tg.k)return;clearTimeout(tgT);tgT=setTimeout(tgSync,1500)}
 root.querySelector("#tkTg").addEventListener("click",async e=>{const b=e.target.closest("[data-tg]");if(!b)return;const a=b.dataset.tg;
@@ -2990,8 +3007,8 @@ addEventListener("online",()=>{if(tg.k&&tg.err)tgSync()});
 addEventListener("storage",e=>{if(e.key===TGK){try{const o=JSON.parse(e.newValue||"null");if(o)tg=Object.assign(tg,o)}catch(x){}tgUI()}});
 setInterval(()=>{if(!document.hidden)tgUI()},60e3);
 addEventListener("storage",e=>{if(e.key===KEY&&!ui.ed){T=load();render()}if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!ui.ed){render();nfCheck();if(tg.k&&(tg.err||Date.now()-tg.last>18e5))tgQueue()}});
-setInterval(()=>{if(!ui.ed&&!document.hidden){render();nfCheck()}},60e3);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!ui.ed){render();nfCheck();if(tg.k)tgQueue()}});
+setInterval(()=>{if(!ui.ed&&!document.hidden){render();nfCheck();if(tg.k)tgQueue()}},60e3);
 T=load();if(T.length)save();render();nfUI();nfCheck();tgUI();if(tg.k)tgQueue();if(tgFromLink){const p=$("#tkTg");if(p)p.open=true;toast("Telegram reminders on")}
 return{render,add,get T(){return T}};
 })();
