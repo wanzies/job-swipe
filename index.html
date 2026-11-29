@@ -525,6 +525,42 @@ body[data-tab=world] #tabbar::before{background:linear-gradient(to right,rgba(26
 body[data-tab=world] #tabbar::after{background:linear-gradient(to left,rgba(26,8,51,.98),rgba(26,8,51,.65) 40%,transparent)}
 @media (min-width:900px){body[data-tab=now] #tabbar,body[data-tab=world] #tabbar{background:transparent}}
 
+/* ---------- Now · Your data / encrypted backups ---------- */
+#dataCard .bk-pill{font:700 10px var(--mono,ui-monospace,monospace);letter-spacing:.14em;padding:3px 8px;border-radius:999px;border:1px solid #33353b;color:#9a9ca2}
+#dataCard .bk-pill.ok{color:#0b0c0e;background:var(--amb,#ffc93c);border-color:transparent}
+#dataCard .bk-pill.bad{color:#fff;background:#d64545;border-color:transparent}
+#dataCard .bk-st{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:#c9c6bd}
+#dataCard .bk-st b{color:#f2efe6;font-weight:600}#dataCard .bk-st .er{color:#ff8a80;font-weight:600}
+#dataCard .bk-st span.dim{color:#8e9096}
+#dataCard .bk-form{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+#dataCard .bk-form[hidden],#dataCard [hidden]{display:none!important}
+#dataCard .bk-note{margin:0;font-size:12.5px;line-height:1.5;color:#9a9ca2}#dataCard .bk-note b{color:#f2efe6;font-weight:600}
+#dataCard .bk-in{width:100%;min-width:0;min-height:46px;padding:10px 13px;border-radius:12px;border:1px solid #2c2e34;background:#08090a;color:#f2efe6;font:inherit;font-size:16px;outline:none;transition:border-color .15s}
+#dataCard .bk-in:focus{border-color:var(--amb,#ffc93c)}#dataCard .bk-in::placeholder{color:#5e6066}
+#dataCard .bk-ck{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.4;color:#c9c6bd;cursor:pointer}
+#dataCard .bk-ck input{flex:0 0 auto;width:20px;height:20px;margin:0;accent-color:var(--amb,#ffc93c)}
+#dataCard .bk-acts{display:flex;flex-wrap:wrap;gap:8px}
+#dataCard .bk-b{flex:1 1 calc(50% - 4px);min-width:0;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid #2c2e34;background:#16181b;color:#f2efe6;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:manipulation;transition:background .15s,transform .1s}
+#dataCard .bk-b:active{transform:scale(.98)}#dataCard .bk-b:hover{background:#1e2024}
+#dataCard .bk-b.pri{background:var(--amb,#ffc93c);border-color:transparent;color:#111}
+#dataCard .bk-b:disabled{opacity:.42;cursor:default;transform:none}
+#dataCard .bk-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:0 0 10px;font-size:14.5px;font-weight:600;color:#f2efe6;cursor:pointer}
+#dataCard .bk-sw small{display:block;font-size:12px;font-weight:500;color:#8e9096;margin-top:2px;line-height:1.4}
+#dataCard .bk-sw input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:48px;height:29px;border-radius:999px;background:#2a2c31;position:relative;cursor:pointer;margin:0;transition:background .15s}
+#dataCard .bk-sw input::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+#dataCard .bk-sw input:checked{background:var(--amb,#ffc93c)}#dataCard .bk-sw input:checked::after{transform:translateX(19px)}
+#dataCard .bk-sw input:disabled{opacity:.4}
+#dataCard .bk-panel{margin-top:12px;padding:12px;border-radius:12px;background:#0b0c0e;border:1px solid #24262b;display:flex;flex-direction:column;gap:10px}
+#dataCard .bk-list{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto}
+#dataCard .bk-item{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid #2c2e34;background:#16181b;color:#f2efe6;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+#dataCard .bk-item small{color:#8e9096;font-size:12px;white-space:nowrap}
+#dataCard .bk-more{margin-top:12px;border-top:1px solid #24262b;padding-top:4px}
+#dataCard .bk-more>summary{list-style:none;cursor:pointer;min-height:42px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#9a9ca2}
+#dataCard .bk-more>summary::-webkit-details-marker{display:none}
+#dataCard .bk-more>summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+#dataCard .bk-more[open]>summary::before{transform:rotate(45deg)}
+#dataCard .bk-more .bk-note{margin-top:10px}
+#dataCard .bk-msg{margin:10px 0 0;font-size:12.5px;color:#c9c6bd;min-height:1em}#dataCard .bk-msg.er{color:#ff8a80}
 /* ---------- NOW · airport departures board ---------- */
 #now{--amb:#ffc93c;--ac:#ffb81c;--ac2:rgba(255,184,28,.13);--s1:#0e0f11;--s2:#16181b;--s3:#25282d;--bd:rgba(255,255,255,.06);--bd2:rgba(255,255,255,.11);--mu:#8e9096;--mu2:#5e6066;--tx:#f2efe6;
  background:#050506;color:var(--tx);--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--cond:"Barlow Condensed","Arial Narrow",Inter,sans-serif}
@@ -721,13 +757,35 @@ body[data-tab=world] #tabbar::after{background:linear-gradient(to left,rgba(26,8
  <div class="card w1 tap" onclick="go(2)"><div class="lbl">SPF bond</div><div class="big num" id="bondMini">--</div><div class="xs mu">days to Oct 2027</div><div class="bar" style="margin-top:10px"><i id="bondMiniBar"></i></div></div>
  <div class="card w4 tap" id="verseMini" onclick="go(2)"><div class="lbl"><span>Ayah of the day</span><span class="xs mu" id="verseMiniRef"></span></div><div class="qline" id="verseMiniT">…</div></div>
  <div class="w4 xs mu row" style="padding:2px 4px"><span class="num" id="nref"></span><button class="btn ghost sm" onclick="setSheet()">Sheet link</button></div>
- <div class="card w4" id="dataCard"><div class="lbl">Your data</div>
-  <div class="sm mu" style="margin-bottom:10px">Quran progress, Selawat and tasks stay on this device. Keep a backup so a browser reset cannot wipe them.</div>
-  <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-start">
-   <button type="button" class="btn sm" id="bakExp">Backup all my data</button>
-   <button type="button" class="btn sm" id="bakImp">Restore backup</button></div>
-  <input type="file" id="bakFile" accept="application/json,.json" hidden aria-label="Restore backup file">
-  <p class="xs mu" id="bakMsg" style="margin:8px 0 0" role="status"></p></div>
+ <div class="card w4" id="dataCard"><div class="lbl"><span>Your data · backups</span><span class="bk-pill" id="bkPill">SET UP</span></div>
+  <p class="bk-st" id="bkSt" role="status">Quran progress, Selawat and tasks live on this device. Set a backup passphrase so they are backed up, locked, automatically.</p>
+  <form class="bk-form" id="bkSet" autocomplete="off" hidden>
+   <p class="bk-note">Choose a backup passphrase. Your data is locked with it on this phone before anything leaves it, and it never leaves this device. <b>Without it no one, including you, can open the backups. Write it down somewhere safe.</b></p>
+   <input class="bk-in" type="password" id="bkP1" placeholder="Backup passphrase (10+ characters)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Backup passphrase">
+   <input class="bk-in" type="password" id="bkP2" placeholder="Type it again" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Confirm backup passphrase">
+   <label class="bk-ck"><input type="checkbox" id="bkShow"> Show passphrase</label>
+   <label class="bk-ck"><input type="checkbox" id="bkAck"> I've written it down. If I lose it, my backups can't be opened.</label>
+   <div class="bk-acts"><button type="submit" class="bk-b pri" id="bkSetGo">Save passphrase</button><button type="button" class="bk-b" id="bkSetX" hidden>Cancel</button></div>
+  </form>
+  <div id="bkMain">
+   <label class="bk-sw" id="bkSwRow"><span>Auto backup to Google<small>Encrypted here, then kept in your own Google account. One copy a day, last 30 days.</small></span><input type="checkbox" id="bkAuto" role="switch"></label>
+   <div class="bk-acts">
+    <button type="button" class="bk-b pri" id="bkNow">Back up now</button>
+    <button type="button" class="bk-b" id="bkFiles">Save to Files</button>
+    <button type="button" class="bk-b" id="bkFromG">Restore from Google</button>
+    <button type="button" class="bk-b" id="bakImp">Restore from file</button></div>
+  </div>
+  <div id="bkPanel" class="bk-panel" hidden></div>
+  <details class="bk-more" id="bkMore"><summary>More options</summary>
+   <div class="bk-acts">
+    <button type="button" class="bk-b" id="bkTest">Test my passphrase</button>
+    <button type="button" class="bk-b" id="bkChg">Change passphrase</button>
+    <button type="button" class="bk-b" id="bkForget">Forget key on this device</button>
+    <button type="button" class="bk-b" id="bakExp">Unencrypted copy</button></div>
+   <p class="bk-note">Every Sunday morning your Telegram bot also sends the latest locked backup, and /backup sends it any time. The passphrase is never stored or sent: this device keeps only a locked key it cannot export, so auto backup runs without asking again. On a new phone, restore with your passphrase.</p>
+  </details>
+  <input type="file" id="bakFile" accept="application/json,.json,.enc.json" hidden aria-label="Restore backup file">
+  <p class="bk-msg" id="bakMsg" role="status" aria-live="polite"></p></div>
 </div></section>
 
 <!-- ============ TASKS (to-do list; data in localStorage only, rendered by TASKS) ============ -->
@@ -848,6 +906,8 @@ const safeUrl=u=>/^https?:\/\//i.test(u||"")?esc(u):"#";
    dash-tasks-notified-v1   Last reminder day
    dash-tasks-tg-v1         Telegram reminders {k: sync key, on, dg, last}. Holds the sync key, so it is
                             deliberately NOT in USER_KEYS / data backups. Never commit a key.
+   dash-backup-v1           Encrypted-backup device state {on,last,store,err,h,lastFile}. Not in backups.
+   IndexedDB dash-backup-keys  Non-extractable backup key (from his passphrase). Never clear; never export.
    rest                     Rest check scores
    jobswipe-todo            Retro planner to-do
    jobswipe-gym-v1          Gym
@@ -866,18 +926,190 @@ function qRefN(r){const m=String(r||"").match(/^(\d+):(\d+)$/);return m?(+m[1])*
 function qEarlier(a,b){const na=qRefN(a&&a.ref),nb=qRefN(b&&b.ref);if(na!=null&&nb!=null)return na<nb;return(a&&a.page||0)<(b&&b.page||0)}
 function qReadPos(){let p=qValid(LS(QPOS_KEY));if(p)return p;for(const k of QPOS_OLD){const v=qValid(LS(k));if(v){LS(QPOS_KEY,v);return v}}return null}
 function qApplySeed(){if(LS(QSEED_KEY))return;const cur=qReadPos();if(!cur||qEarlier(cur,QSEED_POS))LS(QPOS_KEY,QSEED_POS);LS(QSEED_KEY,1)}
+/* ================= ENCRYPTED BACKUPS (Now → Your data) =================
+   Passphrase → PBKDF2-SHA256 (600,000 rounds, random 16-byte salt chosen when the passphrase is set) → 256-bit master
+   key, imported as a NON-EXTRACTABLE HKDF CryptoKey and kept in IndexedDB "dash-backup-keys" (record "main"), so auto
+   backup runs unattended and the passphrase is asked once per device. The passphrase itself is never stored or sent.
+   Each file: random 16-byte HKDF salt (fs) + random 12-byte IV → AES-GCM-256, header bound as additional data,
+   gzip before encrypting when the browser supports it. Plaintext inside = the same {app:"job-swipe-progress",data}
+   object the old unencrypted backup used, built from USER_KEYS (dash-tasks-tg-v1 / sync key is never included).
+   Ciphertext goes to his own Apps Script (same sync key + text/plain POST as Telegram reminders; Drive / script
+   storage, 30 days), to the iOS share sheet (Save to Files), and weekly to Telegram.
+   Restore writes ONLY the USER_KEYS present in the backup; every other key stays untouched.
+   Device state "dash-backup-v1" {on,last,store,err,h,lastFile} is not user data and is not in backups. */
+const BAK=(()=>{
+const SK="dash-backup-v1",TGK="dash-tasks-tg-v1",ITER=600000,INFO="job-swipe-backup v2",MINGAP=10*6e4,STALE=12*36e5,
+ URL_="https://script.google.com/macros/s/AKfycbzRpKMVLUDE2fPWlyEazS41EJQ4s9qm80xWV3msj6P05sqkN9cQ80YQRuYmnXMLsDGvSg/exec";
+const te=new TextEncoder(),tdc=new TextDecoder(),cs=crypto.subtle,$b=id=>document.getElementById(id);
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const ymdL=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const _set=Storage.prototype.setItem;
+const DEF={on:true,last:0,store:"",err:"",h:"",lastFile:0,n:0};
+let st=(()=>{try{const o=JSON.parse(localStorage.getItem(SK)||"null");if(o&&typeof o==="object")return Object.assign({},DEF,o)}catch(e){}return Object.assign({},DEF)})();
+function sv(){try{_set.call(localStorage,SK,JSON.stringify(st))}catch(e){}}
+function msg(t,bad){const el=$b("bakMsg");if(!el)return;el.textContent=t||"";el.classList.toggle("er",!!bad)}
+
+/* ---- IndexedDB: one record holding the non-extractable key ---- */
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("dash-backup-keys",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbDo(mode,fn){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("k",mode),q=fn(tx.objectStore("k"));tx.oncomplete=()=>{db.close();res(q&&q.result)};tx.onerror=tx.onabort=()=>{db.close();rej(tx.error)}})}
+let KEY,keyMem=false;
+async function devKey(){if(KEY!==undefined)return KEY;try{const r=await idbDo("readonly",s=>s.get("main"));KEY=r&&r.m&&r.salt?r:null}catch(e){KEY=null}return KEY}
+
+/* ---- crypto ---- */
+async function master(pass,salt,iter){
+ const pk=await cs.importKey("raw",te.encode(String(pass).normalize("NFC")),"PBKDF2",false,["deriveBits"]);
+ const bits=new Uint8Array(await cs.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:iter},pk,256));
+ try{return await cs.importKey("raw",bits,"HKDF",false,["deriveKey"])}finally{bits.fill(0)}}
+const fkey=(m,fs,use)=>cs.deriveKey({name:"HKDF",hash:"SHA-256",salt:fs,info:te.encode(INFO)},m,{name:"AES-GCM",length:256},false,[use]);
+const aad=h=>te.encode(["job-swipe-backup",2,h.iter,h.salt,h.fs,h.z||""].join("|"));
+async function gz(u,un){const s=new Blob([u]).stream().pipeThrough(un?new DecompressionStream("gzip"):new CompressionStream("gzip"));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function seal(k,plain){let u=te.encode(plain),z="";
+ if(typeof CompressionStream!=="undefined"){try{u=await gz(u);z="gzip"}catch(e){u=te.encode(plain)}}
+ const fs=rnd(16),iv=rnd(12),d=new Date();
+ const h={app:"job-swipe-backup",v:2,created:d.toISOString(),day:ymdL(d),kdf:"PBKDF2-SHA256",iter:k.iter,salt:k.salt,hkdf:"HKDF-SHA256",fs:b64(fs),alg:"AES-GCM-256",iv:b64(iv),z};
+ h.ct=b64(new Uint8Array(await cs.encrypt({name:"AES-GCM",iv,additionalData:aad(h)},await fkey(k.m,fs,"encrypt"),u)));return h}
+async function unseal(m,h){const pt=new Uint8Array(await cs.decrypt({name:"AES-GCM",iv:ub(h.iv),additionalData:aad(h)},await fkey(m,ub(h.fs),"decrypt"),ub(h.ct)));
+ return tdc.decode(h.z==="gzip"?await gz(pt,1):pt)}
+const isEnc=o=>!!(o&&o.app==="job-swipe-backup"&&o.v===2&&typeof o.ct==="string"&&typeof o.salt==="string"&&o.iter>=310000&&o.iter<=5e6);
+async function hsh(s){return b64(new Uint8Array(await cs.digest("SHA-256",te.encode(s)))).slice(0,22)}
+
+/* ---- passphrase ---- */
+async function setPass(p){const salt=rnd(16),m=await master(p,salt,ITER),fs=rnd(16),iv=rnd(12);
+ const chk={fs:b64(fs),iv:b64(iv),ct:b64(new Uint8Array(await cs.encrypt({name:"AES-GCM",iv},await fkey(m,fs,"encrypt"),te.encode("ok"))))};
+ const rec={m,salt:b64(salt),iter:ITER,set:Date.now(),chk};KEY=rec;keyMem=false;
+ try{await idbDo("readwrite",s=>s.put(rec,"main"));const back=await idbDo("readonly",s=>s.get("main"));if(!back||!back.m)throw 0}catch(e){keyMem=true}
+ st.h="";st.err="";sv()}
+async function checkPass(p){const k=await devKey();if(!k||!k.chk)return false;
+ try{const m=await master(p,ub(k.salt),k.iter);return tdc.decode(await cs.decrypt({name:"AES-GCM",iv:ub(k.chk.iv)},await fkey(m,ub(k.chk.fs),"decrypt"),ub(k.chk.ct)))==="ok"}catch(e){return false}}
+
+/* ---- build / upload ---- */
+function collect(){const data={};USER_KEYS.forEach(k=>{try{const s=localStorage.getItem(k);if(s!=null){try{data[k]=JSON.parse(s)}catch(e){data[k]=s}}}catch(e){}});
+ return{v:1,app:"job-swipe-progress",exported:new Date().toISOString(),data}}
+async function build(){const k=await devKey();if(!k)throw new Error("Set a backup passphrase first");const p=collect(),env=await seal(k,JSON.stringify(p));
+ return{env,json:JSON.stringify(env),name:"dashboard-backup-"+env.day+".enc.json",h:await hsh(JSON.stringify(p.data))}}
+const sKey=()=>{try{const o=JSON.parse(localStorage.getItem(TGK)||"null");return o&&o.k?String(o.k):""}catch(e){return""}};
+async function post(b){let r;try{r=await fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b),redirect:"follow"})}catch(e){throw new Error(navigator.onLine===false?"Offline · will back up when back online":"Couldn't reach your Google backup script")}
+ const j=await r.json().catch(()=>null);if(!j)throw new Error("Backup service didn't answer");if(!j.ok)throw new Error(j.err==="auth"?"Sync key not accepted":j.err||"Backup failed");return j}
+let busy=false,tmr=null;
+async function upload(force){
+ if(busy)return false;const k=sKey();
+ if(!k){if(force)throw new Error("Google backup needs the sync key on this device (Tasks → Telegram reminders). Save to Files still works.");return false}
+ if(!(await devKey())){if(force)throw new Error("Set a backup passphrase first");return false}
+ busy=true;try{const b=await build();if(!force&&b.h===st.h&&Date.now()-st.last<STALE)return false;
+  const j=await post({a:"bkSave",k,data:b.json});Object.assign(st,{last:Date.now(),store:j.store||"",err:"",h:b.h,n:j.n||0});return true}
+ catch(e){st.err=e.message||"Backup failed";if(force)throw e;return false}finally{busy=false;sv();ui()}}
+function dirty(){if(!st.on||tmr)return;const wait=Math.max(60e3,st.last+MINGAP-Date.now());tmr=setTimeout(()=>{tmr=null;upload(false)},wait)}
+function kick(){if(st.on&&(Date.now()-st.last>STALE||st.err)&&!tmr)tmr=setTimeout(()=>{tmr=null;upload(false)},4000)}
+/* Any write to a USER_KEYS key schedules a backup (throttled: first change + 60s, at most every 10 min). */
+try{Storage.prototype.setItem=function(k,v){_set.call(this,k,v);try{if(this===localStorage&&USER_KEYS.indexOf(k)>=0)dirty()}catch(e){}}}catch(e){}
+
+/* ---- restore ---- */
+function panel(html){const p=$b("bkPanel");if(!p)return null;if(html==null){p.hidden=true;p.innerHTML="";return p}p.hidden=false;p.innerHTML=html;return p}
+function askPass(note){return new Promise(res=>{const p=panel(`<form class="bk-form" style="margin:0" autocomplete="off"><p class="bk-note">${esc(note)}</p><input class="bk-in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Backup passphrase" aria-label="Backup passphrase"><div class="bk-acts"><button type="submit" class="bk-b pri">Unlock</button><button type="button" class="bk-b" data-x>Cancel</button></div></form>`);
+ const f=p.querySelector("form"),i=p.querySelector("input");setTimeout(()=>i.focus(),50);
+ f.addEventListener("submit",e=>{e.preventDefault();const v=i.value;i.value="";if(!v)return;res(v)});p.querySelector("[data-x]").addEventListener("click",()=>{panel(null);res(null)})})}
+async function decryptEnv(env){const k=await devKey();
+ if(k&&k.salt===env.salt&&k.iter===env.iter){try{return await unseal(k.m,env)}catch(e){}}
+ let note="Enter the backup passphrase that locked this file.";
+ for(;;){const p=await askPass(note);if(p==null)return null;panel(`<p class="bk-note">Unlocking…</p>`);
+  try{const m=await master(p,ub(env.salt),env.iter);return await unseal(m,env)}catch(e){note="That passphrase didn't unlock this backup. Check it and try again."}}}
+function summary(d){const out=[],q=d.qpos&&(d.qpos.ref||d.qpos.page&&("page "+d.qpos.page));if(q)out.push("Quran "+q);
+ if(d.dhikr!=null&&typeof d.dhikr!=="object")out.push("Selawat "+d.dhikr);
+ const t=d["dash-tasks-v1"],a=t&&(Array.isArray(t)?t:t.tasks);if(Array.isArray(a))out.push(a.length+" task"+(a.length===1?"":"s"));
+ const other=Object.keys(d).filter(k=>!["qpos","dhikr","dash-tasks-v1"].includes(k)).length;if(other)out.push(other+" other item"+(other===1?"":"s"));return out.join(" · ")}
+function apply(o,label){const data=o&&(o.data||o.progress||o);if(!data||typeof data!=="object")throw new Error("That file isn't a Daily backup");
+ const keys=USER_KEYS.filter(k=>k in data);if(!keys.length)throw new Error("That backup has no dashboard data in it");
+ if(!confirm(`Restore the backup from ${label}?\n\n${summary(data)}\n\nThis replaces those items on this device. Anything not in the backup stays as it is.`)){msg("Restore cancelled");panel(null);return false}
+ keys.forEach(k=>{try{_set.call(localStorage,k,JSON.stringify(data[k]))}catch(e){}});
+ st.h="";sv();msg("Restored. Reloading…");setTimeout(()=>location.reload(),300);return true}
+const whenOf=o=>{const t=o&&(o.exported||o.created);const d=t?new Date(t):null;return d&&!isNaN(d)?d.toLocaleString("en-SG",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}):"this file"};
+async function restoreObj(o){
+ if(isEnc(o)){const plain=await decryptEnv(o);if(plain==null){msg("Restore cancelled");return}panel(null);let p;try{p=JSON.parse(plain)}catch(e){throw new Error("Backup unlocked but its contents are damaged")}return apply(p,whenOf(o))}
+ if(o&&o.app==="job-swipe-backup")throw new Error("This backup's format isn't supported");
+ return apply(o,whenOf(o))}
+function restoreFile(f){if(!f)return;const r=new FileReader();
+ r.onload=async()=>{try{await restoreObj(JSON.parse(r.result))}catch(e){panel(null);msg(e&&e.message&&!/JSON/.test(e.message)?e.message:"That file isn't a Daily backup",1)}};
+ r.onerror=()=>msg("Couldn't read that file",1);r.readAsText(f)}
+const kb=n=>n<1024?n+" B":(n/1024).toFixed(n<10240?1:0)+" KB";
+async function fromGoogle(){const k=sKey();if(!k){msg("Restoring from Google needs the sync key on this device (Tasks → Telegram reminders).",1);return}
+ panel(`<p class="bk-note">Loading your backups…</p>`);
+ try{const j=await post({a:"bkList",k});const l=j.list||[];
+  if(!l.length){panel(`<p class="bk-note">No backups in Google yet.</p><div class="bk-acts"><button type="button" class="bk-b" data-x>Close</button></div>`).querySelector("[data-x]").onclick=()=>panel(null);return}
+  const p=panel(`<p class="bk-note">Pick a backup to restore (newest first).</p><div class="bk-list">${l.map(f=>{const d=new Date(f.day+"T12:00:00");return`<button type="button" class="bk-item" data-id="${esc(f.id)}"><span>${esc(d.toLocaleDateString("en-SG",{weekday:"short",day:"numeric",month:"short",year:"numeric"}))}</span><small>${esc(kb(f.size||0))} · ${f.store==="drive"?"Drive":"Google script"}</small></button>`}).join("")}</div><div class="bk-acts"><button type="button" class="bk-b" data-x>Cancel</button></div>`);
+  p.querySelector("[data-x]").onclick=()=>panel(null);
+  p.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",async()=>{panel(`<p class="bk-note">Downloading…</p>`);
+   try{const g=await post({a:"bkGet",k,id:b.dataset.id});await restoreObj(JSON.parse(g.data))}catch(e){panel(null);msg(e.message||"Couldn't restore that backup",1)}}))}
+ catch(e){panel(null);msg(e.message||"Couldn't load backups",1)}}
+
+/* ---- Save to Files (iOS share sheet), fallback download ---- */
+let pend=null;
+function download(b){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([b.json],{type:"application/json"}));a.download=b.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function saveFiles(btn){
+ try{const b=pend&&Date.now()-pend.t<6e4?pend:await build();pend=null;btn.textContent="Save to Files";
+  const f=new File([b.json],b.name,{type:"application/json"});
+  if(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){
+   try{await navigator.share({files:[f],title:b.name})}
+   catch(e){if(e&&e.name==="AbortError"){msg("Share cancelled");return}
+    if(e&&e.name==="NotAllowedError"){pend=Object.assign({t:Date.now()},b);btn.textContent="Tap again to share";msg("Ready. Tap again to open the share sheet.");return}throw e}
+   st.lastFile=Date.now();sv();ui();msg("In the share sheet, choose “Save to Files” → iCloud Drive.")}
+  else{download(b);st.lastFile=Date.now();sv();ui();msg("Downloaded "+b.name)}}
+ catch(e){msg(e.message||"Couldn't make the backup file",1)}}
+
+/* ---- UI ---- */
+const ago=ms=>{if(!ms)return"never";const m=Math.floor((Date.now()-ms)/6e4);if(m<1)return"just now";if(m<60)return m+" min ago";const d=new Date(ms),t=d.toLocaleTimeString("en-SG",{hour:"numeric",minute:"2-digit"});
+ if(ymdL(d)===ymdL())return"today, "+t;if(ymdL(d)===ymdL(new Date(Date.now()-864e5)))return"yesterday, "+t;return d.toLocaleDateString("en-SG",{weekday:"short",day:"numeric",month:"short"})+", "+t};
+let setOpen=false;
+async function ui(){const k=await devKey(),hasS=!!sKey(),pill=$b("bkPill"),s=$b("bkSt");if(!pill||!s)return;
+ const showSet=!k||setOpen;$b("bkSet").hidden=!showSet;$b("bkSetX").hidden=!k;
+ ["bkNow","bkFiles","bkTest","bkChg","bkForget"].forEach(id=>{const b=$b(id);if(b)b.disabled=!k});["bkSwRow","bkNow","bkFiles"].forEach(id=>$b(id).hidden=!k);$b("bkNow").disabled=!k||!hasS;
+ const au=$b("bkAuto");au.checked=!!(k&&hasS&&st.on);au.disabled=!k||!hasS;
+ pill.className="bk-pill";
+ if(!k){pill.textContent="SET UP";s.innerHTML="Quran progress, Selawat and tasks live on this device. <b>Set a backup passphrase</b> so they are locked and backed up automatically. Restoring an old backup works without it.";return}
+ const where=st.store==="drive"?"Google Drive":st.store==="script"?"your Google script":"Google";
+ let h="";
+ if(st.err&&st.on&&hasS){pill.textContent="CHECK";pill.classList.add("bad");h+=`<span class="er">${esc(st.err)}</span><br>`}
+ else if(hasS&&st.on){pill.textContent="ON";pill.classList.add("ok")}else pill.textContent=hasS?"PAUSED":"FILES ONLY";
+ h+=`Last backup: <b>${esc(ago(st.last))}</b>${st.last?` <span class="dim">· ${esc(where)}</span>`:""}`;
+ h+=`<br>Files copy: <b>${esc(ago(st.lastFile))}</b>`;
+ if(!hasS)h+=`<br><span class="dim">Google backup turns on once the Telegram sync key is on this device (Tasks → Telegram reminders).</span>`;
+ if(keyMem)h+=`<br><span class="er">This browser won't keep the key, so you'll be asked for the passphrase next time.</span>`;
+ s.innerHTML=h}
+function bind(){
+ const f=$b("bkSet");if(!f)return;
+ $b("bkShow").addEventListener("change",e=>{["bkP1","bkP2"].forEach(id=>$b(id).type=e.target.checked?"text":"password")});
+ f.addEventListener("submit",async e=>{e.preventDefault();const a=$b("bkP1").value,b=$b("bkP2").value;
+  if(a.length<10){msg("Use at least 10 characters. A short sentence is easiest to remember.",1);return}
+  if(a!==b){msg("The two passphrases don't match.",1);return}
+  if(!$b("bkAck").checked){msg("Tick the box to confirm you've written it down.",1);return}
+  if(KEY&&!confirm("Change the backup passphrase? New backups will use the new one. Older backups still need the old passphrase."))return;
+  const go=$b("bkSetGo");go.disabled=true;go.textContent="Saving…";
+  try{await setPass(a);["bkP1","bkP2"].forEach(id=>$b(id).value="");$b("bkAck").checked=false;$b("bkShow").checked=false;["bkP1","bkP2"].forEach(id=>$b(id).type="password");setOpen=false;await ui();
+   msg("Passphrase saved on this device.");if(sKey()){msg("Passphrase saved. Backing up…");try{await upload(true);msg("Passphrase saved and first backup done.")}catch(x){msg(x.message,1)}}}
+  catch(x){msg("Couldn't save the passphrase: "+(x.message||x),1)}finally{go.disabled=false;go.textContent="Save passphrase"}});
+ $b("bkSetX").addEventListener("click",()=>{setOpen=false;["bkP1","bkP2"].forEach(id=>$b(id).value="");ui();msg("")});
+ $b("bkAuto").addEventListener("change",e=>{st.on=e.target.checked;sv();ui();if(st.on){st.err="";kick()}msg(st.on?"Auto backup on":"Auto backup paused")});
+ $b("bkNow").addEventListener("click",async e=>{const b=e.currentTarget;b.disabled=true;msg("Backing up…");try{await upload(true);msg("Backed up to "+(st.store==="drive"?"Google Drive":"your Google script")+".")}catch(x){msg(x.message,1)}finally{b.disabled=false;ui()}});
+ $b("bkFiles").addEventListener("click",e=>saveFiles(e.currentTarget));
+ $b("bkFromG").addEventListener("click",fromGoogle);
+ $b("bakImp").addEventListener("click",()=>$b("bakFile").click());
+ $b("bakFile").addEventListener("change",e=>{const file=e.target.files[0];e.target.value="";restoreFile(file)});
+ $b("bkTest").addEventListener("click",async()=>{const p=await askPass("Type your backup passphrase to check you remember it.");if(p==null)return;panel(`<p class="bk-note">Checking…</p>`);const ok=await checkPass(p);panel(null);msg(ok?"Correct. That passphrase unlocks your backups.":"That's not the passphrase set on this device.",!ok)});
+ $b("bkChg").addEventListener("click",()=>{setOpen=true;ui();$b("bkP1").focus()});
+ $b("bkForget").addEventListener("click",async()=>{if(!confirm("Forget the backup key on this device? Auto backup stops until you enter a passphrase again. Existing backups are not deleted."))return;
+  try{await idbDo("readwrite",s=>s.delete("main"))}catch(e){}KEY=null;keyMem=false;ui();msg("Key removed from this device")});
+ $b("bakExp").addEventListener("click",()=>{if(!confirm("Download an UNENCRYPTED copy? Anyone who gets this file can read your tasks and notes. The locked backups are safer."))return;
+  const p=collect(),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:"application/json"}));a.download="daily-backup-"+ymdL()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);msg("Unencrypted copy downloaded")});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){ui();kick()}else if(tmr){clearTimeout(tmr);tmr=null;upload(false)}});
+ addEventListener("online",()=>{if(st.err)kick()});
+ addEventListener("storage",e=>{if(e.key===SK){try{st=Object.assign({},DEF,JSON.parse(e.newValue||"null")||{})}catch(x){}ui()}if(e.key===TGK)ui()});
+ setInterval(()=>{if(!document.hidden)ui()},60e3);
+ ui();kick()}
+return{bind,upload,build,restoreObj,restoreFile,setPass,checkPass,devKey,decryptEnv,unseal,master,collect,state:()=>st,ui,_ub:ub};
+})();
 function bakMsg(t){const el=document.getElementById("bakMsg");if(el)el.textContent=t||""}
-function bakExport(){const data={};USER_KEYS.forEach(k=>{try{const s=localStorage.getItem(k);if(s!=null)data[k]=JSON.parse(s)}catch(e){try{data[k]=localStorage.getItem(k)}catch(_){}}});
- const blob=new Blob([JSON.stringify({v:1,app:"job-swipe-progress",exported:new Date().toISOString(),data},null,2)],{type:"application/json"}),a=document.createElement("a");
- const d=new Date();a.href=URL.createObjectURL(blob);a.download="daily-backup-"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+".json";
- document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);bakMsg("Backup downloaded")}
-function bakImportFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),data=o&&(o.data||o.progress||o);if(!data||typeof data!=="object")throw 0;
-  if(!confirm("Replace Quran progress, Selawat, tasks and other saved data on this device with this backup?"))return;
-  USER_KEYS.forEach(k=>{if(!(k in data))return;try{localStorage.setItem(k,JSON.stringify(data[k]))}catch(e){}});location.reload()}catch(e){bakMsg("That file isn't a Daily backup")}};
- r.onerror=()=>bakMsg("Couldn't read that file");r.readAsText(f)}
-function bakBind(){const x=document.getElementById("bakExp"),i=document.getElementById("bakImp"),f=document.getElementById("bakFile");
- if(x)x.addEventListener("click",bakExport);if(i)i.addEventListener("click",()=>f&&f.click());if(f)f.addEventListener("change",e=>{const file=e.target.files[0];e.target.value="";bakImportFile(file)})}
-qAskPersist();qApplySeed();bakBind();
+qAskPersist();qApplySeed();BAK.bind();
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pad2=n=>String(n).padStart(2,"0");
 /* Singapore time helpers (UTC+8, independent of device time zone) */
