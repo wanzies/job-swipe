@@ -397,13 +397,13 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 /* tasks (localStorage only) */
 #tasks{padding-bottom:120px;min-width:0;max-width:100%;overflow-x:hidden}
 @supports (overflow-x:clip){#tasks{overflow-x:clip}}
-#tkRoot,.tk,#tkLs,#tkDn,.tk-add,.tk-bar,.tk-sum,.tk-sec,.tk-ft,.tk-cal,.tk-hd{min-width:0;max-width:100%}
+#tkRoot,.tk,#tkLs,#tkDn,.tk-add,.tk-bar,.tk-sum,.tk-sec,.tk-ft,.tk-cal,.tk-hd,.tk-call,.tk-call-add{min-width:0;max-width:100%}
 .tk{max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-.tk-tt,.tk-nt,.tk-rf,.tk-hint,.tk-empty,.tk-sum,.tk-cal-tt{overflow-wrap:anywhere;word-break:break-word}
+.tk-tt,.tk-nt,.tk-rf,.tk-hint,.tk-empty,.tk-sum,.tk-cal-tt,.tk-call-empty,.tk-sec-l{overflow-wrap:anywhere;word-break:break-word}
 .tk-rf{max-width:100%;white-space:normal}
 .tk-in,.tk-in[type=date],.tk-in[type=time],.tk-in[type=search],.tk-in[type=text]{max-width:100%;min-width:0;width:100%;box-sizing:border-box}
-.tk-it,.tk-bd,.tk-ed,.tk-ef,.tk-cal,.tk-pills{min-width:0;max-width:100%}
-.tk-ls,.tk-sec{overflow-x:clip}
+.tk-it,.tk-bd,.tk-ed,.tk-ef,.tk-cal,.tk-pills,.tk-call,.tk-call-ls{min-width:0;max-width:100%}
+.tk-ls,.tk-sec,.tk-call{overflow-x:clip}
 
 .tk-u0{--c:#f87171}.tk-u1{--c:#fbbf24}.tk-u2{--c:#7aa2ff}
 .tk-cal-work{--k:#818cf8}.tk-cal-personal{--k:#34d399}.tk-cal-family{--k:#fbbf24}
@@ -432,6 +432,19 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 .tk-cal-clear{font-size:13px;color:var(--mu2);padding:4px 0 6px}
 .tk-cal-need{font-size:12.5px;color:var(--mu);padding:6px 0 4px;line-height:1.4}
 .tk-cal-need a,.tk-cal-need button{border:0;background:none;padding:0;color:var(--ac);font:inherit;font-weight:600;cursor:pointer}
+
+/* To call — dedicated Cases to call queue (same dash-tasks-v1 store, category call) */
+.tk-call{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px 10px;display:flex;flex-direction:column;gap:8px}
+.tk-call-hd{display:flex;align-items:center;gap:8px;min-height:26px;min-width:0}
+.tk-call-hd h2{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.tk-call-n{font-size:12px;font-weight:700;background:var(--s3);border-radius:999px;padding:1px 8px;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.4}
+.tk-call-pill{margin-left:auto;font-size:11px;font-weight:700;color:#67e8f9;background:rgba(103,232,249,.12);border-radius:999px;padding:3px 8px;white-space:nowrap;flex:0 0 auto;max-width:100%}
+.tk-call-pill.tour{color:#fbbf24;background:rgba(251,191,36,.12)}
+.tk-call-add{display:flex;gap:8px;min-width:0;align-items:stretch}
+.tk-call-add .tk-in{flex:1 1 auto;width:auto;min-width:0;max-width:100%}
+.tk-call-add .tk-go{padding:0 14px;white-space:nowrap}
+.tk-call-empty{font-size:12.5px;color:var(--mu);padding:6px 2px 2px;line-height:1.4}
+.tk-sec-l{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:4px 2px 2px}
 
 /* Header + sync */
 .tk-hd{display:flex;align-items:center;gap:8px;min-width:0;padding:0 2px}
@@ -2881,6 +2894,13 @@ const refHTML=(g,v)=>`<div class="tk-refw"${g==="g"?" hidden":""}><label><span>C
 function syncForm(f){if(!f)return;const g=(f.querySelector('input[name="gA"]:checked,input[name="gE"]:checked')||{}).value||"g";const nm=f.id==="tkAdd"?"aA":"aE";const cur=(f.querySelector('input[name="'+nm+'"]:checked')||{}).value||"";const wrap=f.querySelector(".tk-acts");if(wrap){const tmp=document.createElement("div");tmp.innerHTML=actHTML(nm,g,cur);wrap.replaceWith(tmp.firstChild)}const rw=f.querySelector(".tk-refw");if(rw)rw.hidden=g==="g"}
 root.innerHTML=`<div class="tk">
  <div class="tk-cal" id="tkCal" aria-label="Today and tomorrow schedule"></div>
+ <section class="tk-call" id="tkCall" aria-label="To call">
+  <div class="tk-call-hd"><h2>To call</h2><span class="tk-call-n" id="tkCallN">0</span><span class="tk-call-pill" id="tkCallPill">2 statements/day</span></div>
+  <form class="tk-call-add" id="tkCallAdd" autocomplete="off" aria-label="Add a call">
+   <input class="tk-in" id="tkCallT" name="t" maxlength="200" placeholder="Who / case to call…" aria-label="Who or case to call" enterkeyhint="done"><button class="tk-go" type="submit">+ Add</button>
+  </form>
+  <div class="tk-call-ls" id="tkCallLs"></div>
+ </section>
  <div class="tk-hd" id="tkHd"></div>
  <form class="tk-add" id="tkAdd" autocomplete="off" aria-label="Add a task">
   <div class="tk-r1"><input class="tk-in" id="tkT" name="t" maxlength="200" placeholder="Add a task…" aria-label="Task title" enterkeyhint="done"><button class="tk-go" type="submit">Add</button></div>
@@ -2968,6 +2988,7 @@ function renderCal(){
    </div>`).join("")}</div>`
   }).join("")}
   ${need?`<p class="tk-cal-need">Link Telegram sync below to show Today &amp; Tomorrow from your work and personal calendars.</p>`:""}`;
+ renderCallPill();
 }
 async function calFetch(){if(!tg.k){renderCal();return}if(cal.loading)return;cal.loading=true;renderCal();
  try{const j=await tgPost({a:"getCal",k:tg.k});if(j&&j.ok){cal.updatedAt=j.updatedAt||new Date().toISOString();cal.events=Array.isArray(j.events)?j.events:[];cal.err="";calSave()}else cal.err=tgErr(j)}
@@ -2991,11 +3012,27 @@ function edt(t){return`<li class="tk-it tk-ed tk-u${t.u}" data-id="${t.id}"><for
  <div class="tk-qk" role="group" aria-label="Quick expiry dates"><button type="button" data-a="q" data-n="0">Today</button><button type="button" data-a="q" data-n="1">Tomorrow</button><button type="button" data-a="q" data-n="3">+3d</button></div>
  <input class="tk-in" name="n" maxlength="500" value="${esc(t.n)}" placeholder="Note (optional)" aria-label="Note">
  <div class="tk-ea"><button type="button" data-a="del">Delete</button><button type="button" data-a="cancel">Cancel</button><button type="submit" class="tk-go">Save</button></div></form></li>`}
+function tourToday(){const today=sgtYmd(new Date());return cal.events.some(ev=>onDay(ev,today)&&/\btour\b/i.test(String(ev.title||"")))}
+function renderCallPill(){
+ const n=T.filter(t=>!t.dn&&t.g==="call").length;
+ const badge=$("#tkCallN");if(badge)badge.textContent=n;
+ const pill=$("#tkCallPill");if(!pill)return;
+ const tour=tourToday();
+ pill.textContent=tour?"Tour day · off":"2 statements/day";
+ pill.classList.toggle("tour",tour);
+}
+function renderCall(){
+ renderCallPill();
+ const calls=T.filter(t=>!t.dn&&t.g==="call").sort(cmp);
+ const ls=$("#tkCallLs");if(!ls)return;
+ if(!calls.length)ls.innerHTML=`<div class="tk-call-empty">No calls queued — aim for 2 statements on non-Tour days</div>`;
+ else ls.innerHTML=`<ul class="tk-ls" aria-label="To call">${calls.map(t=>ui.ed===t.id?edt(t):itm(t)).join("")}</ul>`;
+}
 const emptyHTML=(T,act,isDone)=>`<div class="tk-empty">${IC.ok}<b>${!T.length?"Nothing to do":isDone?"No completed tasks":!act.length?"You're all caught up":"No tasks match"}</b><span>${!T.length?"Add your first task above. Urgent ones float to the top.":isDone?"Completed tasks will land here.":!act.length?"Finished tasks are in Done below.":"Try another filter or clear the search."}</span></div>`;
 function inFilt(t,f){if(f==="all")return true;if(f==="0")return t.u===0;if(f==="hsa")return t.g==="hsa";if(f==="ccrt")return t.g==="ccrt";if(f==="cases")return t.g==="rec"||t.g==="inv"||t.g==="call";if(f==="done")return true;return true}
 function render(){
- const fa=document.activeElement,fi=fa&&fa.closest?fa.closest("#tkLs .tk-it:not(.tk-ed)"):null,fk=fi?{id:fi.dataset.id,a:fa.dataset.a}:null;
- const old=new Map();if(!RM.matches&&root.offsetWidth&&!ui.first)$$("#tkLs .tk-it").forEach(e=>old.set(e.dataset.id,e.getBoundingClientRect().top));
+ const fa=document.activeElement,fi=fa&&fa.closest?fa.closest("#tkLs .tk-it:not(.tk-ed),#tkCallLs .tk-it:not(.tk-ed)"):null,fk=fi?{id:fi.dataset.id,a:fa.dataset.a}:null;
+ const old=new Map();if(!RM.matches&&root.offsetWidth&&!ui.first)$$("#tkLs .tk-it,#tkCallLs .tk-it").forEach(e=>old.set(e.dataset.id,e.getBoundingClientRect().top));
  const act=T.filter(t=>!t.dn).sort(cmp),dn=T.filter(t=>t.dn).sort((a,b)=>b.dn-a.dn);
  const c={all:act.length,0:act.filter(t=>t.u===0).length,hsa:act.filter(t=>t.g==="hsa").length,ccrt:act.filter(t=>t.g==="ccrt").length,cases:act.filter(t=>t.g==="rec"||t.g==="inv"||t.g==="call").length,done:dn.length,od:act.filter(isOd).length};
  const hd=$("#tkHd");
@@ -3006,16 +3043,18 @@ function render(){
  const find=$("#tkFind");if(find)find.hidden=!ui.find;
  const q=ui.q.trim().toLowerCase(),mt=t=>!q||(t.t+" "+t.n+" "+(t.rf||"")).toLowerCase().includes(q);
  const showDone=ui.f==="done";
- const vis=(showDone?dn:act).filter(t=>inFilt(t,ui.f)&&mt(t));
- if(!vis.length)$("#tkLs").innerHTML=emptyHTML(T,act,showDone);
- else $("#tkLs").innerHTML=`<ul class="tk-ls" aria-label="${showDone?"Done tasks":"Tasks"}">${vis.map(t=>ui.ed===t.id?edt(t):itm(t)).join("")}</ul>`;
+ const hideCallsInMain=ui.f==="all"&&!q;
+ const vis=(showDone?dn:act).filter(t=>inFilt(t,ui.f)&&mt(t)&&!(hideCallsInMain&&t.g==="call"));
+ renderCall();
+ if(!vis.length)$("#tkLs").innerHTML=hideCallsInMain?"":emptyHTML(T,act,showDone);
+ else $("#tkLs").innerHTML=`${hideCallsInMain?`<div class="tk-sec-l">Other tasks</div>`:""}<ul class="tk-ls" aria-label="${showDone?"Done tasks":hideCallsInMain?"Other tasks":"Tasks"}">${vis.map(t=>ui.ed===t.id?edt(t):itm(t)).join("")}</ul>`;
  const dv=showDone?[]:dn.filter(mt);
  $("#tkDn").innerHTML=dv.length?`<details class="tk-dn"${ui.dOpen?" open":""}><summary>Completed <b class="num">${dv.length}</b></summary><ul class="tk-ls" aria-label="Completed tasks">${dv.map(t=>itm(t)).join("")}</ul><button type="button" class="tk-clr" data-a="clr">Clear completed</button></details>`:"";
- if(old.size){const els=$$("#tkLs .tk-it"),mv=[];els.forEach(e=>{const p=old.get(e.dataset.id);if(p==null){e.classList.add("new");return}const dy=p-e.getBoundingClientRect().top;if(Math.abs(dy)>1){e.style.transition="none";e.style.transform=`translateY(${dy}px)`;mv.push(e)}});
+ if(old.size){const els=$$("#tkLs .tk-it,#tkCallLs .tk-it"),mv=[];els.forEach(e=>{const p=old.get(e.dataset.id);if(p==null){e.classList.add("new");return}const dy=p-e.getBoundingClientRect().top;if(Math.abs(dy)>1){e.style.transition="none";e.style.transform=`translateY(${dy}px)`;mv.push(e)}});
   if(mv.length){void root.offsetWidth;mv.forEach(e=>{e.style.transition=`transform ${DUR}ms ${EASE}`;e.style.transform="";setTimeout(()=>{e.style.transition=""},DUR+50)})}}
  ui.first=false;
  const add=$("#tkAdd");if(add){add.classList.toggle("open",ui.addOpen);const b=$("#tkMore");if(b)b.setAttribute("aria-expanded",String(ui.addOpen))}
- if(ui.fe){ui.fe=false;const i=$("#tkLs .tk-ed input[name=t]");if(i){i.focus();i.select()}}
+ if(ui.fe){ui.fe=false;const i=$("#tkCallLs .tk-ed input[name=t],#tkLs .tk-ed input[name=t]");if(i){i.focus();i.select()}}
  else if(fk){const b=root.querySelector(`.tk-it[data-id="${fk.id}"] [data-a="${fk.a}"]`);if(b)b.focus({preventScroll:true})}
 }
 const find=id=>T.find(t=>t.id===id);
@@ -3041,7 +3080,9 @@ root.addEventListener("change",e=>{const el=e.target;if(el&&(el.name==="gA"||el.
 root.addEventListener("toggle",e=>{const el=e.target;if(!el.classList)return;if(el.classList.contains("tk-dn"))ui.dOpen=el.open},true);
 root.addEventListener("keydown",e=>{if(e.key==="Escape"&&ui.ed){ui.ed=null;render();e.stopPropagation()}});
 root.addEventListener("submit",e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
- if(f.id==="tkAdd"){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
+ if(f.id==="tkCallAdd"){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
+  add({t:title,n:"",u:1,d:"",tm:"",g:"call",act:"",rf:""});f.reset();f.elements.t.focus()}
+ else if(f.id==="tkAdd"){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
   add({t:title,n:fd.get("n"),u:+fd.get("uA"),d:fd.get("d"),tm:fd.get("tm"),g:fd.get("gA"),act:fd.get("aA"),rf:fd.get("rf")});f.reset();f.elements.tm.disabled=true;syncForm(f);ui.addOpen=false;$("#tkAdd").classList.remove("open");const mb=$("#tkMore");if(mb)mb.setAttribute("aria-expanded","false");f.elements.t.focus()}
  else if(f.classList.contains("tk-ef")){const t=find(f.closest(".tk-it").dataset.id),title=String(fd.get("t")||"").trim();if(!t)return;if(!title){f.elements.t.focus();return}
   const o=clean([{t:title,n:fd.get("n"),u:+fd.get("uE"),d:fd.get("d"),tm:fd.get("tm"),g:fd.get("gE"),act:fd.get("aE"),rf:fd.get("rf")}])[0];t.t=o.t;t.n=o.n;t.u=o.u;t.d=o.d;t.tm=o.tm;t.g=o.g;t.act=o.act;t.rf=o.rf;ui.ed=null;save();render()}});
