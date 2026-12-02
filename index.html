@@ -511,6 +511,79 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 .tk-abs{font-size:11.5px;color:var(--mu2)}
 .tk-nt{font-size:12.5px;color:#aeb3c2;margin-top:5px;white-space:pre-wrap;word-break:break-word}
 .tk-it.dn{opacity:.72;border-left-color:var(--bd2)}.tk-it.dn .tk-tt{text-decoration:line-through;color:var(--mu)}
+/* Add to calendar: card button + bottom sheet (dash-cal-pref-v1 remembers Work/Personal per category) */
+.tk-ac{flex:0 0 44px;width:44px;min-height:44px;align-self:center;margin:0 0 0 2px;padding:0;border:1px solid transparent;background:none;color:var(--mu);border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tk-ac:hover,.tk-ac:focus-visible{background:var(--s3);color:var(--tx)}
+.tk-ac svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tk-ac.sch{flex:0 0 auto;width:auto;max-width:100px;padding:5px 9px;border-color:rgba(52,211,153,.28);background:rgba(52,211,153,.09);color:#6ee7b7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;text-align:center}
+.tk-ac.sch:hover{background:rgba(52,211,153,.16);color:#a7f3d0}
+.tk-ac.sch b{font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:-.01em}.tk-ac.sch small{font-size:11.5px;font-weight:700;color:var(--tx);opacity:.9;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tk-ac.busy{color:var(--ac)}.tk-ac.busy svg{animation:tkpulse 1.4s ease-in-out infinite}
+@keyframes tkpulse{50%{opacity:.35}}
+.pl-ov{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,4,8,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}
+.pl-ov.on{opacity:1}.pl-ov[hidden]{display:none}
+.pl-sh{width:100%;max-width:560px;max-height:min(92vh,92dvh);display:flex;flex-direction:column;background:#111319;border:1px solid var(--bd2);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.55);transform:translateY(24px);transition:transform .25s var(--ease);color:var(--tx)}
+.pl-ov.on .pl-sh{transform:none}
+@media (min-width:700px){.pl-ov{align-items:center}.pl-sh{border-radius:22px;border-bottom:1px solid var(--bd2);max-height:86vh}}
+.pl-grab{width:38px;height:4px;border-radius:4px;background:var(--bd2);margin:8px auto 0;flex:0 0 auto}
+.pl-hd{display:flex;align-items:flex-start;gap:10px;padding:10px 14px 10px 18px;flex:0 0 auto}
+.pl-hd .pl-k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:2px 0 3px}
+.pl-hd h3{margin:0;font-size:17px;line-height:1.3;font-weight:700;letter-spacing:-.015em;overflow-wrap:anywhere}
+.pl-x{flex:0 0 44px;width:44px;height:44px;margin:-4px -4px 0 auto;border:0;background:none;color:var(--mu);border-radius:12px;display:grid;place-items:center;cursor:pointer;font-size:24px;line-height:1}
+.pl-x:hover{background:var(--s3);color:var(--tx)}
+.pl-bd{overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 14px;display:flex;flex-direction:column;gap:12px;min-height:0;flex:1 1 auto}
+.pl-tg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--s2);border:1px solid var(--bd);border-radius:14px;flex:0 0 auto}
+.pl-tg button{min-height:44px;border:0;border-radius:11px;background:none;color:var(--mu);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,color .15s}
+.pl-tg button i{width:8px;height:8px;border-radius:50%;background:var(--k)}
+.pl-tg button[aria-checked=true]{background:color-mix(in srgb,var(--k) 18%,#1a1d25);color:var(--tx);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 45%,transparent)}
+.pl-tg button:disabled{cursor:default}
+.pl-note{font-size:12.5px;color:var(--mu);line-height:1.45;margin:0 2px}
+.pl-pri{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--ac);color:#04201c;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:filter .15s,transform .1s}
+.pl-pri:hover{filter:brightness(1.07)}.pl-pri:active{transform:scale(.985)}
+.pl-pri:disabled{background:var(--s3);color:var(--mu);cursor:default;filter:none;transform:none}
+.pl-sec{min-height:44px;border:1px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font:inherit;font-weight:650;font-size:14px;padding:0 16px;cursor:pointer}
+.pl-st{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mu);padding:2px 2px}
+.pl-dot{width:9px;height:9px;border-radius:50%;background:var(--ac);animation:tkpulse 1.2s ease-in-out infinite;flex:0 0 auto}
+.pl-pri .pl-dot{background:currentColor}
+.pl-sk{flex:0 0 auto;height:126px;border-radius:16px;border:1px solid var(--bd);background:linear-gradient(100deg,var(--s1) 30%,#1d2029 50%,var(--s1) 70%);background-size:300% 100%;animation:plsh 1.4s linear infinite}
+.pl-sk+.pl-sk{opacity:.75}.pl-sk+.pl-sk+.pl-sk{opacity:.5}
+@keyframes plsh{from{background-position:100% 0}to{background-position:0 0}}
+.pl-ops{display:flex;flex-direction:column;gap:10px}
+.pl-op{--k:#94a3b8;position:relative;width:100%;text-align:left;font:inherit;color:inherit;background:var(--s1);border:1.5px solid var(--bd2);border-radius:16px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:9px;transition:border-color .15s,box-shadow .15s,background .15s}
+.pl-op.r1{--k:#34d399}.pl-op.r2{--k:#60a5fa}.pl-op.r3{--k:#94a3b8}
+.pl-op:hover{border-color:color-mix(in srgb,var(--k) 55%,transparent)}
+.pl-op[aria-checked=true]{border-color:var(--k);background:color-mix(in srgb,var(--k) 8%,var(--s1));box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 22%,transparent)}
+.pl-op[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.pl-top{display:flex;align-items:flex-start;gap:10px}
+.pl-rk{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.02em;color:#0b0c10;background:var(--k);border-radius:999px;padding:3px 9px;margin-top:4px;white-space:nowrap}
+.pl-when{flex:1;min-width:0}
+.pl-day{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.pl-tm{font-size:15px;font-weight:700;color:var(--tx);opacity:.88;font-variant-numeric:tabular-nums;margin-top:1px}
+.pl-rad{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid var(--mu2);margin-top:4px;display:grid;place-items:center}
+.pl-op[aria-checked=true] .pl-rad{border-color:var(--k);background:var(--k)}
+.pl-op[aria-checked=true] .pl-rad::after{content:"";width:8px;height:8px;border-radius:50%;background:#0b0c10}
+.pl-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pl-pl{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--s3);color:var(--tx);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pl-pl.in{background:rgba(45,212,191,.13);color:#5eead4}.pl-pl.out{background:rgba(251,146,60,.14);color:#fdba74}
+.pl-pl.ok{background:rgba(52,211,153,.12);color:#6ee7b7}.pl-pl.late{background:rgba(248,113,113,.13);color:#fca5a5}
+.pl-ln{font-size:13px;line-height:1.4;color:#c9cdd8;display:flex;gap:8px}.pl-ln b{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);width:68px;padding-top:2px}
+.pl-ln.tr span{color:var(--mu)}
+.pl-mv{font-size:12.5px;line-height:1.4;font-weight:600;color:#fcd34d;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.28);border-radius:10px;padding:7px 10px}
+.pl-mv.bad{color:#fca5a5;background:rgba(248,113,113,.10);border-color:rgba(248,113,113,.3)}
+.pl-tl{position:relative;height:14px;border-radius:5px;background:var(--s3);overflow:hidden}
+.pl-tl i{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.16)}
+.pl-tl i.w{background:rgba(129,140,248,.42)}.pl-tl i.p{background:rgba(52,211,153,.3)}.pl-tl i.f{background:rgba(251,191,36,.34)}
+.pl-tl i.me{top:-1px;bottom:-1px;background:var(--k);border-radius:3px;box-shadow:0 0 0 1.5px #0b0c10;z-index:1}
+.pl-tx{display:flex;justify-content:space-between;font-size:10px;color:var(--mu2);font-variant-numeric:tabular-nums;margin-top:3px}
+.pl-err{font-size:13.5px;line-height:1.45;color:#fecaca;background:rgba(248,113,113,.10);border:1px solid rgba(248,113,113,.3);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pl-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 10px 8px}
+.pl-done .pl-ok{width:58px;height:58px;border-radius:50%;background:rgba(52,211,153,.14);display:grid;place-items:center;margin-bottom:6px}
+.pl-done .pl-ok svg{width:30px;height:30px;stroke:#34d399;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pl-done b{font-size:18px;letter-spacing:-.015em}.pl-done p{margin:0;font-size:14px;color:#c9cdd8;line-height:1.45}
+.pl-ft{flex:0 0 auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);background:#111319;border-radius:0 0 22px 22px}
+.pl-ft[hidden]{display:none}
+@media (max-width:699px){.pl-ft{border-radius:0}}
+@media (prefers-reduced-motion:reduce){.pl-ov,.pl-sh{transition:none}.pl-sk,.pl-dot,.tk-ac.busy svg{animation:none}}
 .tk-ed{display:block;padding:12px;border-color:var(--bd2);border-left-color:var(--c)}.tk-ef{display:flex;flex-direction:column;gap:10px}
 .tk-ea{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .tk-ea button[data-a=cancel],.tk-ea button[data-a=del]{border:1px solid var(--bd2);background:var(--s2);color:var(--tx);border-radius:12px;padding:0 16px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
@@ -2863,6 +2936,7 @@ const IC={
  ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>',
  sr:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
  sy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0112.8-5.3M19.5 12a7.5 7.5 0 01-12.8 5.3"/><path d="M17 3.8V6.5h-2.7M7 20.2V17.5h2.7"/></svg>',
+ cp:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg>',
  rf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0112.8-5.3"/><path d="M17 3.8V6.5h-2.7"/><path d="M19.5 12a7.5 7.5 0 01-12.8 5.3"/><path d="M7 20.2V17.5h2.7"/></svg>'
 };
 const loadView=()=>{try{return localStorage.getItem(VK)==="list"?"list":"cat"}catch(e){return"cat"}};
@@ -2878,7 +2952,9 @@ const dueMs=t=>t.d?new Date(t.d+"T"+(t.tm||"23:59:59")).getTime():Infinity;
 const isOd=t=>!t.dn&&!!t.d&&dueMs(t)<Date.now();
 const normG=x=>{const k=String(x==null?"g":x).toLowerCase();return CIDS.includes(k)?k:(GALIAS[k]||"g")};
 const normAct=(g,a)=>{const opts=ACTS[g];if(!opts)return"";const k=String(a||"").toLowerCase();return opts.includes(k)?k:opts[0]};
-function clean(a){return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==="string"&&x.t.trim()).map(x=>{const d=/^\d{4}-\d{2}-\d{2}$/.test(x.d||"")?x.d:"",g=normG(x.g??x.cat??x.category);return{id:String(x.id||uid()),t:x.t.trim().slice(0,200),n:String(x.n||"").slice(0,500),u:[0,1,2].includes(x.u)?x.u:1,d,tm:d&&/^\d{2}:\d{2}$/.test(x.tm||"")?x.tm:"",c:+x.c||Date.now(),dn:+x.dn||0,g,act:normAct(g,x.act??x.action),rf:String(x.rf??x.ref??"").trim().slice(0,40)}})}
+function clean(a){return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==="string"&&x.t.trim()).map(x=>{const d=/^\d{4}-\d{2}-\d{2}$/.test(x.d||"")?x.d:"",g=normG(x.g??x.cat??x.category);return{id:String(x.id||uid()),t:x.t.trim().slice(0,200),n:String(x.n||"").slice(0,500),u:[0,1,2].includes(x.u)?x.u:1,d,tm:d&&/^\d{2}:\d{2}$/.test(x.tm||"")?x.tm:"",c:+x.c||Date.now(),dn:+x.dn||0,g,act:normAct(g,x.act??x.action),rf:String(x.rf??x.ref??"").trim().slice(0,40),...schedF(x)}})}
+/* Add to calendar fields (optional; kept through load, import and Telegram merges) */
+function schedF(x){const o={},sa=String(x.scheduledAt||"");if(sa&&!isNaN(Date.parse(sa)))o.scheduledAt=sa.slice(0,40);if(x.calCal==="work"||x.calCal==="personal")o.calCal=x.calCal;return o}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||"null");return clean(o&&(Array.isArray(o)?o:o.tasks))}catch(e){return[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,tasks:T}))}catch(e){toast("Couldn't save: browser storage is full or blocked")}tgQueue()}
 function saveView(){try{localStorage.setItem(VK,ui.vw)}catch(e){}}
@@ -3001,7 +3077,10 @@ function itm(t){const r=rel(t),dn=!!t.dn,od=isOd(t);
  <button type="button" class="tk-ck" role="checkbox" aria-checked="${dn}" data-a="ck" aria-label="${dn?"Mark not done":"Mark done"}: ${esc(t.t)}"><i>${IC.ck}</i></button>
  <button type="button" class="tk-bd" data-a="edit" aria-label="${dn?"View":"Edit"} task: ${esc(t.t)}"><div class="tk-tt">${esc(t.t)}</div>
   <div class="tk-meta">${catMark(t)}${t.rf?`<span class="tk-rf">${esc(t.rf)}</span>`:""}${dn?`<span class="tk-due">Done ${fmtD(ymd(new Date(t.dn)))}</span>`:(r?`<span class="tk-due ${r.k}">${r.k==="od"?IC.al:""}${r.x}</span>`:"")}</div>
-  ${t.n?`<div class="tk-nt">${esc(t.n)}</div>`:""}</button></li>`}
+  ${t.n?`<div class="tk-nt">${esc(t.n)}</div>`:""}</button>${dn?"":acBtn(t)}</li>`}
+function schedLbl(iso){const d=new Date(iso);if(isNaN(d))return null;const day=new Intl.DateTimeFormat("en-SG",{timeZone:"Asia/Singapore",weekday:"short",day:"numeric",month:"short"}).format(d).replace(",","");const tm=fmtHM(d).replace(":00","").replace(" ","").toLowerCase();return{day,tm}}
+function acBtn(t){const busy=PL.busy(t.id);if(t.scheduledAt){const l=schedLbl(t.scheduledAt);if(l){const wd=l.day.split(" ")[0],dm=l.day.split(" ").slice(1).join(" ");return`<button type="button" class="tk-ac sch" data-a="addcal" aria-label="Scheduled ${esc(l.day)} ${esc(l.tm)}${t.calCal?" on "+(t.calCal==="work"?"Work":"Personal")+" calendar":""}. Reschedule: ${esc(t.t)}" title="Reschedule"><b>📅 ${esc(wd)} ${esc(dm)}</b><small>${esc(l.tm)}</small></button>`}}
+ return`<button type="button" class="tk-ac${busy?" busy":""}" data-a="addcal" aria-label="Add to calendar: ${esc(t.t)}" title="Add to calendar">${IC.cp}</button>`}
 function edt(t){return`<li class="tk-it tk-ed tk-u${t.u}" data-id="${t.id}"><form class="tk-ef" autocomplete="off" aria-label="Edit task">
  <input class="tk-in" name="t" maxlength="200" value="${esc(t.t)}" aria-label="Task title">
  ${seg("uE",t.u,"Urgency")}
@@ -3065,6 +3144,7 @@ function setDone(t,v){t.dn=v?Date.now():0;save();render();if(v)toast("Marked don
 root.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!root.contains(b))return;const a=b.dataset.a,li=b.closest(".tk-it"),t=li?find(li.dataset.id):null;
  if(a==="ck"&&t)setDone(t,!t.dn);
  else if(a==="edit"&&t){ui.ed=t.id;ui.fe=true;render()}
+ else if(a==="addcal"&&t)PL.open(t,b)
  else if(a==="cancel"){ui.ed=null;render()}
  else if(a==="del"&&t){if(ui.ed===t.id)ui.ed=null;del(t)}
  else if(a==="f"){ui.f=b.dataset.f;if(ui.f!=="done")ui.dOpen=false;render()}
@@ -3090,6 +3170,110 @@ function exportJ(){const b=new Blob([JSON.stringify({v:1,exported:new Date().toI
 $("#tkFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const o=JSON.parse(r.result),a=clean(Array.isArray(o)?o:o.tasks);if(!a.length)throw 0;const m=new Map(T.map(t=>[t.id,t]));a.forEach(t=>m.set(t.id,t));T=[...m.values()];save();render();toast("Imported "+a.length+" task"+(a.length>1?"s":""))}catch(x){toast("That file isn't a task backup")}};
  r.onerror=()=>toast("Couldn't read that file");r.readAsText(f)});
+/* ---- Add to calendar: planTask → poll getProposal → approvePlan → poll until booked. Nothing goes to Telegram.
+   New key dash-cal-pref-v1 remembers Work/Personal per category. Task keeps scheduledAt + calCal in dash-tasks-v1. ---- */
+const PL=(()=>{
+const PK="dash-cal-pref-v1",POLL=4000,MAXW=180e3;
+const WORKG={hsa:1,ccrt:1,rec:1,inv:1,call:1};
+const jobs={};/* taskId -> {pid,phase,opts,sel,cal,msg,summary,started,tm} */
+let cur=null,lastFocus=null;
+const ov=document.createElement("div");ov.className="pl-ov";ov.hidden=true;
+ov.innerHTML=`<div class="pl-sh" role="dialog" aria-modal="true" aria-labelledby="plTitle"><div class="pl-grab" aria-hidden="true"></div>
+ <div class="pl-hd"><div style="min-width:0;flex:1"><p class="pl-k">Add to calendar</p><h3 id="plTitle"></h3></div><button type="button" class="pl-x" data-p="close" aria-label="Close">×</button></div>
+ <div class="pl-bd" id="plBd"></div><div class="pl-ft" id="plFt"></div></div>`;
+document.body.appendChild(ov);
+const sh=ov.querySelector(".pl-sh"),bd=ov.querySelector("#plBd"),ft=ov.querySelector("#plFt");
+const prefs=()=>{try{const o=JSON.parse(localStorage.getItem(PK)||"null");return o&&typeof o==="object"?o:{}}catch(e){return{}}};
+function prefFor(g){const p=prefs()[g];return p==="work"||p==="personal"?p:(WORKG[g]?"work":"personal")}
+function savePref(g,c){const o=prefs();o[g]=c;try{localStorage.setItem(PK,JSON.stringify(o))}catch(e){}}
+const calName=c=>c==="work"?"Work":"Personal";
+const sgtMin=d=>((Math.floor(d.getTime()/6e4)+480)%1440+1440)%1440;
+const dayFmt=d=>new Intl.DateTimeFormat("en-SG",{timeZone:"Asia/Singapore",weekday:"short",day:"numeric",month:"short"}).format(d).replace(",","");
+function when(o){const s=new Date(o.start),e=new Date(o.end||o.start);if(isNaN(s))return{day:"Time TBC",tm:""};
+ let a=fmtHM(s),b=isNaN(e)?"":fmtHM(e);const am=a.slice(-2),bm=b.slice(-2);const tm=b&&b!==a?(am===bm?a.replace(/ (AM|PM)$/,""):a)+" – "+b:a;return{day:dayFmt(s),tm}}
+function mvTime(x){if(!x)return"";if(typeof x==="string"){const d=new Date(x);return isNaN(d)?x:dayFmt(d).split(" ")[0]+" "+fmtHM(d)}if(x.start){const d=new Date(x.start);if(!isNaN(d))return dayFmt(d).split(" ")[0]+" "+fmtHM(d)}return""}
+const isTourMv=m=>/tour/i.test(String((m&&(m.title||m.eventTitle))||""));
+function timeline(o){const s=new Date(o.start),e=new Date(o.end||o.start);if(isNaN(s))return"";
+ const day=sgtYmd(s),A=480,B=1080,pc=m=>Math.max(0,Math.min(100,(m-A)/(B-A)*100));
+ const blocks=cal.events.filter(ev=>onDay(ev,day)).map(ev=>{const sp=evSpan(ev);if(!sp||sp.allDay)return"";const a=sp.a<day?0:sgtMin(sp.s),b=sp.b>day?1440:sgtMin(sp.e);if(b<=A||a>=B)return"";const k=ev.cal==="work"?"w":ev.cal==="family"?"f":"p";return`<i class="${k}" style="left:${pc(a)}%;width:${Math.max(.8,pc(b)-pc(a))}%" title="${esc(ev.title||"Busy")}"></i>`}).join("");
+ const ms=sgtMin(s),me=isNaN(e)?ms+30:Math.max(ms+15,sgtMin(e)<ms?1440:sgtMin(e));
+ return`<div><div class="pl-tl" aria-hidden="true">${blocks}<i class="me" style="left:${pc(ms)}%;width:${Math.max(2,pc(me)-pc(ms))}%"></i></div><div class="pl-tx" aria-hidden="true"><span>8am</span><span>10</span><span>12pm</span><span>2</span><span>4</span><span>6pm</span></div></div>`}
+function optHTML(o,i,j){const r=+o.rank||i+1,w=when(o),sel=j.sel===r,moves=Array.isArray(o.moves)?o.moves:[],tour=moves.some(isTourMv);
+ const where=String(o.where||"").toLowerCase(),out=where==="out"||/^out\b|out of office|outside|offsite/.test(where);
+ const whereL=o.place?String(o.place):(out?"Out of office":"In office");
+ const d6=o.doneBy6===true?'<span class="pl-pl ok">✓ Done by 6pm</span>':o.doneBy6===false?'<span class="pl-pl late">Past 6pm</span>':"";
+ const lbl=r===1?"1 · Best":String(r);
+ return`<button type="button" class="pl-op r${Math.min(r,3)}" role="radio" aria-checked="${sel}" data-p="sel" data-n="${r}"${tour?' aria-disabled="true"':""} aria-label="Option ${r}: ${esc(w.day)} ${esc(w.tm)}">
+  <div class="pl-top"><span class="pl-rk">${lbl}</span><div class="pl-when"><div class="pl-day">${esc(w.day)}</div><div class="pl-tm">${esc(w.tm)}</div></div><span class="pl-rad" aria-hidden="true"></span></div>
+  <div class="pl-pills"><span class="pl-pl ${out?"out":"in"}">${out?"🚗 ":"🏢 "}${esc(whereL)}</span>${o.travel?`<span class="pl-pl">⏱ ${esc(o.travel)}</span>`:""}${d6}</div>
+  ${timeline(o)}
+  ${o.why?`<div class="pl-ln"><b>Why</b><span>${esc(o.why)}</span></div>`:""}
+  ${o.tradeoff?`<div class="pl-ln tr"><b>Trade-off</b><span>${esc(o.tradeoff)}</span></div>`:""}
+  ${moves.map(m=>isTourMv(m)?`<div class="pl-mv bad">Tours can't be moved — pick another option</div>`:`<div class="pl-mv">⚠ Needs your OK: moves <b>${esc(m.title||"an event")}</b> from ${esc(mvTime(m.from))} → ${esc(mvTime(m.to))}</div>`).join("")}
+ </button>`}
+function draw(){if(!cur)return;const t=find(cur.id),j=jobs[cur.id];if(!t){close();return}
+ ov.querySelector("#plTitle").textContent=t.t;
+ const tgl=`<div class="pl-tg" role="radiogroup" aria-label="Calendar">${["work","personal"].map(c=>`<button type="button" role="radio" class="tk-cal-${c}" style="--k:${c==="work"?"#818cf8":"#34d399"}" aria-checked="${j.cal===c}" data-p="cal" data-c="${c}"${j.phase==="booking"||j.phase==="booked"?" disabled":""}><i></i>${calName(c)}</button>`).join("")}</div>`;
+ let body="",foot="";
+ if(!tg.k){body=`<div class="pl-err">Link Telegram sync on this device first, so I can check your calendars.<button type="button" class="pl-sec" data-p="link">Open Telegram sync</button></div>`;foot=""}
+ else if(j.phase==="idle"){body=tgl+`<p class="pl-note">Your planner checks your work, personal and family calendars and the usual rules (no Tour days, Friday prayer, done by 6pm). It gets this task's title, category, due date and note.</p>`+(t.scheduledAt?`<p class="pl-note">Currently on ${esc(when({start:t.scheduledAt}).day)}, ${esc(fmtHM(new Date(t.scheduledAt)))}. Picking a new time adds a new event.</p>`:"");foot=`<button type="button" class="pl-pri" data-p="go">Suggest 3 times</button>`}
+ else if(j.phase==="wait"){body=tgl+`<div class="pl-st" role="status"><span class="pl-dot"></span>Checking your calendars…</div><div class="pl-sk"></div><div class="pl-sk"></div><div class="pl-sk"></div>`;foot=`<button type="button" class="pl-pri" disabled>Finding the best times…</button>`}
+ else if(j.phase==="timeout"||j.phase==="error"){body=tgl+`<div class="pl-err" role="alert">${esc(j.msg||"Something went wrong.")}<button type="button" class="pl-sec" data-p="retry">Retry</button></div>`;foot=""}
+ else if(j.phase==="ready"||j.phase==="booking"||j.phase==="bookerr"){
+  body=tgl+`<div class="pl-ops" role="radiogroup" aria-label="Suggested times">${j.opts.map((o,i)=>optHTML(o,i,j)).join("")}</div>`+(j.phase==="bookerr"?`<div class="pl-err" role="alert">${esc(j.msg||"Couldn't book that.")}</div>`:"");
+  const o=j.opts.find((o,i)=>(+o.rank||i+1)===j.sel),blocked=!o||(Array.isArray(o.moves)&&o.moves.some(isTourMv));
+  foot=j.phase==="booking"?`<button type="button" class="pl-pri" disabled><span class="pl-dot"></span>Booking…</button>`:`<button type="button" class="pl-pri" data-p="book"${blocked?" disabled":""}>Add to ${calName(j.cal)} calendar</button>`}
+ else if(j.phase==="booked"){body=`<div class="pl-done" role="status"><div class="pl-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Added to your ${calName(j.cal)} calendar</b><p>${esc(j.summary||"")}</p></div>`;foot=`<button type="button" class="pl-pri" data-p="close">Done</button>`}
+ const fo=document.activeElement&&sh.contains(document.activeElement)?{p:document.activeElement.dataset.p,n:document.activeElement.dataset.n,c:document.activeElement.dataset.c}:null;
+ bd.innerHTML=body;ft.innerHTML=foot;ft.hidden=!foot;
+ if(fo){const q=sh.querySelector(`[data-p="${fo.p}"]${fo.n?`[data-n="${fo.n}"]`:""}${fo.c?`[data-c="${fo.c}"]`:""}`);if(q&&!q.disabled)q.focus({preventScroll:true});else ov.querySelector(".pl-x").focus({preventScroll:true})}}
+function open(t,from){lastFocus=from||document.activeElement;cur={id:t.id};
+ if(!jobs[t.id]||jobs[t.id].phase==="booked"||jobs[t.id].phase==="error"||jobs[t.id].phase==="timeout")jobs[t.id]={phase:"idle",cal:prefFor(t.g),opts:[],sel:0};
+ ov.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>ov.classList.add("on"));draw();
+ const f=sh.querySelector(".pl-pri:not([disabled])")||ov.querySelector(".pl-x");setTimeout(()=>f.focus({preventScroll:true}),30)}
+function close(){if(!cur)return;cur=null;ov.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{if(!cur)ov.hidden=true},RM.matches?0:220);
+ const tid=lastFocus&&lastFocus.closest&&lastFocus.closest(".tk-it")?lastFocus.closest(".tk-it").dataset.id:"";render();const back=(tid&&document.querySelector(`#tkRoot .tk-it[data-id="${tid}"] [data-a="addcal"]`))||(lastFocus&&document.contains(lastFocus)?lastFocus:null);if(back)back.focus({preventScroll:true})}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function getP(pid){try{const j=await tgPost({a:"getProposal",k:tg.k,id:pid});return j&&j.ok?j.proposal:(j&&j.err==="not found"?{status:"gone"}:null)}catch(e){return null}}
+const redraw=id=>{if(cur&&cur.id===id)draw();else render()};
+async function suggest(id){const t=find(id),j=jobs[id];if(!t||!j)return;
+ j.phase="wait";j.msg="";j.opts=[];j.sel=0;j.started=Date.now();redraw(id);render();
+ const due=t.d?(t.d+(t.tm?" "+t.tm:"")):"";const catL=CM[t.g]?CM[t.g].l+(t.act?" · "+AL[t.act]:""):"";
+ let r;try{r=await tgPost({a:"planTask",k:tg.k,taskId:t.id,title:t.t,category:catL,due,notes:t.n||"",calendar:j.cal})}catch(e){r=null}
+ if(!r||!r.ok||!r.proposalId){j.phase="error";j.msg=!r?(navigator.onLine===false?"You're offline. Try again when you're back online.":"Couldn't reach your planner. Please try again."):r.err==="auth"?"Sync key not accepted. Re-link Telegram sync.":"Couldn't start planning. Please try again in a minute.";redraw(id);render();return}
+ j.pid=r.proposalId;
+ while(jobs[id]===j&&j.phase==="wait"){if(Date.now()-j.started>MAXW){j.phase="timeout";j.msg="Your planner is taking longer than usual. Try again in a moment.";break}
+  await sleep(POLL);if(jobs[id]!==j||j.phase!=="wait")return;
+  const p=await getP(j.pid);if(!p)continue;
+  if(p.status==="ready"&&Array.isArray(p.options)&&p.options.length){j.opts=p.options.slice(0,3);const first=j.opts.find(o=>!(Array.isArray(o.moves)&&o.moves.some(isTourMv)));j.sel=first?(+first.rank||j.opts.indexOf(first)+1):0;j.phase="ready";break}
+  if(p.status==="error"){j.phase="error";j.msg=p.message||"Your planner couldn't find times. Please try again.";break}
+  if(p.status==="gone"){j.phase="error";j.msg="That request expired. Please try again.";break}}
+ redraw(id);render()}
+async function book(id){const t=find(id),j=jobs[id];if(!t||!j||!j.sel)return;
+ j.phase="booking";j.msg="";redraw(id);render();
+ let r;try{r=await tgPost({a:"approvePlan",k:tg.k,proposalId:j.pid,option:j.sel,calendar:j.cal})}catch(e){r=null}
+ if(!r||!r.ok){j.phase=r&&r.err==="expired"?"error":"bookerr";j.msg=!r?"Couldn't reach your planner. Please try again.":r.err==="tour"?"Tours can't be moved. Pick another option.":r.err==="expired"?"These suggestions expired. Ask for new times.":"Couldn't book that time. Please try again.";redraw(id);render();return}
+ const st=Date.now();
+ while(jobs[id]===j&&j.phase==="booking"){if(Date.now()-st>MAXW){j.phase="bookerr";j.msg="Still booking — check your calendar in a minute before trying again.";break}
+  await sleep(POLL);const p=await getP(j.pid);if(!p)continue;
+  if(p.status==="booked"){const o=j.opts.find((o,i)=>(+o.rank||i+1)===j.sel)||{};const tt=find(id);
+   if(tt){const sa=String(p.start||o.start||"");if(sa&&!isNaN(Date.parse(sa)))tt.scheduledAt=sa;tt.calCal=(p.calendar==="work"||p.calendar==="personal")?p.calendar:j.cal;save()}
+   j.summary=p.summary||(when(o).day+", "+when(o).tm);j.phase="booked";break}
+  if(p.status==="error"){j.phase="bookerr";j.msg=p.message||"Couldn't book that time.";break}
+  if(p.status==="gone"){j.phase="error";j.msg="That request expired. Please try again.";break}}
+ redraw(id);render()}
+ov.addEventListener("click",e=>{if(e.target===ov){close();return}const b=e.target.closest("[data-p]");if(!b||!cur||b.disabled)return;const id=cur.id,j=jobs[id],t=find(id),p=b.dataset.p;
+ if(p==="close")close();
+ else if(p==="cal"){j.cal=b.dataset.c;if(t)savePref(t.g,j.cal);draw()}
+ else if(p==="go"||p==="retry")suggest(id);
+ else if(p==="sel"){if(b.getAttribute("aria-disabled")==="true"||j.phase==="booking")return;j.sel=+b.dataset.n;if(j.phase==="bookerr")j.phase="ready";draw()}
+ else if(p==="book")book(id);
+ else if(p==="link"){close();const d=document.getElementById("tkTg");if(d){d.open=true;d.scrollIntoView({block:"nearest",behavior:"smooth"})}}});
+ov.addEventListener("keydown",e=>{if(!cur)return;if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();return}
+ if(e.key==="Tab"){const f=[...sh.querySelectorAll("button:not([disabled]),[href],input:not([disabled])")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+ if((e.key==="ArrowDown"||e.key==="ArrowUp")&&e.target.classList.contains("pl-op")){const ops=[...sh.querySelectorAll(".pl-op:not([aria-disabled=true])")],i=ops.indexOf(e.target);const n=ops[(i+(e.key==="ArrowDown"?1:-1)+ops.length)%ops.length];if(n){e.preventDefault();n.click();const q=sh.querySelector(`.pl-op[data-n="${n.dataset.n}"]`);if(q)q.focus()}}});
+return{open,busy:id=>!!(jobs[id]&&(jobs[id].phase==="wait"||jobs[id].phase==="booking"))}
+})();
 /* reminders: one notification a day for tasks due today / overdue, only while the page is open */
 const nfOn=()=>{try{return localStorage.getItem(NK)==="1"&&typeof Notification!=="undefined"&&Notification.permission==="granted"}catch(e){return false}};
 function nfUI(){const b=$("#tkNf");if(b)b.setAttribute("aria-pressed",String(nfOn()))}
