@@ -418,6 +418,36 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 .tk-cal-ref svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tk-cal-ref.spin svg{animation:tkspin .8s linear infinite}
 @keyframes tkspin{to{transform:rotate(360deg)}}
+/* device sync bar + subtasks + progress */
+.tk-sy{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 8px 8px 14px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r)}
+.tk-sy-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tk-sy-t b{font-size:13px;font-weight:700;letter-spacing:-.01em}
+.tk-sy-t span{font-size:12.5px;color:var(--mu);overflow-wrap:anywhere}.tk-sy-t span.ok{color:var(--ok)}.tk-sy-t span.bad{color:var(--bad)}.tk-sy-t span.need{color:var(--warn)}
+.tk-sy-b{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:var(--ac2);color:var(--ac);font:inherit;font-size:14px;font-weight:700;border-radius:14px;cursor:pointer;transition:filter .15s,transform .1s}
+.tk-sy-b:hover{filter:brightness(1.12)}.tk-sy-b:active{transform:scale(.97)}.tk-sy-b:disabled{opacity:.85;cursor:progress}
+.tk-sy-b i{display:grid;place-items:center;width:20px;height:20px}.tk-sy-b svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tk-sy-b.spin svg,.tk-ico.spin svg{animation:tkspin .8s linear infinite}
+.tk-fl{display:flex;flex-direction:column;gap:4px;min-width:0}.tk-fl>span{font-size:11.5px;font-weight:600;color:var(--mu);padding-left:2px}
+.tk-ta{resize:vertical;min-height:64px;line-height:1.4;font-family:inherit}
+.tk-sub{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px;border:1px solid var(--bd);border-radius:14px;background:var(--s2)}
+.tk-sub-h{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--mu)}.tk-sub-h em{font-style:normal;color:var(--ac);font-weight:800}
+.tk-sub-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.tk-sr{display:flex;align-items:center;gap:2px;min-height:44px;min-width:0}
+.tk-sk{flex:0 0 44px;width:44px;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.tk-sk i{width:20px;height:20px;border-radius:6px;border:2px solid var(--mu2);display:grid;place-items:center;transition:background .15s,border-color .15s}.tk-sk:hover i{border-color:var(--ac)}
+.tk-sk svg{width:13px;height:13px;stroke:#05110f;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.tk-sk[aria-checked=true] i{background:var(--ac);border-color:var(--ac)}.tk-sk[aria-checked=true] svg{opacity:1}
+.tk-st{flex:1;min-width:0;font-size:14.5px;overflow-wrap:anywhere}.tk-sr.dn .tk-st{color:var(--mu);text-decoration:line-through}
+.tk-sx{flex:0 0 44px;width:44px;min-height:44px;border:0;background:none;color:var(--mu2);font-size:22px;line-height:1;cursor:pointer;border-radius:10px}.tk-sx:hover{color:var(--bad);background:rgba(248,113,113,.1)}
+.tk-sub-add{display:flex;gap:8px;min-width:0}.tk-sub-add .tk-in{flex:1 1 auto;width:auto}
+.tk-sub-go{flex:0 0 auto;border:1px solid var(--bd2);background:var(--s3);color:var(--tx);font:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:0 14px;min-height:44px;cursor:pointer}
+.tk-sb{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mu)}.tk-sb.all{color:var(--ok)}
+.tk-sbb{width:38px;height:5px;border-radius:99px;background:var(--s3);overflow:hidden;display:inline-block}.tk-sbb i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .25s}.tk-sb.all .tk-sbb i{background:var(--ok)}
+.tk-pg{margin-top:6px;padding:6px 10px;border-left:3px solid var(--ac);background:var(--ac2);border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.4;color:#cfe9e5;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tk-pg b{color:var(--ac);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+.tk-nt{white-space:pre-line}
+@media (max-width:420px){.tk-sy-b span{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.tk-sy-b.spin svg,.tk-ico.spin svg{animation:none}}
+
 .tk-cal-day{padding:6px 0 4px;border-top:1px solid var(--bd)}
 .tk-cal-day:first-of-type{border-top:0;padding-top:2px}
 .tk-cal-dl{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
@@ -509,7 +539,7 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 .tk-due{font-size:12px;font-weight:600;color:var(--mu);display:inline-flex;align-items:center;gap:4px}.tk-due svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
 .tk-due.od{color:#fca5a5;font-weight:700}.tk-due.td{color:var(--warn);font-weight:700}.tk-due.tm{color:var(--ac)}
 .tk-abs{font-size:11.5px;color:var(--mu2)}
-.tk-nt{font-size:12.5px;color:#aeb3c2;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.tk-nt{font-size:12.5px;color:#aeb3c2;margin-top:5px;white-space:pre-line;word-break:break-word}
 .tk-it.dn{opacity:.72;border-left-color:var(--bd2)}.tk-it.dn .tk-tt{text-decoration:line-through;color:var(--mu)}
 /* Add to calendar: card button + bottom sheet (dash-cal-pref-v1 remembers Work/Personal per category) */
 .tk-ac{flex:0 0 44px;width:44px;min-height:44px;align-self:center;margin:0 0 0 2px;padding:0;border:1px solid transparent;background:none;color:var(--mu);border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
@@ -2920,6 +2950,7 @@ return{active:v=>v?enter():leave(),get S(){return S},KEY,EX,PLAN,_dbg:{diagram,s
 /* ================= TASKS · to-do list. Data lives in localStorage only (dash-tasks-v1), never in the repo ================= */
 const TASKS=(()=>{
 const root=document.getElementById("tkRoot");if(!root)return null;
+const OPK="dash-tasks-ops-v1",SYK="dash-tasks-sync-v1";
 const KEY="dash-tasks-v1",NK="dash-tasks-notify-v1",NS="dash-tasks-notified-v1",VK="dash-tasks-view-v1",CALK="dash-cal-cache-v1";
 const UL=["Urgent","Not so urgent","Not urgent"];
 const CATS=[{id:"rec",l:"Recommend",sec:"Cases to recommend"},{id:"inv",l:"Investigate",sec:"Cases to investigate"},{id:"call",l:"Call",sec:"Cases to call"},{id:"hsa",l:"HSA",sec:"HSA"},{id:"ccrt",l:"CCRT",sec:"CCRT"},{id:"g",l:"General",sec:"General"}];
@@ -2952,11 +2983,21 @@ const dueMs=t=>t.d?new Date(t.d+"T"+(t.tm||"23:59:59")).getTime():Infinity;
 const isOd=t=>!t.dn&&!!t.d&&dueMs(t)<Date.now();
 const normG=x=>{const k=String(x==null?"g":x).toLowerCase();return CIDS.includes(k)?k:(GALIAS[k]||"g")};
 const normAct=(g,a)=>{const opts=ACTS[g];if(!opts)return"";const k=String(a||"").toLowerCase();return opts.includes(k)?k:opts[0]};
-function clean(a){return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==="string"&&x.t.trim()).map(x=>{const d=/^\d{4}-\d{2}-\d{2}$/.test(x.d||"")?x.d:"",g=normG(x.g??x.cat??x.category);return{id:String(x.id||uid()),t:x.t.trim().slice(0,200),n:String(x.n||"").slice(0,500),u:[0,1,2].includes(x.u)?x.u:1,d,tm:d&&/^\d{2}:\d{2}$/.test(x.tm||"")?x.tm:"",c:+x.c||Date.now(),dn:+x.dn||0,g,act:normAct(g,x.act??x.action),rf:String(x.rf??x.ref??"").trim().slice(0,40),...schedF(x)}})}
+function clean(a){return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==="string"&&x.t.trim()).map(x=>{const d=/^\d{4}-\d{2}-\d{2}$/.test(x.d||"")?x.d:"",g=normG(x.g??x.cat??x.category);return{id:String(x.id||uid()),t:x.t.trim().slice(0,200),n:String(x.n||"").slice(0,1500),u:[0,1,2].includes(x.u)?x.u:1,d,tm:d&&/^\d{2}:\d{2}$/.test(x.tm||"")?x.tm:"",c:+x.c||Date.now(),dn:+x.dn||0,g,act:normAct(g,x.act??x.action),rf:String(x.rf??x.ref??"").trim().slice(0,40),...schedF(x),...syncF(x)}})}
 /* Add to calendar fields (optional; kept through load, import and Telegram merges) */
 function schedF(x){const o={},sa=String(x.scheduledAt||"");if(sa&&!isNaN(Date.parse(sa)))o.scheduledAt=sa.slice(0,40);if(x.calCal==="work"||x.calCal==="personal")o.calCal=x.calCal;return o}
+/* Device-sync fields (all optional, added forward only): prog = progress text, subs = [{id,t,dn,u,x?}] (x = deleted tombstone),
+   ua = per-field update timestamps, bs = last text seen from the server (to detect two-device edits). */
+const FLD=["t","n","u","d","tm","g","act","rf","dn","scheduledAt","calCal","prog"],SEP="\n— from other device —\n";
+function cleanSubs(a){const seen={};return(Array.isArray(a)?a:[]).slice(0,60).map(s=>{if(!s||!s.id||seen[String(s.id)])return null;const id=String(s.id).slice(0,30);seen[id]=1;const o={id,t:String(s.t||"").trim().slice(0,160),dn:+s.dn||0,u:+s.u||0};if(s.x){o.x=1;o.t="";o.dn=0}else if(!o.t)return null;return o}).filter(Boolean)}
+function syncF(x){const o={},pr=String(x.prog||"").slice(0,3000);if(pr)o.prog=pr;const sb=cleanSubs(x.subs);if(sb.length)o.subs=sb;
+ if(x.ua&&typeof x.ua==="object"){const u={};FLD.forEach(k=>{if(+x.ua[k]>0)u[k]=+x.ua[k]});if(Object.keys(u).length)o.ua=u}
+ if(x.bs&&typeof x.bs==="object")o.bs={n:String(x.bs.n||"").slice(0,1500),prog:String(x.bs.prog||"").slice(0,3000)};return o}
+const subsOf=t=>(t.subs||[]).filter(x=>!x.x);
+function mergeSubs(a,b){const m=new Map();cleanSubs(a).forEach(x=>m.set(x.id,x));cleanSubs(b).forEach(x=>{const e=m.get(x.id);if(!e||x.u>e.u)m.set(x.id,x)});return[...m.values()]}
+function mergeText(cur,val,orig,max){cur=cur||"";val=val||"";orig=orig||"";if(val===orig)return cur;if(cur===orig||!cur)return val;if(cur===val||cur.indexOf(val)>=0)return cur;if(!val)return cur;return(val+SEP+cur).slice(0,max)}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||"null");return clean(o&&(Array.isArray(o)?o:o.tasks))}catch(e){return[]}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,tasks:T}))}catch(e){toast("Couldn't save: browser storage is full or blocked")}tgQueue()}
+function save(){track();try{localStorage.setItem(KEY,JSON.stringify({v:1,tasks:T}))}catch(e){toast("Couldn't save: browser storage is full or blocked")}tgQueue();syUI()}
 function saveView(){try{localStorage.setItem(VK,ui.vw)}catch(e){}}
 /* priority: urgency, then soonest expiry (no date last), then newest */
 const cmp=(a,b)=>a.u-b.u||(dueMs(a)-dueMs(b))||b.c-a.c;
@@ -2969,6 +3010,7 @@ function actHTML(nm,g,v){const opts=ACTS[g];if(!opts)return`<div class="tk-acts"
 const refHTML=(g,v)=>`<div class="tk-refw"${g==="g"?" hidden":""}><label><span>Case / ref no.</span><input class="tk-in" name="rf" maxlength="40" value="${esc(v||"")}" placeholder="e.g. IO-1234" autocomplete="off" aria-label="Case or reference number"></label><p class="tk-hint tk-rh">Saved only on this device</p></div>`;
 function syncForm(f){if(!f)return;const g=(f.querySelector('input[name="gA"]:checked,input[name="gE"]:checked')||{}).value||"g";const nm=f.id==="tkAdd"?"aA":"aE";const cur=(f.querySelector('input[name="'+nm+'"]:checked')||{}).value||"";const wrap=f.querySelector(".tk-acts");if(wrap){const tmp=document.createElement("div");tmp.innerHTML=actHTML(nm,g,cur);wrap.replaceWith(tmp.firstChild)}const rw=f.querySelector(".tk-refw");if(rw)rw.hidden=g==="g"}
 root.innerHTML=`<div class="tk">
+ <div class="tk-sy" id="tkSy"><div class="tk-sy-t"><b>Device sync</b><span id="tkSyS" aria-live="polite" role="status"></span></div><button type="button" class="tk-sy-b" data-a="syncnow" id="tkSyB" aria-label="Sync tasks across devices"><i>${IC.sy}</i><span>Sync</span></button></div>
  <div class="tk-cal" id="tkCal" aria-label="Today and tomorrow schedule"></div>
  <section class="tk-call" id="tkCall" aria-label="To call">
   <div class="tk-call-hd"><h2>To call</h2><span class="tk-call-n" id="tkCallN">0</span><span class="tk-call-pill" id="tkCallPill">2 statements/day</span></div>
@@ -2997,7 +3039,7 @@ root.innerHTML=`<div class="tk">
  <div id="tkDn"></div>
  <div class="tk-ft"><div class="tk-fb"><button type="button" data-a="exp">Export backup</button><button type="button" data-a="imp">Import backup</button><button type="button" data-a="nf" id="tkNf" aria-pressed="false">Remind me when due</button></div>
   <input type="file" id="tkFile" accept="application/json,.json" hidden aria-label="Import tasks backup file">
-  <p class="tk-hint" id="tkHint">Saved on this device only (not synced or uploaded). Export a backup now and then. Reminders show while this page is open.</p>
+  <p class="tk-hint" id="tkHint">Saved on this device only until you add the sync key (below). Export a backup now and then. Reminders show while this page is open.</p>
   <details class="tk-tg" id="tkTg"><summary><span class="tg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.2 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM9.1 14.2l9-5.7c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2z"/></svg></span>Telegram reminders<span class="tg-s" id="tgS">Off</span></summary>
    <div class="tg-bd">
     <div class="tg-row" id="tgKeyRow"><input class="tk-in" id="tgKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste sync key" aria-label="Sync key"><button type="button" class="pri" data-tg="save">Save</button></div>
@@ -3006,7 +3048,7 @@ root.innerHTML=`<div class="tk">
     <label class="tg-sw"><span>Daily 8am digest<small>Overdue, today, tomorrow and urgent in one message</small></span><input type="checkbox" id="tgDg" role="switch"></label>
     <div class="tg-acts"><button type="button" data-tg="test">Send test message</button><button type="button" data-tg="sync">Sync now</button></div>
     <p class="tg-st" id="tgSt" aria-live="polite"></p>
-    <p class="tk-hint">Messages come from @Wanziebot_bot. Add, complete, delete or change a task in Telegram (/add, /done, /del, /priority) and it will show up here. /plan suggests the best times. Only open tasks are synced: title, due date and time, urgency, category and case ref. Notes stay on this device.</p>
+    <p class="tk-hint">Messages come from @Wanziebot_bot. Add, complete, delete or change a task in Telegram (/add, /done, /del, /priority) and it will show up here. /plan suggests the best times. Your whole to-do list (including notes, progress and subtasks) syncs between your devices. Enter the same key on each one.</p>
    </div></details></div>
 </div>`;
 const toastEl=document.createElement("div");toastEl.className="tk-toast";toastEl.id="tkToast";toastEl.setAttribute("role","status");toastEl.setAttribute("aria-live","polite");document.body.appendChild(toastEl);
@@ -3076,8 +3118,11 @@ function itm(t){const r=rel(t),dn=!!t.dn,od=isOd(t);
  return`<li class="tk-it tk-u${t.u}${od?" od":""}${dn?" dn":""}" data-id="${t.id}">
  <button type="button" class="tk-ck" role="checkbox" aria-checked="${dn}" data-a="ck" aria-label="${dn?"Mark not done":"Mark done"}: ${esc(t.t)}"><i>${IC.ck}</i></button>
  <button type="button" class="tk-bd" data-a="edit" aria-label="${dn?"View":"Edit"} task: ${esc(t.t)}"><div class="tk-tt">${esc(t.t)}</div>
-  <div class="tk-meta">${catMark(t)}${t.rf?`<span class="tk-rf">${esc(t.rf)}</span>`:""}${dn?`<span class="tk-due">Done ${fmtD(ymd(new Date(t.dn)))}</span>`:(r?`<span class="tk-due ${r.k}">${r.k==="od"?IC.al:""}${r.x}</span>`:"")}</div>
-  ${t.n?`<div class="tk-nt">${esc(t.n)}</div>`:""}</button>${dn?"":acBtn(t)}</li>`}
+  <div class="tk-meta">${catMark(t)}${t.rf?`<span class="tk-rf">${esc(t.rf)}</span>`:""}${subChip(t)}${dn?`<span class="tk-due">Done ${fmtD(ymd(new Date(t.dn)))}</span>`:(r?`<span class="tk-due ${r.k}">${r.k==="od"?IC.al:""}${r.x}</span>`:"")}</div>
+  ${t.prog?`<div class="tk-pg"><b>Progress</b> ${esc(t.prog.slice(0,220))}</div>`:""}${t.n?`<div class="tk-nt">${esc(t.n)}</div>`:""}</button>${dn?"":acBtn(t)}</li>`}
+function subChip(t){const a=subsOf(t);if(!a.length)return"";const d=a.filter(x=>x.dn).length,pc=Math.round(d/a.length*100);return`<span class="tk-sb${d===a.length?" all":""}" title="${d} of ${a.length} subtasks done"><span class="tk-sbb" aria-hidden="true"><i style="width:${pc}%"></i></span>${d}/${a.length}</span>`}
+function subRows(t){return subsOf(t).map(x=>`<li class="tk-sr${x.dn?" dn":""}" data-sid="${esc(x.id)}"><button type="button" class="tk-sk" role="checkbox" aria-checked="${!!x.dn}" data-a="subck" aria-label="${x.dn?"Mark not done":"Mark done"}: ${esc(x.t)}"><i>${IC.ck}</i></button><span class="tk-st">${esc(x.t)}</span><button type="button" class="tk-sx" data-a="subdel" aria-label="Remove subtask: ${esc(x.t)}">×</button></li>`).join("")}
+function subCount(t){const a=subsOf(t);return a.length?a.filter(x=>x.dn).length+"/"+a.length:""}
 function schedLbl(iso){const d=new Date(iso);if(isNaN(d))return null;const day=new Intl.DateTimeFormat("en-SG",{timeZone:"Asia/Singapore",weekday:"short",day:"numeric",month:"short"}).format(d).replace(",","");const tm=fmtHM(d).replace(":00","").replace(" ","").toLowerCase();return{day,tm}}
 function acBtn(t){const busy=PL.busy(t.id);if(t.scheduledAt){const l=schedLbl(t.scheduledAt);if(l){const wd=l.day.split(" ")[0],dm=l.day.split(" ").slice(1).join(" ");return`<button type="button" class="tk-ac sch" data-a="addcal" aria-label="Scheduled ${esc(l.day)} ${esc(l.tm)}${t.calCal?" on "+(t.calCal==="work"?"Work":"Personal")+" calendar":""}. Reschedule: ${esc(t.t)}" title="Reschedule"><b>📅 ${esc(wd)} ${esc(dm)}</b><small>${esc(l.tm)}</small></button>`}}
  return`<button type="button" class="tk-ac${busy?" busy":""}" data-a="addcal" aria-label="Add to calendar: ${esc(t.t)}" title="Add to calendar">${IC.cp}</button>`}
@@ -3089,7 +3134,10 @@ function edt(t){return`<li class="tk-it tk-ed tk-u${t.u}" data-id="${t.id}"><for
  ${refHTML(t.g,t.rf)}
  <div class="tk-r2"><label><span>Expiry date</span><input class="tk-in" type="date" name="d" value="${t.d}"></label><label><span>Time (optional)</span><input class="tk-in" type="time" name="tm" value="${t.tm}"${t.d?"":" disabled"}></label></div>
  <div class="tk-qk" role="group" aria-label="Quick expiry dates"><button type="button" data-a="q" data-n="0">Today</button><button type="button" data-a="q" data-n="1">Tomorrow</button><button type="button" data-a="q" data-n="3">+3d</button></div>
- <input class="tk-in" name="n" maxlength="500" value="${esc(t.n)}" placeholder="Note (optional)" aria-label="Note">
+ <label class="tk-fl"><span>Note</span><textarea class="tk-in tk-ta" name="n" rows="2" maxlength="1500" placeholder="Note (optional)" aria-label="Note">${esc(t.n)}</textarea></label>
+ <div class="tk-sub"><div class="tk-sub-h"><span>Subtasks</span><em class="tk-sub-c">${subCount(t)}</em></div><ul class="tk-sub-l">${subRows(t)}</ul>
+  <div class="tk-sub-add"><input class="tk-in" name="sb" maxlength="160" placeholder="Add a subtask…" aria-label="New subtask" enterkeyhint="done" autocomplete="off"><button type="button" class="tk-sub-go" data-a="subadd">+ Subtask</button></div></div>
+ <label class="tk-fl"><span>Progress — what's done so far</span><textarea class="tk-in tk-ta" name="prog" rows="3" maxlength="3000" placeholder="e.g. Called witness, awaiting reply. Draft statement ready." aria-label="Progress so far">${esc(t.prog||"")}</textarea></label>
  <div class="tk-ea"><button type="button" data-a="del">Delete</button><button type="button" data-a="cancel">Cancel</button><button type="submit" class="tk-go">Save</button></div></form></li>`}
 function tourToday(){const today=sgtYmd(new Date());return cal.events.some(ev=>onDay(ev,today)&&/\btour\b/i.test(String(ev.title||"")))}
 function renderCallPill(){
@@ -3120,7 +3168,7 @@ function render(){
   <button type="button" class="tk-ico${tg.k?(tg.err?" bad":" ok"):""}" data-a="syncnow" aria-label="${tg.k?(tg.err?"Sync needs attention":"Sync with Telegram"):"Open Telegram reminders"}">${IC.sy}</button>`;
  $("#tkFl").innerHTML=[["all","All"],["0","Urgent"],["hsa","HSA"],["ccrt","CCRT"],["cases","Cases"],["done","Done"]].map(([k,l])=>`<button type="button" class="tk-fc${k==="0"?" tk-u0":k==="hsa"?" tk-cg-hsa":k==="ccrt"?" tk-cg-ccrt":""}" data-a="f" data-f="${k}" aria-pressed="${ui.f===k}">${l} <b class="num">${c[k]}</b></button>`).join("");
  const find=$("#tkFind");if(find)find.hidden=!ui.find;
- const q=ui.q.trim().toLowerCase(),mt=t=>!q||(t.t+" "+t.n+" "+(t.rf||"")).toLowerCase().includes(q);
+ const q=ui.q.trim().toLowerCase(),mt=t=>!q||(t.t+" "+t.n+" "+(t.prog||"")+" "+subsOf(t).map(x=>x.t).join(" ")+" "+(t.rf||"")).toLowerCase().includes(q);
  const showDone=ui.f==="done";
  const hideCallsInMain=ui.f==="all"&&!q;
  const vis=(showDone?dn:act).filter(t=>inFilt(t,ui.f)&&mt(t)&&!(hideCallsInMain&&t.g==="call"));
@@ -3133,17 +3181,19 @@ function render(){
   if(mv.length){void root.offsetWidth;mv.forEach(e=>{e.style.transition=`transform ${DUR}ms ${EASE}`;e.style.transform="";setTimeout(()=>{e.style.transition=""},DUR+50)})}}
  ui.first=false;
  const add=$("#tkAdd");if(add){add.classList.toggle("open",ui.addOpen);const b=$("#tkMore");if(b)b.setAttribute("aria-expanded",String(ui.addOpen))}
- if(ui.fe){ui.fe=false;const i=$("#tkCallLs .tk-ed input[name=t],#tkLs .tk-ed input[name=t]");if(i){i.focus();i.select()}}
+ if(ui.fe){ui.fe=false;const i=$("#tkCallLs .tk-ed input[name=t],#tkLs .tk-ed input[name=t]");if(ui.fp){ui.fp=false;const pa=$("#tkCallLs .tk-ed textarea[name=prog],#tkLs .tk-ed textarea[name=prog]");if(pa){pa.focus();pa.setSelectionRange(pa.value.length,pa.value.length);pa.scrollIntoView({block:"center"})}}else if(i){i.focus();i.select()}}
  else if(fk){const b=root.querySelector(`.tk-it[data-id="${fk.id}"] [data-a="${fk.a}"]`);if(b)b.focus({preventScroll:true})}
 }
 const find=id=>T.find(t=>t.id===id);
 function fields(o){return{t:o.t,n:o.n,u:o.u,d:o.d,tm:o.tm,g:o.g,act:o.act,rf:o.rf,c:o.c}}
 function add(o){const t=clean([{...fields(o),c:Date.now()}])[0];if(!t)return null;T.push(t);save();render();return t}
 function del(t){const i=T.indexOf(t);T=T.filter(x=>x!==t);save();render();toast("Task deleted",()=>{T.splice(Math.min(i,T.length),0,t);save();render()})}
-function setDone(t,v){t.dn=v?Date.now():0;save();render();if(v)toast("Marked done",()=>{t.dn=0;save();render()})}
+function setDone(t,v){t.dn=v?NOW():0;save();render();if(v)toast("Marked done",()=>{const x=find(t.id);if(x){x.dn=0;save();render()}})}
 root.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!root.contains(b))return;const a=b.dataset.a,li=b.closest(".tk-it"),t=li?find(li.dataset.id):null;
  if(a==="ck"&&t)setDone(t,!t.dn);
- else if(a==="edit"&&t){ui.ed=t.id;ui.fe=true;render()}
+ else if(a==="edit"&&t){ui.ed=t.id;ui.fe=true;ui.orig={id:t.id,n:t.n||"",prog:t.prog||""};ui.fp=!!e.target.closest(".tk-pg");render()}
+ else if(a==="subadd"){const f=b.closest("form"),tk=find(f.closest(".tk-it").dataset.id);if(tk)subAdd(tk,f)}
+ else if(a==="subck"||a==="subdel"){const li2=b.closest(".tk-sr"),tk=find(b.closest(".tk-it").dataset.id),sb=tk&&(tk.subs||[]).find(x=>x.id===li2.dataset.sid);if(sb){sb.u=NOW();if(a==="subck")sb.dn=sb.dn?0:NOW();else{sb.x=1;sb.t="";sb.dn=0}save();subRefresh(b.closest("form"),tk)}}
  else if(a==="addcal"&&t)PL.open(t,b)
  else if(a==="cancel"){ui.ed=null;render()}
  else if(a==="del"&&t){if(ui.ed===t.id)ui.ed=null;del(t)}
@@ -3151,21 +3201,24 @@ root.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!r
  else if(a==="q"){const f=b.closest("form"),d=new Date();d.setDate(d.getDate()+(+b.dataset.n));f.elements.d.value=ymd(d);f.elements.tm.disabled=false;if(ui.addOpen===false&&f.id==="tkAdd"){ui.addOpen=true;$("#tkAdd").classList.add("open")}}
  else if(a==="more"){ui.addOpen=!ui.addOpen;$("#tkAdd").classList.toggle("open",ui.addOpen);b.setAttribute("aria-expanded",String(ui.addOpen))}
  else if(a==="search"){ui.find=!ui.find;render();if(ui.find){const i=$("#tkQ");if(i)i.focus()}}
- else if(a==="syncnow"){if(!tg.k){const p=$("#tkTg");if(p){p.open=true;p.scrollIntoView({block:"nearest",behavior:"smooth"})}return}tgSync();calFetch();toast("Syncing…")}
+ else if(a==="syncnow"){if(tg.k&&sy.kind==="auth"){tg.k="";tgSave();tgUI();renderCal()}if(!tg.k){const p=$("#tkTg");if(p){p.open=true;p.scrollIntoView({block:"center",behavior:"smooth"});const ki=$("#tgKey");if(ki)setTimeout(()=>ki.focus({preventScroll:true}),350)}return}tgSync();calFetch()}
  else if(a==="calref"){if(tg.k)calFetch();else{const p=$("#tkTg");if(p){p.open=true;p.scrollIntoView({block:"nearest",behavior:"smooth"})}}}
  else if(a==="clr"){const gone=T.filter(x=>x.dn);T=T.filter(x=>!x.dn);save();render();toast(gone.length+" completed task"+(gone.length>1?"s":"")+" cleared",()=>{T=T.concat(gone);save();render()})}
  else if(a==="exp")exportJ();else if(a==="imp")$("#tkFile").click();else if(a==="nf")toggleNf()});
 root.addEventListener("input",e=>{const el=e.target;if(el.name==="d"){const tm=el.form.elements.tm;tm.disabled=!el.value;if(!el.value)tm.value=""}else if(el.id==="tkQ"){ui.q=el.value;render()}});
 root.addEventListener("change",e=>{const el=e.target;if(el&&(el.name==="gA"||el.name==="gE"))syncForm(el.form)});
 root.addEventListener("toggle",e=>{const el=e.target;if(!el.classList)return;if(el.classList.contains("tk-dn"))ui.dOpen=el.open},true);
-root.addEventListener("keydown",e=>{if(e.key==="Escape"&&ui.ed){ui.ed=null;render();e.stopPropagation()}});
+root.addEventListener("keydown",e=>{if(e.key==="Escape"&&ui.ed){ui.ed=null;render();e.stopPropagation()}
+ if(e.key==="Enter"&&e.target.name==="sb"){e.preventDefault();const f=e.target.form,tk=find(f.closest(".tk-it").dataset.id);if(tk)subAdd(tk,f)}});
+function subAdd(t,f){const i=f.elements.sb,v=i.value.trim();if(!v){i.focus();return}if(subsOf(t).length>=40){toast("40 subtasks max per task");return}t.subs=(t.subs||[]).concat([{id:uid(),t:v.slice(0,160),dn:0,u:NOW()}]);i.value="";save();subRefresh(f,t);i.focus()}
+function subRefresh(f,t){const l=f.querySelector(".tk-sub-l"),c=f.querySelector(".tk-sub-c");if(l)l.innerHTML=subRows(t);if(c)c.textContent=subCount(t)}
 root.addEventListener("submit",e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
  if(f.id==="tkCallAdd"){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
   add({t:title,n:"",u:1,d:"",tm:"",g:"call",act:"",rf:""});f.reset();f.elements.t.focus()}
  else if(f.id==="tkAdd"){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
   add({t:title,n:fd.get("n"),u:+fd.get("uA"),d:fd.get("d"),tm:fd.get("tm"),g:fd.get("gA"),act:fd.get("aA"),rf:fd.get("rf")});f.reset();f.elements.tm.disabled=true;syncForm(f);ui.addOpen=false;$("#tkAdd").classList.remove("open");const mb=$("#tkMore");if(mb)mb.setAttribute("aria-expanded","false");f.elements.t.focus()}
  else if(f.classList.contains("tk-ef")){const t=find(f.closest(".tk-it").dataset.id),title=String(fd.get("t")||"").trim();if(!t)return;if(!title){f.elements.t.focus();return}
-  const o=clean([{t:title,n:fd.get("n"),u:+fd.get("uE"),d:fd.get("d"),tm:fd.get("tm"),g:fd.get("gE"),act:fd.get("aE"),rf:fd.get("rf")}])[0];t.t=o.t;t.n=o.n;t.u=o.u;t.d=o.d;t.tm=o.tm;t.g=o.g;t.act=o.act;t.rf=o.rf;ui.ed=null;save();render()}});
+  const o=clean([{t:title,n:"",u:+fd.get("uE"),d:fd.get("d"),tm:fd.get("tm"),g:fd.get("gE"),act:fd.get("aE"),rf:fd.get("rf")}])[0];const og=ui.orig&&ui.orig.id===t.id?ui.orig:{n:t.n||"",prog:t.prog||""};t.t=o.t;t.n=mergeText(t.n,String(fd.get("n")||"").slice(0,1500),og.n,1500);if(fd.has("prog")){const pv=mergeText(t.prog,String(fd.get("prog")||"").slice(0,3000),og.prog,3000);if(pv)t.prog=pv;else delete t.prog}t.u=o.u;t.d=o.d;t.tm=o.tm;t.g=o.g;t.act=o.act;t.rf=o.rf;ui.ed=null;ui.orig=null;save();render()}});
 function exportJ(){const b=new Blob([JSON.stringify({v:1,exported:new Date().toISOString(),tasks:T},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tasks-backup-"+ymd()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("Backup downloaded")}
 $("#tkFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const o=JSON.parse(r.result),a=clean(Array.isArray(o)?o:o.tasks);if(!a.length)throw 0;const m=new Map(T.map(t=>[t.id,t]));a.forEach(t=>m.set(t.id,t));T=[...m.values()];save();render();toast("Imported "+a.length+" task"+(a.length>1?"s":""))}catch(x){toast("That file isn't a task backup")}};
@@ -3304,31 +3357,121 @@ function tgUI(){const $k=id=>document.getElementById(id),has=!!tg.k;if(!$k("tgS"
  if(!has){s.textContent="Not set up";st.className="tg-st";st.innerHTML="Paste the sync key once to turn on Telegram reminders on this device."}
  else if(tg.err){s.textContent="Needs attention";s.classList.add("bad");st.className="tg-st bad";st.innerHTML="<b>"+esc(tg.err)+"</b>"+(tg.last?" · last synced "+esc(tgAgo(tg.last)):"")}
  else{s.textContent=tg.on?"On":"Paused";if(tg.on)s.classList.add("ok");st.className="tg-st";st.innerHTML=tg.last?"<b>"+(tg.on?"On":"Paused")+"</b> · last synced "+esc(tgAgo(tg.last)):"<b>Not synced yet</b>"}
- const h=$k("tkHint");if(h)h.textContent=has&&tg.on?"Saved on this device. Telegram can add and update tasks (/add, /done, /del, /priority); they appear here automatically. Notes stay on this device. Export a backup now and then.":"Saved on this device only (not synced or uploaded). Export a backup now and then. Reminders show while this page is open."}
-async function tgPost(body){const r=await fetch(TGURL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow"});const j=await r.json().catch(()=>null);if(!j)throw new Error("Reminder service didn't answer");return j}
-const tgErr=j=>j&&j.err==="auth"?"Sync key not accepted":(j&&j.err)||"Sync failed";
-function applyTgOps(ops){if(!Array.isArray(ops)||!ops.length)return{n:0,ids:[]};const ids=[];let n=0;
- for(const op of ops){if(!op||!op.opId)continue;ids.push(op.opId);const kind=op.kind,id=op.id||(op.task&&op.task.id)||"";
-  if(kind==="add"&&op.task){const x=clean([op.task])[0];if(!x)continue;const ex=find(x.id);if(ex)continue;x.n=x.n||"";T.push(x);n++}
-  else if(kind==="done"){const x=find(id);if(x&&!x.dn){x.dn=+op.dn||Date.now();n++}}
-  else if(kind==="del"){const x=find(id);if(x){T=T.filter(y=>y!==x);if(ui.ed===id)ui.ed=null;n++}}
-  else if(kind==="upd"){const x=find(id);if(!x)continue;let ch=false;if([0,1,2].includes(op.u)&&x.u!==op.u){x.u=op.u;ch=true}
-   if(op.task){const p=clean([Object.assign({},x,op.task,{id:x.id,n:x.n,dn:x.dn,c:x.c})])[0];if(p){if(p.t!==x.t){x.t=p.t;ch=true}if(p.d!==x.d){x.d=p.d;ch=true}if(p.tm!==x.tm){x.tm=p.tm;ch=true}if(p.g!==x.g){x.g=p.g;ch=true}if(p.act!==x.act){x.act=p.act;ch=true}if(p.rf!==x.rf){x.rf=p.rf;ch=true}if(p.u!==x.u){x.u=p.u;ch=true}}}
-   if(ch)n++}}
- return{n,ids}}
-async function tgSync(){if(!tg.k)return;if(tgBusy){tgAgain=true;return}tgBusy=true;clearTimeout(tgT);tgAgain=false;
- try{
-  const pull=await tgPost({a:"pull",k:tg.k});
-  if(pull&&pull.ok&&Array.isArray(pull.ops)&&pull.ops.length){const{n,ids}=applyTgOps(pull.ops);
-   if(n){try{localStorage.setItem(KEY,JSON.stringify({v:1,tasks:T}))}catch(e){}if(!ui.ed)render();toast(n===1?"Updated from Telegram":n+" updates from Telegram")}
-   if(ids.length){try{await tgPost({a:"ack",k:tg.k,ids})}catch(x){}}}
-  else if(pull&&!pull.ok)tg.err=tgErr(pull);
-  const tasks=T.filter(t=>!t.dn).map(t=>({id:t.id,t:t.t,d:t.d,tm:t.tm,u:t.u,g:t.g,act:t.act,rf:t.rf}));
-  const j=await tgPost({a:"sync",k:tg.k,tasks,enabled:tg.on,digest:tg.dg});
-  if(j.ok){tg.last=Date.now();if(pull&&pull.ok)tg.err=""}else tg.err=tgErr(j);
- }catch(e){tg.err=navigator.onLine===false?"Offline · will sync when back online":"Couldn't reach the reminder service"}
- tgBusy=false;tgSave();tgUI();render();if(tgAgain){tgAgain=false;tgQueue()}}
-function tgQueue(){if(!tg.k)return;clearTimeout(tgT);tgT=setTimeout(tgSync,1500)}
+ syUI();const h=$k("tkHint");if(h)h.textContent=has&&tg.on?"Saved on this device and synced to your other devices. Telegram can add and update tasks (/add, /done, /del, /priority); they appear here automatically. Export a backup now and then.":"Saved on this device only until you add the sync key (below). Export a backup now and then. Reminders show while this page is open."}
+async function tgPost(body,ms){const ac=typeof AbortController!=="undefined"?new AbortController():null,to=setTimeout(()=>{if(ac)ac.abort()},ms||20000);
+ let tmo=false;const tm2=ac?null:new Promise((_,rej)=>setTimeout(()=>{tmo=true;rej(new Error("timeout"))},ms||20000));
+ try{const r=await Promise.race([fetch(TGURL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow",signal:ac?ac.signal:undefined}),...(tm2?[tm2]:[])]);
+  if(r.status>=500)throw new Error("http");const j=await Promise.race([r.json().catch(()=>null),...(tm2?[tm2]:[])]);if(!j||typeof j!=="object")throw new Error("badresp");return j}
+ catch(e){if(e&&e.name==="AbortError")throw new Error("timeout");throw e}finally{clearTimeout(to)}}
+const tgErr=j=>j&&j.err==="auth"?"Sync key not accepted":j&&j.err==="busy"?"Server busy":"Couldn't sync";
+/* ---- Device sync. The shared list lives in the Apps Script store. Local edits are detected by diffing against a per-field fingerprint
+   (dash-tasks-sync-v1) and queued as ops in dash-tasks-ops-v1; sync sends them, merges the returned list (server wins per field by
+   timestamp, unsent local ops re-applied on top), then acks. Never removes a local task unless the server says it was deleted. ---- */
+const metaLoad=()=>{try{const o=JSON.parse(localStorage.getItem(SYK)||"null");if(o&&typeof o==="object")return{init:!!o.init,rev:+o.rev||0,off:+o.off||0,sn:o.sn&&typeof o.sn==="object"?o.sn:{}}}catch(e){}return{init:false,rev:0,off:0,sn:{}}};
+let meta=metaLoad();
+const NOW=()=>Date.now()+(meta.off||0);
+const hs=x=>{x=String(x);let h=5381;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return(h>>>0).toString(36)+x.length};
+const fv=(t,k)=>t[k]==null?"":String(t[k]);
+const fpOf=t=>{const o={};FLD.forEach(k=>o[k]=hs(fv(t,k)));o.subs=hs(JSON.stringify(t.subs||[]));return o};
+function metaSave(){try{localStorage.setItem(SYK,JSON.stringify(meta))}catch(e){}}
+function opsGet(){try{const o=JSON.parse(localStorage.getItem(OPK)||"null");return o&&Array.isArray(o.ops)?o.ops:[]}catch(e){return[]}}
+function opsPut(a){try{localStorage.setItem(OPK,JSON.stringify({v:1,ops:a}))}catch(e){}}
+const inflight=new Set(),opTid=o=>o.id||(o.task&&o.task.id);
+const pub=t=>{const o=JSON.parse(JSON.stringify(t));delete o.bs;o.ua=o.ua||{};return o};
+function track(){
+ const ops=opsGet(),sn=meta.sn||{},nsn={},ts=NOW();let dirty=false;
+ const q=(op,t)=>{op.opId=uid()+uid();op.at=ts;dirty=true;
+  for(let i=ops.length-1;i>=0;i--){const p=ops[i];if(opTid(p)!==op.id)continue;if(inflight.has(p.opId))break;
+   if(op.kind==="upd"&&p.kind==="upd"){p.f=Object.assign(p.f||{},op.f);p.ts=Object.assign(p.ts||{},op.ts);p.b=Object.assign({},op.b,p.b);if(op.subs)p.subs=op.subs;p.at=ts;return}
+   if(op.kind==="upd"&&p.kind==="add"){p.task=pub(t);p.at=Math.min(p.at,ts);return}
+   if(op.kind==="del"&&p.kind==="add"){ops.splice(i,1);for(let j=ops.length-1;j>=0;j--)if(opTid(ops[j])===op.id&&!inflight.has(ops[j].opId)&&ops[j].kind==="upd")ops.splice(j,1);return}
+   break}
+  ops.push(op)};
+ if(!meta.init){meta.init=true;T.forEach(t=>{t.ua=t.ua||{};q({kind:"add",id:t.id,task:pub(t)},t);nsn[t.id]=fpOf(t)});dirty=true}
+ else{
+  T.forEach(t=>{t.ua=t.ua||{};const f=sn[t.id],cur=fpOf(t);nsn[t.id]=cur;
+   if(!f){FLD.forEach(k=>{t.ua[k]=ts});q({kind:"add",id:t.id,task:pub(t)},t);return}
+   const fl={},tm={},b={};let ch=false;
+   FLD.forEach(k=>{if(cur[k]!==f[k]){fl[k]=t[k]==null?(k==="dn"?0:""):t[k];tm[k]=ts;t.ua[k]=ts;ch=true;if(k==="n"||k==="prog")b[k]=t.bs?t.bs[k]:undefined}});
+   const sc=cur.subs!==f.subs;
+   if(ch||sc){const op={kind:"upd",id:t.id,f:fl,ts:tm,b};if(sc)op.subs=cleanSubs(t.subs);q(op,t)}});
+  Object.keys(sn).forEach(id=>{if(!nsn[id])q({kind:"del",id},null)})}
+ const same=JSON.stringify(nsn)===JSON.stringify(sn);
+ meta.sn=nsn;if(dirty)opsPut(ops);if(dirty||!same)metaSave()}
+/* sync status + button (top of Tasks tab). Errors map to fixed friendly text only (no raw server or network messages). */
+const BACK=[5,15,45,120,300];
+let sy={st:"idle",kind:"",att:0,next:0},retryT=null;
+function syUI(){const s=document.getElementById("tkSyS"),b=document.getElementById("tkSyB");if(!s||!b)return;
+ const n=tg.k?opsGet().length:0,lab=b.querySelector("span"),wait=n?" · "+n+" change"+(n>1?"s":"")+" waiting":"";
+ b.classList.toggle("spin",sy.st==="busy");b.disabled=sy.st==="busy";
+ let txt,cl="";
+ if(!tg.k){txt=sy.kind==="auth"?"Sync key not accepted · tap to re-enter key":"Enter sync key to sync devices";lab.textContent="Set up sync";cl=sy.kind==="auth"?"bad":"need"}
+ else{lab.textContent=sy.st==="busy"?"Syncing…":sy.kind==="auth"?"Re-enter key":"Sync";
+  if(sy.st==="busy")txt="Syncing…";
+  else if(sy.kind==="auth"){cl="bad";txt="Sync key not accepted · tap to re-enter key"}
+  else if(sy.kind==="offline"){cl="bad";txt="Offline · will sync later"+wait}
+  else if(sy.kind==="retry"){cl="bad";const sec=Math.max(1,Math.ceil((sy.next-Date.now())/1e3));txt=sy.att>=5?"Couldn't sync · tap to retry"+wait:"Retrying in "+(sec>=60?Math.ceil(sec/60)+"m":sec+"s")+" (attempt "+(sy.att+2)+")"+wait}
+  else if(tg.last){txt="Synced "+tgAgo(tg.last)+wait;cl=n?"":"ok"}
+  else txt=n?n+" change"+(n>1?"s":"")+" waiting":"Not synced yet"}
+ s.textContent=txt;s.className=cl;
+ const bad=!!tg.k&&(sy.kind!==""),hb=root.querySelector('.tk-hd [data-a="syncnow"]');if(hb){hb.classList.toggle("spin",sy.st==="busy");hb.classList.toggle("ok",!!tg.k&&!bad);hb.classList.toggle("bad",bad)}}
+setInterval(()=>{if(sy.kind==="retry"&&!document.hidden)syUI()},1000);
+function mergeServer(j){
+ const pend=opsGet(),srv=new Map(),tombs=j.tombs||{},before=new Map(T.map(t=>[t.id,JSON.stringify(fpOf(t))])),out=[];
+ const pendDel=new Set(pend.filter(o=>o.kind==="del").map(o=>o.id));
+ for(const x of j.tasks){let r=clean([x])[0];if(!r)continue;r.ua=Object.assign({},x.ua||{});r.bs={n:r.n,prog:r.prog||""};srv.set(r.id,r)}
+ for(const [id,r0] of srv){let r=r0,gone=false;
+  for(const o of pend){if(opTid(o)!==id)continue;
+   if(o.kind==="del"){gone=true;continue}if(o.kind==="add")gone=false;
+   const f=o.kind==="add"?o.task:o.f,tm=o.kind==="add"?(o.task.ua||{}):o.ts;
+   FLD.forEach(k=>{if(!f||!(k in f))return;const c=+(tm&&tm[k])||0,sv=+r.ua[k]||0;if(o.kind==="add"?c>sv:c>=sv){r[k]=f[k];r.ua[k]=c}});
+   const sb=o.kind==="add"?o.task.subs:o.subs;if(sb)r.subs=mergeSubs(r.subs,sb)}
+  if(gone)continue;const c=clean([r])[0];if(c){c.ua=r.ua;c.bs=r.bs;out.push(c)}}
+ const heal=[];
+ for(const t of T){if(srv.has(t.id))continue;
+  const hasAdd=pend.some(o=>opTid(o)===t.id&&o.kind==="add");
+  if(tombs[t.id]!=null&&!hasAdd)continue;/* deleted on another device */
+  out.push(t);if(!pend.some(o=>opTid(o)===t.id))heal.push(t)/* server lost it: send it again */}
+ T=out;
+ meta.sn={};T.forEach(t=>{meta.sn[t.id]=fpOf(t)});
+ heal.forEach(t=>{const ops=opsGet();t.ua=t.ua||{};ops.push({opId:uid()+uid(),at:NOW(),kind:"add",id:t.id,task:pub(t)});opsPut(ops)});
+ try{localStorage.setItem(KEY,JSON.stringify({v:1,tasks:T}))}catch(e){}
+ let ch=0;for(const t of T){const b=before.get(t.id);if(b!==JSON.stringify(fpOf(t)))ch++}for(const id of before.keys())if(!T.some(t=>t.id===id))ch++;
+ if(ui.ed&&!find(ui.ed)){ui.ed=null;ui.orig=null}
+ if(ch&&!ui.ed)render();
+ return ch}
+/* tgSync({auto:true}) = background trigger: respects backoff and never retries a rejected key. tgSync() = user tap / key save / online: immediate. */
+function failSync(kind){clearTimeout(retryT);sy.st="err";
+ if(kind==="auth"){sy.kind="auth";sy.att=0;sy.next=0;tg.err="Sync key not accepted";return}
+ if(kind==="offline"||navigator.onLine===false){sy.kind="offline";sy.next=0;tg.err="Offline · will sync later";return}
+ const d=Math.round(BACK[Math.min(sy.att,BACK.length-1)]*(0.8+Math.random()*0.4)*1000);
+ sy.kind="retry";sy.next=Date.now()+d;tg.err=kind==="busy"?"Server busy":"Couldn't sync";
+ retryT=setTimeout(()=>{sy.att++;tgSync({auto:true,retry:true})},d)}
+async function tgSync(o){o=o||{};if(!tg.k){syUI();return}
+ if(o.auto&&!o.retry){if(sy.kind==="auth")return;if(sy.kind==="retry"&&sy.next>Date.now())return}
+ if(tgBusy){tgAgain=true;return}
+ if(!o.auto){sy.att=0}
+ tgBusy=true;clearTimeout(tgT);clearTimeout(retryT);tgAgain=false;
+ if(navigator.onLine===false){try{track()}catch(e){}failSync("offline");tgBusy=false;tgSave();tgUI();syUI();return}
+ const run=async()=>{
+  sy.st="busy";syUI();
+  try{
+   track();
+   const batch=opsGet().slice(0,300);batch.forEach(o2=>inflight.add(o2.opId));
+   let j;try{j=await tgPost({a:"dsync",k:tg.k,ops:batch,since:batch.length?undefined:(meta.rev||undefined),enabled:tg.on,digest:tg.dg})}finally{batch.forEach(o2=>inflight.delete(o2.opId))}
+   if(!j.ok){failSync(j.err==="auth"?"auth":j.err==="busy"?"busy":"server")}
+   else if(!j.same&&!Array.isArray(j.tasks)){failSync("server")}/* malformed payload: keep everything local, retry */
+   else{if(j.now)meta.off=j.now-Date.now();
+    const ack=new Set(Array.isArray(j.acked)?j.acked:[]);opsPut(opsGet().filter(o2=>!ack.has(o2.opId)));
+    let ch=0;if(Array.isArray(j.tasks))ch=mergeServer(j);
+    meta.rev=+j.rev||meta.rev;metaSave();tg.last=Date.now();tg.err="";sy.st="ok";sy.kind="";sy.att=0;sy.next=0;
+    if(ch&&!ui.ed)toast(ch===1?"Updated from another device":ch+" updates from another device");
+    if(opsGet().length>0&&batch.length)tgAgain=true}
+  }catch(e){failSync(navigator.onLine===false?"offline":"net")}
+ };
+ try{if(navigator.locks&&navigator.locks.request)await navigator.locks.request("dash-tasks-sync",run);else await run()}catch(e){failSync("net")}
+ tgBusy=false;tgSave();tgUI();syUI();if(tgAgain&&sy.kind===""){tgAgain=false;tgQueue()}}
+function tgQueue(){if(!tg.k)return;clearTimeout(tgT);tgT=setTimeout(()=>tgSync({auto:true}),1500)}
 root.querySelector("#tkTg").addEventListener("click",async e=>{const b=e.target.closest("[data-tg]");if(!b)return;const a=b.dataset.tg;
  if(a==="save"){const v=root.querySelector("#tgKey").value.trim();if(v.length<20){toast("That doesn't look like a sync key");return}
   tg.k=v;tg.err="";tg.on=true;root.querySelector("#tgKey").value="";tgSave();tgUI();renderCal();await tgSync();calFetch();toast(tg.err?tg.err:"Telegram reminders on");if(tg.err==="Sync key not accepted"){tg.k="";tgSave();tgUI();renderCal()}}
@@ -3338,14 +3481,15 @@ root.querySelector("#tkTg").addEventListener("click",async e=>{const b=e.target.
 root.querySelector("#tgOn").addEventListener("change",e=>{tg.on=e.target.checked;tgSave();tgUI();tgSync()});
 root.querySelector("#tgDg").addEventListener("change",e=>{tg.dg=e.target.checked;tgSave();tgUI();tgSync()});
 root.querySelector("#tgKey").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();root.querySelector('[data-tg="save"]').click()}});
-addEventListener("online",()=>{if(tg.k&&tg.err)tgSync()});
+addEventListener("online",()=>{if(tg.k){if(sy.kind==="offline"||sy.kind==="retry")sy.kind="";tgSync({auto:true,retry:true})}});addEventListener("offline",()=>{if(tg.k){failSync("offline");syUI()}});
 addEventListener("storage",e=>{if(e.key===TGK){try{const o=JSON.parse(e.newValue||"null");if(o)tg=Object.assign(tg,o)}catch(x){}tgUI();renderCal()}if(e.key===CALK&&e.newValue){try{const o=JSON.parse(e.newValue);if(o&&Array.isArray(o.events)){cal.updatedAt=o.updatedAt||cal.updatedAt;cal.events=o.events;renderCal()}}catch(x){}}});
 setInterval(()=>{if(!document.hidden)tgUI()},60e3);
-addEventListener("storage",e=>{if(e.key===KEY&&!ui.ed){T=load();render()}if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!ui.ed){render();nfCheck();if(tg.k){tgQueue();calFetch()}}});
-setInterval(()=>{if(!ui.ed&&!document.hidden){render();nfCheck();if(tg.k)tgQueue()}},60e3);
+addEventListener("storage",e=>{if(e.key===SYK)meta=metaLoad();if(e.key===KEY){T=load();if(!ui.ed)render();syUI()}if(e.key===OPK)syUI();if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!ui.ed){render();nfCheck()}if(tg.k){tgSync({auto:true,retry:true});calFetch()}syUI()}});
+setInterval(()=>{if(!ui.ed&&!document.hidden){render();nfCheck()}},60e3);
+setInterval(()=>{if(!document.hidden&&tg.k)tgSync({auto:true})},60e3);setInterval(()=>{if(!document.hidden)syUI()},30e3);
 setInterval(()=>{if(!document.hidden&&tg.k)calFetch()},15*60e3);
-calLoad();T=load();if(T.length)save();render();renderCal();nfUI();nfCheck();tgUI();if(tg.k){tgQueue();calFetch()}if(tgFromLink){const p=$("#tkTg");if(p)p.open=true;toast("Telegram reminders on")}
+calLoad();T=load();track();if(T.length)save();render();renderCal();nfUI();nfCheck();tgUI();syUI();if(tg.k){tgSync({auto:true,retry:true});calFetch()}if(tgFromLink){const p=$("#tkTg");if(p)p.open=true;toast("Telegram reminders on")}
 return{render,add,get T(){return T}};
 })();
 
