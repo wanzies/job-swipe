@@ -560,9 +560,14 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .tk-ac{flex:0 0 44px;width:44px;min-height:44px;align-self:center;margin:0 0 0 2px;padding:0;border:1px solid transparent;background:none;color:var(--mu);border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .tk-ac:hover,.tk-ac:focus-visible{background:var(--s3);color:var(--tx)}
 .tk-ac svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tk-ac.sch{flex:0 0 auto;width:auto;max-width:100px;padding:5px 9px;border-color:rgba(52,211,153,.28);background:rgba(52,211,153,.09);color:#6ee7b7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;text-align:center}
+.tk-ac.sch{flex:0 0 auto;width:auto;max-width:92px;padding:5px 9px;border-color:rgba(52,211,153,.28);background:rgba(52,211,153,.09);color:#6ee7b7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;text-align:center}
 .tk-ac.sch:hover{background:rgba(52,211,153,.16);color:#a7f3d0}
 .tk-ac.sch b{font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:-.01em}.tk-ac.sch small{font-size:11.5px;font-weight:700;color:var(--tx);opacity:.9;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tk-td{flex:0 0 46px;width:46px;min-height:44px;align-self:center;margin:0;padding:0;border:1px solid transparent;background:none;color:var(--mu);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font:inherit;transition:background .15s,color .15s}
+.tk-td:hover,.tk-td:focus-visible{background:var(--s3);color:var(--tx)}
+.tk-td svg{width:18px;height:18px;stroke:#fbbf24;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tk-td span{font-size:10.5px;font-weight:700;letter-spacing:.01em;line-height:1}
+.tk-td.busy svg{animation:tkpulse 1.4s ease-in-out infinite}
 .tk-ac.busy{color:var(--ac)}.tk-ac.busy svg{animation:tkpulse 1.4s ease-in-out infinite}
 @keyframes tkpulse{50%{opacity:.35}}
 .pl-ov{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,4,8,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}
@@ -586,6 +591,20 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .pl-pri{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--ac);color:#04201c;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:filter .15s,transform .1s}
 .pl-pri:hover{filter:brightness(1.07)}.pl-pri:active{transform:scale(.985)}
 .pl-pri:disabled{background:var(--s3);color:var(--mu);cursor:default;filter:none;transform:none}
+.pl-dl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:2px 2px -4px}
+.pl-du{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pl-du button{min-height:46px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:0 2px;line-height:1.15;transition:background .15s,border-color .15s}
+.pl-du button[aria-checked=true]{background:color-mix(in srgb,var(--ac) 16%,var(--s1));border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.pl-cu{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pl-cu label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:650;color:var(--mu)}
+.pl-cu input{width:68px;min-height:46px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font:inherit;font-size:17px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.pl-cu input:focus{outline:none;border-color:var(--ac)}
+.pl-cu .pl-ch{flex-basis:100%;font-size:12.5px;color:var(--mu);margin:0 2px}.pl-cu .pl-ch.bad{color:#fca5a5}
+.pl-td{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.4;color:#fde68a;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.26);border-radius:12px;padding:9px 12px}
+.pl-td.tour{color:#fecaca;background:rgba(248,113,113,.10);border-color:rgba(248,113,113,.3)}
+.pl-sum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pl-pl.du{background:rgba(96,165,250,.14);color:#93c5fd}.pl-pl.warn{background:rgba(251,191,36,.16);color:#fcd34d}
+.pl-sec.sm{min-height:44px;align-self:flex-start;font-size:13.5px;padding:0 14px}
 .pl-sec{min-height:44px;border:1px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font:inherit;font-weight:650;font-size:14px;padding:0 16px;cursor:pointer}
 .pl-st{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mu);padding:2px 2px}
 .pl-dot{width:9px;height:9px;border-radius:50%;background:var(--ac);animation:tkpulse 1.2s ease-in-out infinite;flex:0 0 auto}
@@ -628,7 +647,7 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .pl-ft{flex:0 0 auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);background:#111319;border-radius:0 0 22px 22px}
 .pl-ft[hidden]{display:none}
 @media (max-width:699px){.pl-ft{border-radius:0}}
-@media (prefers-reduced-motion:reduce){.pl-ov,.pl-sh{transition:none}.pl-sk,.pl-dot,.tk-ac.busy svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.pl-ov,.pl-sh{transition:none}.pl-sk,.pl-dot,.tk-ac.busy svg,.tk-td.busy svg{animation:none}}
 .tk-ed{display:block;padding:12px;border-color:var(--bd2);border-left-color:var(--c)}.tk-ef{display:flex;flex-direction:column;gap:10px}
 .tk-ea{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .tk-ea button[data-a=cancel],.tk-ea button[data-a=del]{border:1px solid var(--bd2);background:var(--s2);color:var(--tx);border-radius:12px;padding:0 16px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
@@ -2982,6 +3001,7 @@ const IC={
  ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>',
  sr:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
  sy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0112.8-5.3M19.5 12a7.5 7.5 0 01-12.8 5.3"/><path d="M17 3.8V6.5h-2.7M7 20.2V17.5h2.7"/></svg>',
+ sn:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>',
  cp:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg>',
  gr:'<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="none"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g></svg>',
  rf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0112.8-5.3"/><path d="M17 3.8V6.5h-2.7"/><path d="M19.5 12a7.5 7.5 0 01-12.8 5.3"/><path d="M7 20.2V17.5h2.7"/></svg>'
@@ -3147,13 +3167,14 @@ function itm(t){const r=rel(t),dn=!!t.dn,od=isOd(t);
  <button type="button" class="tk-ck" role="checkbox" aria-checked="${dn}" data-a="ck" aria-label="${dn?"Mark not done":"Mark done"}: ${esc(t.t)}"><i>${IC.ck}</i></button>
  <button type="button" class="tk-bd" data-a="edit" aria-label="${dn?"View":"Edit"} task: ${esc(t.t)}"><div class="tk-tt">${esc(t.t)}</div>
   <div class="tk-meta">${catMark(t)}${t.rf?`<span class="tk-rf">${esc(t.rf)}</span>`:""}${subChip(t)}${dn?`<span class="tk-due">Done ${fmtD(ymd(new Date(t.dn)))}</span>`:(r?`<span class="tk-due ${r.k}">${r.k==="od"?IC.al:""}${r.x}</span>`:"")}</div>
-  ${t.prog?`<div class="tk-pg"><b>Progress</b> ${esc(t.prog.slice(0,220))}</div>`:""}${t.n?`<div class="tk-nt">${esc(t.n)}</div>`:""}</button>${dn?"":acBtn(t)}</li>`}
+  ${t.prog?`<div class="tk-pg"><b>Progress</b> ${esc(t.prog.slice(0,220))}</div>`:""}${t.n?`<div class="tk-nt">${esc(t.n)}</div>`:""}</button>${dn?"":tdBtn(t)+acBtn(t)}</li>`}
 function subChip(t){const a=subsOf(t);if(!a.length)return"";const d=a.filter(x=>x.dn).length,pc=Math.round(d/a.length*100);return`<span class="tk-sb${d===a.length?" all":""}" title="${d} of ${a.length} subtasks done"><span class="tk-sbb" aria-hidden="true"><i style="width:${pc}%"></i></span>${d}/${a.length}</span>`}
 function subRows(t){return subsOf(t).map(x=>`<li class="tk-sr${x.dn?" dn":""}" data-sid="${esc(x.id)}"><button type="button" class="tk-sk" role="checkbox" aria-checked="${!!x.dn}" data-a="subck" aria-label="${x.dn?"Mark not done":"Mark done"}: ${esc(x.t)}"><i>${IC.ck}</i></button><span class="tk-st">${esc(x.t)}</span><button type="button" class="tk-sx" data-a="subdel" aria-label="Remove subtask: ${esc(x.t)}">×</button></li>`).join("")}
 function subCount(t){const a=subsOf(t);return a.length?a.filter(x=>x.dn).length+"/"+a.length:""}
 function schedLbl(iso){const d=new Date(iso);if(isNaN(d))return null;const day=new Intl.DateTimeFormat("en-SG",{timeZone:"Asia/Singapore",weekday:"short",day:"numeric",month:"short"}).format(d).replace(",","");const tm=fmtHM(d).replace(":00","").replace(" ","").toLowerCase();return{day,tm}}
 function acBtn(t){const busy=PL.busy(t.id);if(t.scheduledAt){const l=schedLbl(t.scheduledAt);if(l){const wd=l.day.split(" ")[0],dm=l.day.split(" ").slice(1).join(" ");return`<button type="button" class="tk-ac sch" data-a="addcal" aria-label="Scheduled ${esc(l.day)} ${esc(l.tm)}${t.calCal?" on "+(t.calCal==="work"?"Work":"Personal")+" calendar":""}. Reschedule: ${esc(t.t)}" title="Reschedule"><b>📅 ${esc(wd)} ${esc(dm)}</b><small>${esc(l.tm)}</small></button>`}}
  return`<button type="button" class="tk-ac${busy?" busy":""}" data-a="addcal" aria-label="Add to calendar: ${esc(t.t)}" title="Add to calendar">${IC.cp}</button>`}
+function tdBtn(t){return`<button type="button" class="tk-td${PL.busy(t.id)?" busy":""}" data-a="addtoday" aria-label="Schedule today: ${esc(t.t)}" title="Schedule today">${IC.sn}<span>Today</span></button>`}
 function edt(t){return`<li class="tk-it tk-ed tk-u${t.u}" data-id="${t.id}"><form class="tk-ef" autocomplete="off" aria-label="Edit task">
  <input class="tk-in" name="t" maxlength="200" value="${esc(t.t)}" aria-label="Task title">
  ${seg("uE",t.u,"Urgency")}
@@ -3225,6 +3246,7 @@ root.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!r
  else if(a==="subadd"){const f=b.closest("form"),tk=find(f.closest(".tk-it").dataset.id);if(tk)subAdd(tk,f)}
  else if(a==="subck"||a==="subdel"){const li2=b.closest(".tk-sr"),tk=find(b.closest(".tk-it").dataset.id),sb=tk&&(tk.subs||[]).find(x=>x.id===li2.dataset.sid);if(sb){sb.u=NOW();if(a==="subck")sb.dn=sb.dn?0:NOW();else{sb.x=1;sb.t="";sb.dn=0}save();subRefresh(b.closest("form"),tk)}}
  else if(a==="addcal"&&t)PL.open(t,b)
+ else if(a==="addtoday"&&t)PL.open(t,b,true)
  else if(a==="cancel"){ui.ed=null;render()}
  else if(a==="sort"){pref[b.dataset.w]=b.dataset.v==="manual"?"manual":"auto";prefSave();render()}
  else if(a==="grip"){}
@@ -3301,13 +3323,13 @@ $("#tkFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.va
 /* ---- Add to calendar: planTask → poll getProposal → approvePlan → poll until booked. Nothing goes to Telegram.
    New key dash-cal-pref-v1 remembers Work/Personal per category. Task keeps scheduledAt + calCal in dash-tasks-v1. ---- */
 const PL=(()=>{
-const PK="dash-cal-pref-v1",POLL=4000,MAXW=180e3;
+const PK="dash-cal-pref-v1",DK="dash-cal-dur-v1",PRE=[15,30,60],POLL=4000,MAXW=180e3;
 const WORKG={hsa:1,ccrt:1,rec:1,inv:1,call:1};
 const jobs={};/* taskId -> {pid,phase,opts,sel,cal,msg,summary,started,tm} */
 let cur=null,lastFocus=null;
 const ov=document.createElement("div");ov.className="pl-ov";ov.hidden=true;
 ov.innerHTML=`<div class="pl-sh" role="dialog" aria-modal="true" aria-labelledby="plTitle"><div class="pl-grab" aria-hidden="true"></div>
- <div class="pl-hd"><div style="min-width:0;flex:1"><p class="pl-k">Add to calendar</p><h3 id="plTitle"></h3></div><button type="button" class="pl-x" data-p="close" aria-label="Close">×</button></div>
+ <div class="pl-hd"><div style="min-width:0;flex:1"><p class="pl-k" id="plK">Add to calendar</p><h3 id="plTitle"></h3></div><button type="button" class="pl-x" data-p="close" aria-label="Close">×</button></div>
  <div class="pl-bd" id="plBd"></div><div class="pl-ft" id="plFt"></div></div>`;
 document.body.appendChild(ov);
 const sh=ov.querySelector(".pl-sh"),bd=ov.querySelector("#plBd"),ft=ov.querySelector("#plFt");
@@ -3315,6 +3337,12 @@ const prefs=()=>{try{const o=JSON.parse(localStorage.getItem(PK)||"null");return
 function prefFor(g){const p=prefs()[g];return p==="work"||p==="personal"?p:(WORKG[g]?"work":"personal")}
 function savePref(g,c){const o=prefs();o[g]=c;try{localStorage.setItem(PK,JSON.stringify(o))}catch(e){}}
 const calName=c=>c==="work"?"Work":"Personal";
+const durOK=m=>Number.isInteger(m)&&m>=5&&m<=480;
+const fmtDur=m=>m<60?m+" min":m===60?"1 hour":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"");
+function durLoad(){try{const o=JSON.parse(localStorage.getItem(DK)||"null");if(o&&durOK(+o.m))return+o.m}catch(e){}return 30}
+function durSave(m){if(durOK(m))try{localStorage.setItem(DK,JSON.stringify({m}))}catch(e){}}
+function newJob(t,today,old){const m=durLoad(),oth=!PRE.includes(m);return{phase:"idle",cal:old&&old.cal||prefFor(t.g),opts:[],sel:0,today:!!today,dur:m,oth,hh:oth?String(Math.floor(m/60)||""):"",mm:oth?String(m%60||""):""}}
+function customDur(j){const h=j.hh===""?0:+j.hh,m=j.mm===""?0:+j.mm;return h*60+m}
 const sgtMin=d=>((Math.floor(d.getTime()/6e4)+480)%1440+1440)%1440;
 const dayFmt=d=>new Intl.DateTimeFormat("en-SG",{timeZone:"Asia/Singapore",weekday:"short",day:"numeric",month:"short"}).format(d).replace(",","");
 function when(o){const s=new Date(o.start),e=new Date(o.end||o.start);if(isNaN(s))return{day:"Time TBC",tm:""};
@@ -3326,6 +3354,9 @@ function timeline(o){const s=new Date(o.start),e=new Date(o.end||o.start);if(isN
  const blocks=cal.events.filter(ev=>onDay(ev,day)).map(ev=>{const sp=evSpan(ev);if(!sp||sp.allDay)return"";const a=sp.a<day?0:sgtMin(sp.s),b=sp.b>day?1440:sgtMin(sp.e);if(b<=A||a>=B)return"";const k=ev.cal==="work"?"w":ev.cal==="family"?"f":"p";return`<i class="${k}" style="left:${pc(a)}%;width:${Math.max(.8,pc(b)-pc(a))}%" title="${esc(ev.title||"Busy")}"></i>`}).join("");
  const ms=sgtMin(s),me=isNaN(e)?ms+30:Math.max(ms+15,sgtMin(e)<ms?1440:sgtMin(e));
  return`<div><div class="pl-tl" aria-hidden="true">${blocks}<i class="me" style="left:${pc(ms)}%;width:${Math.max(2,pc(me)-pc(ms))}%"></i></div><div class="pl-tx" aria-hidden="true"><span>8am</span><span>10</span><span>12pm</span><span>2</span><span>4</span><span>6pm</span></div></div>`}
+function durPill(o,j){const a=Date.parse(o.start),b=Date.parse(o.end);if(isNaN(a)||isNaN(b)||b<=a)return"";const len=Math.round((b-a)/6e4),want=j.durReq||0;
+ let h=want&&len!==want?`<span class="pl-pl warn" title="You asked for ${esc(fmtDur(want))}">⚠ ${esc(fmtDur(len))}, not ${esc(fmtDur(want))}</span>`:`<span class="pl-pl du">${esc(fmtDur(len))}</span>`;
+ if(j.todayReq&&sgtYmd(new Date(a))!==sgtYmd(new Date()))h+=`<span class="pl-pl warn">⚠ Not today</span>`;return h}
 function optHTML(o,i,j){const r=+o.rank||i+1,w=when(o),sel=j.sel===r,moves=Array.isArray(o.moves)?o.moves:[],tour=moves.some(isTourMv);
  const where=String(o.where||"").toLowerCase(),out=where==="out"||/^out\b|out of office|outside|offsite/.test(where);
  const whereL=o.place?String(o.place):(out?"Out of office":"In office");
@@ -3333,48 +3364,53 @@ function optHTML(o,i,j){const r=+o.rank||i+1,w=when(o),sel=j.sel===r,moves=Array
  const lbl=r===1?"1 · Best":String(r);
  return`<button type="button" class="pl-op r${Math.min(r,3)}" role="radio" aria-checked="${sel}" data-p="sel" data-n="${r}"${tour?' aria-disabled="true"':""} aria-label="Option ${r}: ${esc(w.day)} ${esc(w.tm)}">
   <div class="pl-top"><span class="pl-rk">${lbl}</span><div class="pl-when"><div class="pl-day">${esc(w.day)}</div><div class="pl-tm">${esc(w.tm)}</div></div><span class="pl-rad" aria-hidden="true"></span></div>
-  <div class="pl-pills"><span class="pl-pl ${out?"out":"in"}">${out?"🚗 ":"🏢 "}${esc(whereL)}</span>${o.travel?`<span class="pl-pl">⏱ ${esc(o.travel)}</span>`:""}${d6}</div>
+  <div class="pl-pills">${durPill(o,j)}<span class="pl-pl ${out?"out":"in"}">${out?"🚗 ":"🏢 "}${esc(whereL)}</span>${o.travel?`<span class="pl-pl">⏱ ${esc(o.travel)}</span>`:""}${d6}</div>
   ${timeline(o)}
   ${o.why?`<div class="pl-ln"><b>Why</b><span>${esc(o.why)}</span></div>`:""}
   ${o.tradeoff?`<div class="pl-ln tr"><b>Trade-off</b><span>${esc(o.tradeoff)}</span></div>`:""}
   ${moves.map(m=>isTourMv(m)?`<div class="pl-mv bad">Tours can't be moved — pick another option</div>`:`<div class="pl-mv">⚠ Needs your OK: moves <b>${esc(m.title||"an event")}</b> from ${esc(mvTime(m.from))} → ${esc(mvTime(m.to))}</div>`).join("")}
  </button>`}
 function draw(){if(!cur)return;const t=find(cur.id),j=jobs[cur.id];if(!t){close();return}
- ov.querySelector("#plTitle").textContent=t.t;
+ ov.querySelector("#plTitle").textContent=t.t;ov.querySelector("#plK").textContent=j.today?"Schedule today":"Add to calendar";
  const tgl=`<div class="pl-tg" role="radiogroup" aria-label="Calendar">${["work","personal"].map(c=>`<button type="button" role="radio" class="tk-cal-${c}" style="--k:${c==="work"?"#818cf8":"#34d399"}" aria-checked="${j.cal===c}" data-p="cal" data-c="${c}"${j.phase==="booking"||j.phase==="booked"?" disabled":""}><i></i>${calName(c)}</button>`).join("")}</div>`;
  let body="",foot="";
  if(!tg.k){body=`<div class="pl-err">Link Telegram sync on this device first, so I can check your calendars.<button type="button" class="pl-sec" data-p="link">Open Telegram sync</button></div>`;foot=""}
- else if(j.phase==="idle"){body=tgl+`<p class="pl-note">Your planner checks your work, personal and family calendars and the usual rules (no Tour days, Friday prayer, done by 6pm). It gets this task's title, category, due date and note.</p>`+(t.scheduledAt?`<p class="pl-note">Currently on ${esc(when({start:t.scheduledAt}).day)}, ${esc(fmtHM(new Date(t.scheduledAt)))}. Picking a new time adds a new event.</p>`:"");foot=`<button type="button" class="pl-pri" data-p="go">Suggest 3 times</button>`}
+ else if(j.phase==="idle"){const tour=j.today&&tourToday(),bad=j.oth&&!durOK(customDur(j));
+  const chips=`<div class="pl-dl" id="plDl">How long will it take?</div><div class="pl-du" role="radiogroup" aria-labelledby="plDl">${[[15,"15 mins"],[30,"30 mins"],[60,"1 hour"]].map(([m,l])=>`<button type="button" role="radio" aria-checked="${!j.oth&&j.dur===m}" data-p="dur" data-m="${m}">${l}</button>`).join("")}<button type="button" role="radio" aria-checked="${j.oth}" data-p="dur" data-m="o">Others</button></div>`+(j.oth?`<div class="pl-cu"><label><input inputmode="numeric" maxlength="2" data-p="hh" aria-label="Hours" value="${esc(j.hh)}" placeholder="0">h</label><label><input inputmode="numeric" maxlength="3" data-p="mm" aria-label="Minutes" value="${esc(j.mm)}" placeholder="0">min</label><div class="pl-ch${bad?" bad":""}" id="plCh" role="status">${bad?"Enter 5 minutes to 8 hours":"= "+esc(fmtDur(customDur(j)))}</div></div>`:"");
+  if(tour){body=tgl+`<div class="pl-td tour" role="alert"><span aria-hidden="true">🚫</span><span><b>Today is a Tour day.</b> I won't suggest a time today. Tour days are kept free of other plans.</span></div><button type="button" class="pl-sec sm" data-p="normal">Plan another day instead</button>`;foot=`<button type="button" class="pl-pri" data-p="close">Close</button>`}
+  else{body=tgl+(j.today?`<div class="pl-td"><span aria-hidden="true">☀️</span><span>Only times <b>today, ${esc(dayFmt(new Date()))}</b> (SGT). If fewer than 3 fit, you'll see as many as do.</span></div>`:"")+chips+`<p class="pl-note">Your planner checks your work, personal and family calendars and the usual rules (no Tour days, Friday prayer, done by 6pm). It gets this task's title, category, due date, note and the length you pick.</p>`+(t.scheduledAt?`<p class="pl-note">Currently on ${esc(when({start:t.scheduledAt}).day)}, ${esc(fmtHM(new Date(t.scheduledAt)))}. Picking a new time adds a new event.</p>`:"");foot=`<button type="button" class="pl-pri" data-p="go"${bad?" disabled":""}>${j.today?"Suggest times today":"Suggest 3 times"}</button>`}}
+ else if(j.phase==="tour"){body=tgl+`<div class="pl-td tour" role="alert"><span aria-hidden="true">🚫</span><span><b>Today is a Tour day.</b> ${esc(j.msg&&!/^$/.test(j.msg)?j.msg:"No time is suggested on a Tour day.")}</span></div><button type="button" class="pl-sec sm" data-p="normal">Plan another day instead</button>`;foot=`<button type="button" class="pl-pri" data-p="close">Close</button>`}
  else if(j.phase==="wait"){body=tgl+`<div class="pl-st" role="status"><span class="pl-dot"></span>Checking your calendars…</div><div class="pl-sk"></div><div class="pl-sk"></div><div class="pl-sk"></div>`;foot=`<button type="button" class="pl-pri" disabled>Finding the best times…</button>`}
  else if(j.phase==="timeout"||j.phase==="error"){body=tgl+`<div class="pl-err" role="alert">${esc(j.msg||"Something went wrong.")}<button type="button" class="pl-sec" data-p="retry">Retry</button></div>`;foot=""}
  else if(j.phase==="ready"||j.phase==="booking"||j.phase==="bookerr"){
-  body=tgl+`<div class="pl-ops" role="radiogroup" aria-label="Suggested times">${j.opts.map((o,i)=>optHTML(o,i,j)).join("")}</div>`+(j.phase==="bookerr"?`<div class="pl-err" role="alert">${esc(j.msg||"Couldn't book that.")}</div>`:"");
+  body=tgl+`<div class="pl-sum"><span class="pl-pl du">${esc(fmtDur(j.durReq||j.dur))}</span>${j.todayReq?`<span class="pl-pl warn">Today only</span>`:""}</div>`+(j.today&&j.opts.length<3?`<div class="pl-td"><span aria-hidden="true">☀️</span><span>${j.opts.length===1?"Only 1 slot fits":"Only "+j.opts.length+" slots fit"} today.${j.note&&!/\bslots?\b/i.test(j.note)?" "+esc(j.note):""}</span></div>`:(j.note?`<p class="pl-note">${esc(j.note)}</p>`:""))+`<div class="pl-ops" role="radiogroup" aria-label="Suggested times">${j.opts.map((o,i)=>optHTML(o,i,j)).join("")}</div>`+(j.phase==="bookerr"?`<div class="pl-err" role="alert">${esc(j.msg||"Couldn't book that.")}</div>`:"")+(j.phase==="booking"?"":`<button type="button" class="pl-sec sm" data-p="redo">Change duration</button>`);
   const o=j.opts.find((o,i)=>(+o.rank||i+1)===j.sel),blocked=!o||(Array.isArray(o.moves)&&o.moves.some(isTourMv));
   foot=j.phase==="booking"?`<button type="button" class="pl-pri" disabled><span class="pl-dot"></span>Booking…</button>`:`<button type="button" class="pl-pri" data-p="book"${blocked?" disabled":""}>Add to ${calName(j.cal)} calendar</button>`}
  else if(j.phase==="booked"){body=`<div class="pl-done" role="status"><div class="pl-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Added to your ${calName(j.cal)} calendar</b><p>${esc(j.summary||"")}</p></div>`;foot=`<button type="button" class="pl-pri" data-p="close">Done</button>`}
- const fo=document.activeElement&&sh.contains(document.activeElement)?{p:document.activeElement.dataset.p,n:document.activeElement.dataset.n,c:document.activeElement.dataset.c}:null;
+ const fo=document.activeElement&&sh.contains(document.activeElement)?{p:document.activeElement.dataset.p,n:document.activeElement.dataset.n,c:document.activeElement.dataset.c,m:document.activeElement.dataset.m}:null;
  bd.innerHTML=body;ft.innerHTML=foot;ft.hidden=!foot;
- if(fo){const q=sh.querySelector(`[data-p="${fo.p}"]${fo.n?`[data-n="${fo.n}"]`:""}${fo.c?`[data-c="${fo.c}"]`:""}`);if(q&&!q.disabled)q.focus({preventScroll:true});else ov.querySelector(".pl-x").focus({preventScroll:true})}}
-function open(t,from){lastFocus=from||document.activeElement;cur={id:t.id};
- if(!jobs[t.id]||jobs[t.id].phase==="booked"||jobs[t.id].phase==="error"||jobs[t.id].phase==="timeout")jobs[t.id]={phase:"idle",cal:prefFor(t.g),opts:[],sel:0};
+ if(fo){const q=sh.querySelector(`[data-p="${fo.p}"]${fo.n?`[data-n="${fo.n}"]`:""}${fo.c?`[data-c="${fo.c}"]`:""}${fo.m?`[data-m="${fo.m}"]`:""}`);if(q&&!q.disabled)q.focus({preventScroll:true});else ov.querySelector(".pl-x").focus({preventScroll:true})}}
+function open(t,from,today){lastFocus=from||document.activeElement;cur={id:t.id};const j0=jobs[t.id],ph=j0&&j0.phase,run=ph==="wait"||ph==="booking";
+ if(!j0||ph==="booked"||ph==="error"||ph==="timeout"||ph==="tour"||(!run&&!!j0.today!==!!today))jobs[t.id]=newJob(t,today,j0&&ph==="idle"?j0:null);
  ov.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>ov.classList.add("on"));draw();
  const f=sh.querySelector(".pl-pri:not([disabled])")||ov.querySelector(".pl-x");setTimeout(()=>f.focus({preventScroll:true}),30)}
 function close(){if(!cur)return;cur=null;ov.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{if(!cur)ov.hidden=true},RM.matches?0:220);
- const tid=lastFocus&&lastFocus.closest&&lastFocus.closest(".tk-it")?lastFocus.closest(".tk-it").dataset.id:"";render();const back=(tid&&document.querySelector(`#tkRoot .tk-it[data-id="${tid}"] [data-a="addcal"]`))||(lastFocus&&document.contains(lastFocus)?lastFocus:null);if(back)back.focus({preventScroll:true})}
+ const tid=lastFocus&&lastFocus.closest&&lastFocus.closest(".tk-it")?lastFocus.closest(".tk-it").dataset.id:"";render();const da=lastFocus&&lastFocus.dataset&&lastFocus.dataset.a==="addtoday"?"addtoday":"addcal",back=(tid&&document.querySelector(`#tkRoot .tk-it[data-id="${tid}"] [data-a="${da}"]`))||(lastFocus&&document.contains(lastFocus)?lastFocus:null);if(back)back.focus({preventScroll:true})}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function getP(pid){try{const j=await tgPost({a:"getProposal",k:tg.k,id:pid});return j&&j.ok?j.proposal:(j&&j.err==="not found"?{status:"gone"}:null)}catch(e){return null}}
 const redraw=id=>{if(cur&&cur.id===id)draw();else render()};
 async function suggest(id){const t=find(id),j=jobs[id];if(!t||!j)return;
- j.phase="wait";j.msg="";j.opts=[];j.sel=0;j.started=Date.now();redraw(id);render();
+ if(!durOK(j.dur))return;if(j.today&&tourToday()){j.phase="tour";j.msg="";redraw(id);return}
+ j.phase="wait";j.msg="";j.note="";j.opts=[];j.sel=0;j.started=Date.now();j.durReq=j.dur;j.todayReq=!!j.today;redraw(id);render();
  const due=t.d?(t.d+(t.tm?" "+t.tm:"")):"";const catL=CM[t.g]?CM[t.g].l+(t.act?" · "+AL[t.act]:""):"";
- let r;try{r=await tgPost({a:"planTask",k:tg.k,taskId:t.id,title:t.t,category:catL,due,notes:t.n||"",calendar:j.cal})}catch(e){r=null}
+ let r;try{r=await tgPost({a:"planTask",k:tg.k,taskId:t.id,title:t.t,category:catL,due,notes:t.n||"",calendar:j.cal,durationMin:j.durReq,todayOnly:j.todayReq,...(j.todayReq?{todayDate:sgtYmd(new Date())}:{})})}catch(e){r=null}
  if(!r||!r.ok||!r.proposalId){j.phase="error";j.msg=!r?(navigator.onLine===false?"You're offline. Try again when you're back online.":"Couldn't reach your planner. Please try again."):r.err==="auth"?"Sync key not accepted. Re-link Telegram sync.":"Couldn't start planning. Please try again in a minute.";redraw(id);render();return}
  j.pid=r.proposalId;
  while(jobs[id]===j&&j.phase==="wait"){if(Date.now()-j.started>MAXW){j.phase="timeout";j.msg="Your planner is taking longer than usual. Try again in a moment.";break}
   await sleep(POLL);if(jobs[id]!==j||j.phase!=="wait")return;
   const p=await getP(j.pid);if(!p)continue;
-  if(p.status==="ready"&&Array.isArray(p.options)&&p.options.length){j.opts=p.options.slice(0,3);const first=j.opts.find(o=>!(Array.isArray(o.moves)&&o.moves.some(isTourMv)));j.sel=first?(+first.rank||j.opts.indexOf(first)+1):0;j.phase="ready";break}
-  if(p.status==="error"){j.phase="error";j.msg=p.message||"Your planner couldn't find times. Please try again.";break}
+  if(p.status==="ready"&&Array.isArray(p.options)&&p.options.length){j.opts=p.options.slice(0,3);const first=j.opts.find(o=>!(Array.isArray(o.moves)&&o.moves.some(isTourMv)));j.sel=first?(+first.rank||j.opts.indexOf(first)+1):0;j.note=String(p.note||p.message||"").slice(0,300);j.phase="ready";break}
+  if(p.status==="error"){if(j.todayReq&&/\btour\b/i.test(String(p.message||""))){j.phase="tour";j.msg=String(p.message).slice(0,300)}else{j.phase="error";j.msg=p.message||"Your planner couldn't find times. Please try again."}break}
   if(p.status==="gone"){j.phase="error";j.msg="That request expired. Please try again.";break}}
  redraw(id);render()}
 async function book(id){const t=find(id),j=jobs[id];if(!t||!j||!j.sel)return;
@@ -3393,11 +3429,19 @@ async function book(id){const t=find(id),j=jobs[id];if(!t||!j||!j.sel)return;
 ov.addEventListener("click",e=>{if(e.target===ov){close();return}const b=e.target.closest("[data-p]");if(!b||!cur||b.disabled)return;const id=cur.id,j=jobs[id],t=find(id),p=b.dataset.p;
  if(p==="close")close();
  else if(p==="cal"){j.cal=b.dataset.c;if(t)savePref(t.g,j.cal);draw()}
+ else if(p==="dur"){const m=b.dataset.m;if(m==="o"){if(!j.oth){j.oth=true;j.hh=String(Math.floor(j.dur/60)||"");j.mm=String(j.dur%60||"")}j.dur=customDur(j);draw();const q=sh.querySelector('[data-p="mm"]');if(q)q.focus({preventScroll:true})}else{j.oth=false;j.dur=+m;durSave(j.dur);draw()}}
+ else if(p==="redo"){j.phase="idle";j.opts=[];j.sel=0;j.msg="";draw()}
+ else if(p==="normal"){jobs[id]=newJob(t,false,j);draw()}
  else if(p==="go"||p==="retry")suggest(id);
  else if(p==="sel"){if(b.getAttribute("aria-disabled")==="true"||j.phase==="booking")return;j.sel=+b.dataset.n;if(j.phase==="bookerr")j.phase="ready";draw()}
  else if(p==="book")book(id);
  else if(p==="link"){close();const d=document.getElementById("tkTg");if(d){d.open=true;d.scrollIntoView({block:"nearest",behavior:"smooth"})}}});
-ov.addEventListener("keydown",e=>{if(!cur)return;if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();return}
+ov.addEventListener("input",e=>{const i=e.target.closest("input[data-p]");if(!i||!cur)return;const j=jobs[cur.id];if(!j||j.phase!=="idle")return;
+ const v=i.value.replace(/\D/g,"");if(v!==i.value)i.value=v;if(i.dataset.p==="hh")j.hh=v;else j.mm=v;
+ const m=customDur(j);j.dur=m;const ok=durOK(m),ch=sh.querySelector("#plCh"),go=sh.querySelector('[data-p="go"]');
+ if(ch){ch.className="pl-ch"+(ok?"":" bad");ch.textContent=ok?"= "+fmtDur(m):"Enter 5 minutes to 8 hours"}if(go)go.disabled=!ok;if(ok)durSave(m)});
+ov.addEventListener("keydown",e=>{if(!cur)return;if(e.key==="Enter"&&e.target.matches&&e.target.matches("input[data-p]")){e.preventDefault();const g=sh.querySelector('[data-p="go"]');if(g&&!g.disabled)g.click();return}
+ if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();return}
  if(e.key==="Tab"){const f=[...sh.querySelectorAll("button:not([disabled]),[href],input:not([disabled])")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&e.target.classList.contains("pl-op")){const ops=[...sh.querySelectorAll(".pl-op:not([aria-disabled=true])")],i=ops.indexOf(e.target);const n=ops[(i+(e.key==="ArrowDown"?1:-1)+ops.length)%ops.length];if(n){e.preventDefault();n.click();const q=sh.querySelector(`.pl-op[data-n="${n.dataset.n}"]`);if(q)q.focus()}}});
 return{open,busy:id=>!!(jobs[id]&&(jobs[id].phase==="wait"||jobs[id].phase==="booking"))}
