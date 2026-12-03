@@ -3357,28 +3357,38 @@ function timeline(o){const s=new Date(o.start),e=new Date(o.end||o.start);if(isN
 function durPill(o,j){const a=Date.parse(o.start),b=Date.parse(o.end);if(isNaN(a)||isNaN(b)||b<=a)return"";const len=Math.round((b-a)/6e4),want=j.durReq||0;
  let h=want&&len!==want?`<span class="pl-pl warn" title="You asked for ${esc(fmtDur(want))}">⚠ ${esc(fmtDur(len))}, not ${esc(fmtDur(want))}</span>`:`<span class="pl-pl du">${esc(fmtDur(len))}</span>`;
  if(j.todayReq&&sgtYmd(new Date(a))!==sgtYmd(new Date()))h+=`<span class="pl-pl warn">⚠ Not today</span>`;return h}
+function optOverrides(o){if(Array.isArray(o.overrides))return o.overrides.map(x=>String(x||"").replace(/\s+/g," ").trim()).filter(Boolean).slice(0,8);
+ const t=String(o.why||"");if(!t)return[];const out=[];
+ if(/\btour day\b/i.test(t))out.push("Tour day");
+ const ov=t.match(/overlaps?:\s*([^.;\n]+)/i);if(ov)out.push("Overlaps: "+ov[1].trim());
+ else if(/\boverlaps?\b/i.test(t))out.push("Overlaps an event");
+ if(/friday prayer/i.test(t))out.push("Friday prayer");
+ if(/past 6\s*pm|after 6\s*pm/i.test(t))out.push("Past 6pm");
+ return out}
 function optHTML(o,i,j){const r=+o.rank||i+1,w=when(o),sel=j.sel===r,moves=Array.isArray(o.moves)?o.moves:[],tour=moves.some(isTourMv);
  const where=String(o.where||"").toLowerCase(),out=where==="out"||/^out\b|out of office|outside|offsite/.test(where);
  const whereL=o.place?String(o.place):(out?"Out of office":"In office");
- const d6=o.doneBy6===true?'<span class="pl-pl ok">✓ Done by 6pm</span>':o.doneBy6===false?'<span class="pl-pl late">Past 6pm</span>':"";
+ const ovs=optOverrides(o),hasPast=ovs.some(x=>/past 6\s*pm/i.test(x));
+ const d6=o.doneBy6===true?'<span class="pl-pl ok">✓ Done by 6pm</span>':(o.doneBy6===false&&!hasPast)?'<span class="pl-pl late">Past 6pm</span>':"";
+ const ovPills=ovs.map(x=>`<span class="pl-pl warn">⚠ ${esc(x)}</span>`).join("");
+ const mvHTML=j.todayReq?moves.filter(isTourMv).map(()=>`<div class="pl-mv bad">Tours can't be moved — pick another option</div>`).join(""):moves.map(m=>isTourMv(m)?`<div class="pl-mv bad">Tours can't be moved — pick another option</div>`:`<div class="pl-mv">⚠ Needs your OK: moves <b>${esc(m.title||"an event")}</b> from ${esc(mvTime(m.from))} → ${esc(mvTime(m.to))}</div>`).join("");
  const lbl=r===1?"1 · Best":String(r);
- return`<button type="button" class="pl-op r${Math.min(r,3)}" role="radio" aria-checked="${sel}" data-p="sel" data-n="${r}"${tour?' aria-disabled="true"':""} aria-label="Option ${r}: ${esc(w.day)} ${esc(w.tm)}">
+ return`<button type="button" class="pl-op r${Math.min(r,3)}" role="radio" aria-checked="${sel}" data-p="sel" data-n="${r}"${tour?' aria-disabled="true"':""} aria-label="Option ${r}: ${esc(w.day)} ${esc(w.tm)}${ovs.length?" — "+esc(ovs.join(", ")):""}">
   <div class="pl-top"><span class="pl-rk">${lbl}</span><div class="pl-when"><div class="pl-day">${esc(w.day)}</div><div class="pl-tm">${esc(w.tm)}</div></div><span class="pl-rad" aria-hidden="true"></span></div>
-  <div class="pl-pills">${durPill(o,j)}<span class="pl-pl ${out?"out":"in"}">${out?"🚗 ":"🏢 "}${esc(whereL)}</span>${o.travel?`<span class="pl-pl">⏱ ${esc(o.travel)}</span>`:""}${d6}</div>
+  <div class="pl-pills">${durPill(o,j)}<span class="pl-pl ${out?"out":"in"}">${out?"🚗 ":"🏢 "}${esc(whereL)}</span>${o.travel?`<span class="pl-pl">⏱ ${esc(o.travel)}</span>`:""}${d6}${ovPills}</div>
   ${timeline(o)}
   ${o.why?`<div class="pl-ln"><b>Why</b><span>${esc(o.why)}</span></div>`:""}
   ${o.tradeoff?`<div class="pl-ln tr"><b>Trade-off</b><span>${esc(o.tradeoff)}</span></div>`:""}
-  ${moves.map(m=>isTourMv(m)?`<div class="pl-mv bad">Tours can't be moved — pick another option</div>`:`<div class="pl-mv">⚠ Needs your OK: moves <b>${esc(m.title||"an event")}</b> from ${esc(mvTime(m.from))} → ${esc(mvTime(m.to))}</div>`).join("")}
+  ${mvHTML}
  </button>`}
 function draw(){if(!cur)return;const t=find(cur.id),j=jobs[cur.id];if(!t){close();return}
  ov.querySelector("#plTitle").textContent=t.t;ov.querySelector("#plK").textContent=j.today?"Schedule today":"Add to calendar";
  const tgl=`<div class="pl-tg" role="radiogroup" aria-label="Calendar">${["work","personal"].map(c=>`<button type="button" role="radio" class="tk-cal-${c}" style="--k:${c==="work"?"#818cf8":"#34d399"}" aria-checked="${j.cal===c}" data-p="cal" data-c="${c}"${j.phase==="booking"||j.phase==="booked"?" disabled":""}><i></i>${calName(c)}</button>`).join("")}</div>`;
  let body="",foot="";
  if(!tg.k){body=`<div class="pl-err">Link Telegram sync on this device first, so I can check your calendars.<button type="button" class="pl-sec" data-p="link">Open Telegram sync</button></div>`;foot=""}
- else if(j.phase==="idle"){const tour=j.today&&tourToday(),bad=j.oth&&!durOK(customDur(j));
+ else if(j.phase==="idle"){const bad=j.oth&&!durOK(customDur(j));
   const chips=`<div class="pl-dl" id="plDl">How long will it take?</div><div class="pl-du" role="radiogroup" aria-labelledby="plDl">${[[15,"15 mins"],[30,"30 mins"],[60,"1 hour"]].map(([m,l])=>`<button type="button" role="radio" aria-checked="${!j.oth&&j.dur===m}" data-p="dur" data-m="${m}">${l}</button>`).join("")}<button type="button" role="radio" aria-checked="${j.oth}" data-p="dur" data-m="o">Others</button></div>`+(j.oth?`<div class="pl-cu"><label><input inputmode="numeric" maxlength="2" data-p="hh" aria-label="Hours" value="${esc(j.hh)}" placeholder="0">h</label><label><input inputmode="numeric" maxlength="3" data-p="mm" aria-label="Minutes" value="${esc(j.mm)}" placeholder="0">min</label><div class="pl-ch${bad?" bad":""}" id="plCh" role="status">${bad?"Enter 5 minutes to 8 hours":"= "+esc(fmtDur(customDur(j)))}</div></div>`:"");
-  if(tour){body=tgl+`<div class="pl-td tour" role="alert"><span aria-hidden="true">🚫</span><span><b>Today is a Tour day.</b> I won't suggest a time today. Tour days are kept free of other plans.</span></div><button type="button" class="pl-sec sm" data-p="normal">Plan another day instead</button>`;foot=`<button type="button" class="pl-pri" data-p="close">Close</button>`}
-  else{body=tgl+(j.today?`<div class="pl-td"><span aria-hidden="true">☀️</span><span>Only times <b>today, ${esc(dayFmt(new Date()))}</b> (SGT). If fewer than 3 fit, you'll see as many as do.</span></div>`:"")+chips+`<p class="pl-note">Your planner checks your work, personal and family calendars and the usual rules (no Tour days, Friday prayer, done by 6pm). It gets this task's title, category, due date, note and the length you pick.</p>`+(t.scheduledAt?`<p class="pl-note">Currently on ${esc(when({start:t.scheduledAt}).day)}, ${esc(fmtHM(new Date(t.scheduledAt)))}. Picking a new time adds a new event.</p>`:"");foot=`<button type="button" class="pl-pri" data-p="go"${bad?" disabled":""}>${j.today?"Suggest times today":"Suggest 3 times"}</button>`}}
+  body=tgl+(j.today?(tourToday()?`<div class="pl-td"><span aria-hidden="true">☀️</span><span><b>Today is a Tour day.</b> Schedule today can still suggest times — only <b>today, ${esc(dayFmt(new Date()))}</b> (SGT).</span></div>`:`<div class="pl-td"><span aria-hidden="true">☀️</span><span>Only times <b>today, ${esc(dayFmt(new Date()))}</b> (SGT). Usual rules can be overridden so you always get times today; rule-breaking slots are labelled.</span></div>`):"")+chips+`<p class="pl-note">${j.today?"Schedule today can override the usual rules (Tour day, Friday prayer, done by 6pm, or a clash). Times that follow the rules come first, then up to 3 today including ones that break a rule — those will be labelled.":"Your planner checks your work, personal and family calendars and the usual rules (no Tour days, Friday prayer, done by 6pm). It gets this task's title, category, due date, note and the length you pick."}</p>`+(t.scheduledAt?`<p class="pl-note">Currently on ${esc(when({start:t.scheduledAt}).day)}, ${esc(fmtHM(new Date(t.scheduledAt)))}. Picking a new time adds a new event.</p>`:"");foot=`<button type="button" class="pl-pri" data-p="go"${bad?" disabled":""}>${j.today?"Suggest times today":"Suggest 3 times"}</button>`}
  else if(j.phase==="tour"){body=tgl+`<div class="pl-td tour" role="alert"><span aria-hidden="true">🚫</span><span><b>Today is a Tour day.</b> ${esc(j.msg&&!/^$/.test(j.msg)?j.msg:"No time is suggested on a Tour day.")}</span></div><button type="button" class="pl-sec sm" data-p="normal">Plan another day instead</button>`;foot=`<button type="button" class="pl-pri" data-p="close">Close</button>`}
  else if(j.phase==="wait"){body=tgl+`<div class="pl-st" role="status"><span class="pl-dot"></span>Checking your calendars…</div><div class="pl-sk"></div><div class="pl-sk"></div><div class="pl-sk"></div>`;foot=`<button type="button" class="pl-pri" disabled>Finding the best times…</button>`}
  else if(j.phase==="timeout"||j.phase==="error"){body=tgl+`<div class="pl-err" role="alert">${esc(j.msg||"Something went wrong.")}<button type="button" class="pl-sec" data-p="retry">Retry</button></div>`;foot=""}
@@ -3400,17 +3410,17 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function getP(pid){try{const j=await tgPost({a:"getProposal",k:tg.k,id:pid});return j&&j.ok?j.proposal:(j&&j.err==="not found"?{status:"gone"}:null)}catch(e){return null}}
 const redraw=id=>{if(cur&&cur.id===id)draw();else render()};
 async function suggest(id){const t=find(id),j=jobs[id];if(!t||!j)return;
- if(!durOK(j.dur))return;if(j.today&&tourToday()){j.phase="tour";j.msg="";redraw(id);return}
+ if(!durOK(j.dur))return;
  j.phase="wait";j.msg="";j.note="";j.opts=[];j.sel=0;j.started=Date.now();j.durReq=j.dur;j.todayReq=!!j.today;redraw(id);render();
  const due=t.d?(t.d+(t.tm?" "+t.tm:"")):"";const catL=CM[t.g]?CM[t.g].l+(t.act?" · "+AL[t.act]:""):"";
- let r;try{r=await tgPost({a:"planTask",k:tg.k,taskId:t.id,title:t.t,category:catL,due,notes:t.n||"",calendar:j.cal,durationMin:j.durReq,todayOnly:j.todayReq,...(j.todayReq?{todayDate:sgtYmd(new Date())}:{})})}catch(e){r=null}
+ let r;try{r=await tgPost({a:"planTask",k:tg.k,taskId:t.id,title:t.t,category:catL,due,notes:t.n||"",calendar:j.cal,durationMin:j.durReq,todayOnly:j.todayReq,...(j.todayReq?{todayDate:sgtYmd(new Date()),overrideRules:true}:{})})}catch(e){r=null}
  if(!r||!r.ok||!r.proposalId){j.phase="error";j.msg=!r?(navigator.onLine===false?"You're offline. Try again when you're back online.":"Couldn't reach your planner. Please try again."):r.err==="auth"?"Sync key not accepted. Re-link Telegram sync.":"Couldn't start planning. Please try again in a minute.";redraw(id);render();return}
  j.pid=r.proposalId;
  while(jobs[id]===j&&j.phase==="wait"){if(Date.now()-j.started>MAXW){j.phase="timeout";j.msg="Your planner is taking longer than usual. Try again in a moment.";break}
   await sleep(POLL);if(jobs[id]!==j||j.phase!=="wait")return;
   const p=await getP(j.pid);if(!p)continue;
   if(p.status==="ready"&&Array.isArray(p.options)&&p.options.length){j.opts=p.options.slice(0,3);const first=j.opts.find(o=>!(Array.isArray(o.moves)&&o.moves.some(isTourMv)));j.sel=first?(+first.rank||j.opts.indexOf(first)+1):0;j.note=String(p.note||p.message||"").slice(0,300);j.phase="ready";break}
-  if(p.status==="error"){if(j.todayReq&&/\btour\b/i.test(String(p.message||""))){j.phase="tour";j.msg=String(p.message).slice(0,300)}else{j.phase="error";j.msg=p.message||"Your planner couldn't find times. Please try again."}break}
+  if(p.status==="error"){j.phase="error";j.msg=p.message||"Your planner couldn't find times. Please try again.";break}
   if(p.status==="gone"){j.phase="error";j.msg="That request expired. Please try again.";break}}
  redraw(id);render()}
 async function book(id){const t=find(id),j=jobs[id];if(!t||!j||!j.sel)return;
