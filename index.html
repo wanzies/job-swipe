@@ -419,6 +419,21 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 .tk-cal-ref.spin svg{animation:tkspin .8s linear infinite}
 @keyframes tkspin{to{transform:rotate(360deg)}}
 /* device sync bar + subtasks + progress */
+/* drag and drop */
+.tk{position:relative}
+.tk-gr{flex:0 0 34px;width:34px;margin:-4px 0 -4px -2px;padding:0;border:0;background:none;color:var(--mu2);display:grid;place-items:center;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;border-radius:10px;-webkit-touch-callout:none}
+.tk-gr svg{width:20px;height:20px;fill:currentColor}.tk-gr:hover{color:var(--tx);background:rgba(255,255,255,.05)}.tk-gr:active{cursor:grabbing}
+.tk-it.lift{box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 1.5px var(--ac);transform:scale(1.015) rotate(-.4deg);opacity:.98;background:var(--s2);cursor:grabbing}
+.tk-ph{list-style:none;border:2px dashed color-mix(in srgb,var(--ac) 55%,transparent);background:var(--ac2);border-radius:14px;position:relative;box-sizing:border-box}
+.tk-ph::before{content:"";position:absolute;left:10px;right:10px;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:var(--ac);opacity:.9}
+body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overscroll-behavior:contain}
+.tk-sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.tk-sec-h .tk-sec-l{margin:0}
+.tk-so{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}.tk-so button{min-height:44px;padding:0 3px;border:0;background:none;font:inherit;cursor:pointer;display:grid;place-items:center}
+.tk-so button span{display:block;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;color:var(--mu);border:1px solid var(--bd2);background:var(--s1)}
+.tk-so button[aria-pressed=true] span{color:var(--ac);background:var(--ac2);border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+.tk-call-so{margin-left:auto;display:inline-flex}.tk-call-hd .tk-call-pill+.tk-call-so{margin-left:0}.tk-sc-rec .tk-call-n{background:color-mix(in srgb,#7dd3fc 20%,transparent);color:#7dd3fc}.tk-sc-visit .tk-call-n{background:color-mix(in srgb,#f9a8d4 20%,transparent);color:#f9a8d4}.tk-sc-call .tk-call-n{background:color-mix(in srgb,#67e8f9 20%,transparent);color:#67e8f9}
+@media (prefers-reduced-motion:reduce){.tk-it.lift{transform:none}}
+
 .tk-sy{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 8px 8px 14px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r)}
 .tk-sy-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tk-sy-t b{font-size:13px;font-weight:700;letter-spacing:-.01em}
 .tk-sy-t span{font-size:12.5px;color:var(--mu);overflow-wrap:anywhere}.tk-sy-t span.ok{color:var(--ok)}.tk-sy-t span.bad{color:var(--bad)}.tk-sy-t span.need{color:var(--warn)}
@@ -651,8 +666,8 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 @media (prefers-reduced-motion:reduce){.tk-it.new{animation:none}.tk-toast{transition:none}.tk-cal-ref.spin svg{animation:none}}
 
 .tk-cs{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:2px}
-.tk-pl.tk-cg-rec,.tk-pl.tk-cg-inv,.tk-pl.tk-cg-call,.tk-pl.tk-cg-hsa,.tk-pl.tk-cg-ccrt,.tk-pl.tk-cg-g{font-size:11.5px;font-weight:650;padding:3px 9px;background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--k)}
-.tk-cg-rec{--k:#7dd3fc}.tk-cg-inv{--k:#c4b5fd}.tk-cg-call{--k:#67e8f9}.tk-cg-hsa{--k:#fdba74}.tk-cg-ccrt{--k:#5eead4}.tk-cg-g{--k:#94a3b8}
+.tk-pl.tk-cg-rec,.tk-pl.tk-cg-inv,.tk-pl.tk-cg-call,.tk-pl.tk-cg-visit,.tk-pl.tk-cg-hsa,.tk-pl.tk-cg-ccrt,.tk-pl.tk-cg-g{font-size:11.5px;font-weight:650;padding:3px 9px;background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--k)}
+.tk-cg-rec{--k:#7dd3fc}.tk-cg-inv{--k:#c4b5fd}.tk-cg-call{--k:#67e8f9}.tk-cg-hsa{--k:#fdba74}.tk-cg-ccrt{--k:#5eead4}.tk-cg-g{--k:#94a3b8}.tk-cg-visit{--k:#f9a8d4}
 .tk-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .tk-cats .tk-sg span{min-height:40px;font-size:12.5px;border-color:color-mix(in srgb,var(--k) 40%,transparent);background:color-mix(in srgb,var(--k) 10%,transparent);color:var(--k)}
 .tk-cats .tk-sg input:checked+span{background:var(--k);color:#0b0c10;border-color:transparent}
@@ -2950,13 +2965,13 @@ return{active:v=>v?enter():leave(),get S(){return S},KEY,EX,PLAN,_dbg:{diagram,s
 /* ================= TASKS · to-do list. Data lives in localStorage only (dash-tasks-v1), never in the repo ================= */
 const TASKS=(()=>{
 const root=document.getElementById("tkRoot");if(!root)return null;
-const OPK="dash-tasks-ops-v1",SYK="dash-tasks-sync-v1";
+const OPK="dash-tasks-ops-v1",SYK="dash-tasks-sync-v1",SRK="dash-tasks-sort-v1";
 const KEY="dash-tasks-v1",NK="dash-tasks-notify-v1",NS="dash-tasks-notified-v1",VK="dash-tasks-view-v1",CALK="dash-cal-cache-v1";
 const UL=["Urgent","Not so urgent","Not urgent"];
-const CATS=[{id:"rec",l:"Recommend",sec:"Cases to recommend"},{id:"inv",l:"Investigate",sec:"Cases to investigate"},{id:"call",l:"Call",sec:"Cases to call"},{id:"hsa",l:"HSA",sec:"HSA"},{id:"ccrt",l:"CCRT",sec:"CCRT"},{id:"g",l:"General",sec:"General"}];
+const CATS=[{id:"rec",l:"Recommend",sec:"Cases to recommend"},{id:"inv",l:"Investigate",sec:"Cases to investigate"},{id:"call",l:"Call",sec:"Cases to call"},{id:"visit",l:"Visit",sec:"Cases to visit"},{id:"hsa",l:"HSA",sec:"HSA"},{id:"ccrt",l:"CCRT",sec:"CCRT"},{id:"g",l:"General",sec:"General"}];
 const CIDS=CATS.map(c=>c.id),CM=Object.fromEntries(CATS.map(c=>[c.id,c]));
 const ACTS={hsa:["send","collect"],ccrt:["send","view","collect"]},AL={send:"Send",collect:"Collect",view:"View"};
-const GALIAS={general:"g",g:"g",rec:"rec",recommend:"rec",inv:"inv",investigate:"inv",call:"call",hsa:"hsa",ccrt:"ccrt"};
+const GALIAS={general:"g",g:"g",rec:"rec",recommend:"rec",inv:"inv",investigate:"inv",call:"call",visit:"visit",hsa:"hsa",ccrt:"ccrt"};
 const CALN={work:"Work",personal:"Personal",family:"Family"};
 const RM=matchMedia("(prefers-reduced-motion: reduce)"),EASE=root.dataset.ease||"cubic-bezier(.2,.8,.2,1)",DUR=+root.dataset.dur||300;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2968,6 +2983,7 @@ const IC={
  sr:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
  sy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0112.8-5.3M19.5 12a7.5 7.5 0 01-12.8 5.3"/><path d="M17 3.8V6.5h-2.7M7 20.2V17.5h2.7"/></svg>',
  cp:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg>',
+ gr:'<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="none"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g></svg>',
  rf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0112.8-5.3"/><path d="M17 3.8V6.5h-2.7"/><path d="M19.5 12a7.5 7.5 0 01-12.8 5.3"/><path d="M7 20.2V17.5h2.7"/></svg>'
 };
 const loadView=()=>{try{return localStorage.getItem(VK)==="list"?"list":"cat"}catch(e){return"cat"}};
@@ -2981,16 +2997,16 @@ const fmtD=s=>{const p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]
 const fmtT=s=>{const p=s.split(":").map(Number);return new Date(2000,0,1,p[0],p[1]).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).replace(/\s/g," ")};
 const dueMs=t=>t.d?new Date(t.d+"T"+(t.tm||"23:59:59")).getTime():Infinity;
 const isOd=t=>!t.dn&&!!t.d&&dueMs(t)<Date.now();
-const normG=x=>{const k=String(x==null?"g":x).toLowerCase();return CIDS.includes(k)?k:(GALIAS[k]||"g")};
+const normG=x=>{const k=String(x==null?"g":x).toLowerCase();return CIDS.includes(k)?k:(GALIAS[k]||(/^[a-z]{2,12}$/.test(k)?k:"g"))};/* unknown category ids from newer versions are kept, not reset */
 const normAct=(g,a)=>{const opts=ACTS[g];if(!opts)return"";const k=String(a||"").toLowerCase();return opts.includes(k)?k:opts[0]};
 function clean(a){return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==="string"&&x.t.trim()).map(x=>{const d=/^\d{4}-\d{2}-\d{2}$/.test(x.d||"")?x.d:"",g=normG(x.g??x.cat??x.category);return{id:String(x.id||uid()),t:x.t.trim().slice(0,200),n:String(x.n||"").slice(0,1500),u:[0,1,2].includes(x.u)?x.u:1,d,tm:d&&/^\d{2}:\d{2}$/.test(x.tm||"")?x.tm:"",c:+x.c||Date.now(),dn:+x.dn||0,g,act:normAct(g,x.act??x.action),rf:String(x.rf??x.ref??"").trim().slice(0,40),...schedF(x),...syncF(x)}})}
 /* Add to calendar fields (optional; kept through load, import and Telegram merges) */
 function schedF(x){const o={},sa=String(x.scheduledAt||"");if(sa&&!isNaN(Date.parse(sa)))o.scheduledAt=sa.slice(0,40);if(x.calCal==="work"||x.calCal==="personal")o.calCal=x.calCal;return o}
 /* Device-sync fields (all optional, added forward only): prog = progress text, subs = [{id,t,dn,u,x?}] (x = deleted tombstone),
    ua = per-field update timestamps, bs = last text seen from the server (to detect two-device edits). */
-const FLD=["t","n","u","d","tm","g","act","rf","dn","scheduledAt","calCal","prog"],SEP="\n— from other device —\n";
+const FLD=["t","n","u","d","tm","g","act","rf","dn","scheduledAt","calCal","prog","ord"],SEP="\n— from other device —\n";
 function cleanSubs(a){const seen={};return(Array.isArray(a)?a:[]).slice(0,60).map(s=>{if(!s||!s.id||seen[String(s.id)])return null;const id=String(s.id).slice(0,30);seen[id]=1;const o={id,t:String(s.t||"").trim().slice(0,160),dn:+s.dn||0,u:+s.u||0};if(s.x){o.x=1;o.t="";o.dn=0}else if(!o.t)return null;return o}).filter(Boolean)}
-function syncF(x){const o={},pr=String(x.prog||"").slice(0,3000);if(pr)o.prog=pr;const sb=cleanSubs(x.subs);if(sb.length)o.subs=sb;
+function syncF(x){const o={},pr=String(x.prog||"").slice(0,3000);if(pr)o.prog=pr;if(x.ord!==""&&x.ord!=null&&isFinite(+x.ord))o.ord=+x.ord;const sb=cleanSubs(x.subs);if(sb.length)o.subs=sb;
  if(x.ua&&typeof x.ua==="object"){const u={};FLD.forEach(k=>{if(+x.ua[k]>0)u[k]=+x.ua[k]});if(Object.keys(u).length)o.ua=u}
  if(x.bs&&typeof x.bs==="object")o.bs={n:String(x.bs.n||"").slice(0,1500),prog:String(x.bs.prog||"").slice(0,3000)};return o}
 const subsOf=t=>(t.subs||[]).filter(x=>!x.x);
@@ -3001,6 +3017,13 @@ function save(){track();try{localStorage.setItem(KEY,JSON.stringify({v:1,tasks:T
 function saveView(){try{localStorage.setItem(VK,ui.vw)}catch(e){}}
 /* priority: urgency, then soonest expiry (no date last), then newest */
 const cmp=(a,b)=>a.u-b.u||(dueMs(a)-dueMs(b))||b.c-a.c;
+/* manual order: ord (fractional, synced). Tasks without ord (new or never moved) sit on top in auto order. Sort choice per list is local (dash-tasks-sort-v1). */
+const manualCmp=(a,b)=>{const A=a.ord!=null,B=b.ord!=null;if(A!==B)return A?1:-1;if(!A)return cmp(a,b);return a.ord-b.ord||cmp(a,b)};
+const PW=["call","rec","visit","main"];const prefFrom=o=>{const r={};PW.forEach(w=>{r[w]=o&&o[w]==="manual"?"manual":"auto"});return r};
+let pref=(()=>{try{return prefFrom(JSON.parse(localStorage.getItem(SRK)||"null"))}catch(e){return prefFrom(null)}})();
+const prefSave=()=>{try{localStorage.setItem(SRK,JSON.stringify(pref))}catch(e){}};
+const sorter=w=>pref[w]==="manual"?manualCmp:cmp;
+const sortSeg=w=>`<div class="tk-so" role="group" aria-label="Sort ${w==="main"?"tasks":(SECS.find(x=>x.g===w)||{h:"tasks"}).h}"><button type="button" data-a="sort" data-w="${w}" data-v="auto" aria-pressed="${pref[w]!=="manual"}"><span>Auto</span></button><button type="button" data-a="sort" data-w="${w}" data-v="manual" aria-pressed="${pref[w]==="manual"}"><span>Manual</span></button></div>`;
 function rel(t){if(!t.d)return null;const now=Date.now(),dd=dayNum(t.d)-dayNum(ymd()),ts=t.tm?" · "+fmtT(t.tm):"",ms=dueMs(t);
  if(ms<now){if(dd===0){const m=Math.max(1,Math.floor((now-ms)/6e4));return{x:"Overdue "+(m<60?m+"m":Math.floor(m/60)+"h"),k:"od"}}const n=-dd;return{x:"Overdue "+n+" day"+(n>1?"s":""),k:"od"}}
  if(dd===0)return{x:"Due today"+ts,k:"td"};if(dd===1)return{x:"Due tomorrow"+ts,k:"tm"};if(dd<=45)return{x:"Due "+fmtD(t.d),k:""};return{x:"Due "+fmtD(t.d),k:""}}
@@ -3009,16 +3032,21 @@ const catSeg=(nm,v)=>`<div class="tk-cats" role="radiogroup" aria-label="Categor
 function actHTML(nm,g,v){const opts=ACTS[g];if(!opts)return`<div class="tk-acts" hidden></div>`;const cur=opts.includes(v)?v:opts[0];return`<div class="tk-acts" role="radiogroup" aria-label="Action">${opts.map(a=>`<label class="tk-sg tk-act"><input type="radio" name="${nm}" value="${a}"${a===cur?" checked":""}><span>${AL[a]}</span></label>`).join("")}</div>`}
 const refHTML=(g,v)=>`<div class="tk-refw"${g==="g"?" hidden":""}><label><span>Case / ref no.</span><input class="tk-in" name="rf" maxlength="40" value="${esc(v||"")}" placeholder="e.g. IO-1234" autocomplete="off" aria-label="Case or reference number"></label><p class="tk-hint tk-rh">Saved only on this device</p></div>`;
 function syncForm(f){if(!f)return;const g=(f.querySelector('input[name="gA"]:checked,input[name="gE"]:checked')||{}).value||"g";const nm=f.id==="tkAdd"?"aA":"aE";const cur=(f.querySelector('input[name="'+nm+'"]:checked')||{}).value||"";const wrap=f.querySelector(".tk-acts");if(wrap){const tmp=document.createElement("div");tmp.innerHTML=actHTML(nm,g,cur);wrap.replaceWith(tmp.firstChild)}const rw=f.querySelector(".tk-refw");if(rw)rw.hidden=g==="g"}
+const SECS=[{g:"call",id:"Call",h:"To call",ph:"Who / case to call…",al:"Who or case to call",empty:"No calls queued — aim for 2 statements on non-Tour days"},
+ {g:"rec",id:"Rec",h:"To recommend",ph:"Case to recommend…",al:"Case to recommend",empty:"No cases waiting for a recommendation"},
+ {g:"visit",id:"Visit",h:"To visit",ph:"Where / case to visit…",al:"Where or case to visit",empty:"No visits planned"}];
+const SECG=SECS.map(x=>x.g);
+const secHTML=x=>`<section class="tk-call tk-sc-${x.g}" id="tk${x.id}" aria-label="${x.h}">
+  <div class="tk-call-hd"><h2>${x.h}</h2><span class="tk-call-n" id="tk${x.id}N">0</span>${x.g==="call"?'<span class="tk-call-pill" id="tkCallPill">2 statements/day</span>':""}<span class="tk-call-so" id="tk${x.id}Sort"></span></div>
+  <form class="tk-call-add" id="tk${x.id}Add" data-g="${x.g}" autocomplete="off" aria-label="Add: ${x.h}">
+   <input class="tk-in" id="tk${x.id}T" name="t" maxlength="200" placeholder="${x.ph}" aria-label="${x.al}" enterkeyhint="done"><button class="tk-go" type="submit">+ Add</button>
+  </form>
+  <div class="tk-call-ls tk-secls" id="tk${x.id}Ls" data-g="${x.g}"></div>
+ </section>`;
 root.innerHTML=`<div class="tk">
  <div class="tk-sy" id="tkSy"><div class="tk-sy-t"><b>Device sync</b><span id="tkSyS" aria-live="polite" role="status"></span></div><button type="button" class="tk-sy-b" data-a="syncnow" id="tkSyB" aria-label="Sync tasks across devices"><i>${IC.sy}</i><span>Sync</span></button></div>
  <div class="tk-cal" id="tkCal" aria-label="Today and tomorrow schedule"></div>
- <section class="tk-call" id="tkCall" aria-label="To call">
-  <div class="tk-call-hd"><h2>To call</h2><span class="tk-call-n" id="tkCallN">0</span><span class="tk-call-pill" id="tkCallPill">2 statements/day</span></div>
-  <form class="tk-call-add" id="tkCallAdd" autocomplete="off" aria-label="Add a call">
-   <input class="tk-in" id="tkCallT" name="t" maxlength="200" placeholder="Who / case to call…" aria-label="Who or case to call" enterkeyhint="done"><button class="tk-go" type="submit">+ Add</button>
-  </form>
-  <div class="tk-call-ls" id="tkCallLs"></div>
- </section>
+ ${SECS.map(secHTML).join("")}
  <div class="tk-hd" id="tkHd"></div>
  <form class="tk-add" id="tkAdd" autocomplete="off" aria-label="Add a task">
   <div class="tk-r1"><input class="tk-in" id="tkT" name="t" maxlength="200" placeholder="Add a task…" aria-label="Task title" enterkeyhint="done"><button class="tk-go" type="submit">Add</button></div>
@@ -3113,9 +3141,9 @@ async function calFetch(){if(!tg.k){renderCal();return}if(cal.loading)return;cal
  catch(e){cal.err=navigator.onLine===false?"Offline":"Couldn't refresh"}
  cal.loading=false;renderCal()}
 
-function catMark(t){if(t.g==="hsa"||t.g==="ccrt"){return`<span class="tk-tag tk-cg-${t.g}">${CM[t.g].l} · ${AL[t.act]}</span>`}if(t.g!=="g")return`<span class="tk-tag tk-cg-${t.g}">${CM[t.g].l}</span>`;return""}
+function catMark(t){if(t.g==="hsa"||t.g==="ccrt"){return`<span class="tk-tag tk-cg-${t.g}">${CM[t.g].l} · ${AL[t.act]}</span>`}if(t.g!=="g"&&CM[t.g])return`<span class="tk-tag tk-cg-${t.g}">${CM[t.g].l}</span>`;return""}
 function itm(t){const r=rel(t),dn=!!t.dn,od=isOd(t);
- return`<li class="tk-it tk-u${t.u}${od?" od":""}${dn?" dn":""}" data-id="${t.id}">
+ return`<li class="tk-it tk-u${t.u}${od?" od":""}${dn?" dn":""}" data-id="${t.id}">${dn?"":`<button type="button" class="tk-gr" data-a="grip" aria-label="Reorder: ${esc(t.t)}. Drag, or press arrow up or down" title="Drag to reorder">${IC.gr}</button>`}
  <button type="button" class="tk-ck" role="checkbox" aria-checked="${dn}" data-a="ck" aria-label="${dn?"Mark not done":"Mark done"}: ${esc(t.t)}"><i>${IC.ck}</i></button>
  <button type="button" class="tk-bd" data-a="edit" aria-label="${dn?"View":"Edit"} task: ${esc(t.t)}"><div class="tk-tt">${esc(t.t)}</div>
   <div class="tk-meta">${catMark(t)}${t.rf?`<span class="tk-rf">${esc(t.rf)}</span>`:""}${subChip(t)}${dn?`<span class="tk-due">Done ${fmtD(ymd(new Date(t.dn)))}</span>`:(r?`<span class="tk-due ${r.k}">${r.k==="od"?IC.al:""}${r.x}</span>`:"")}</div>
@@ -3141,8 +3169,6 @@ function edt(t){return`<li class="tk-it tk-ed tk-u${t.u}" data-id="${t.id}"><for
  <div class="tk-ea"><button type="button" data-a="del">Delete</button><button type="button" data-a="cancel">Cancel</button><button type="submit" class="tk-go">Save</button></div></form></li>`}
 function tourToday(){const today=sgtYmd(new Date());return cal.events.some(ev=>onDay(ev,today)&&/\btour\b/i.test(String(ev.title||"")))}
 function renderCallPill(){
- const n=T.filter(t=>!t.dn&&t.g==="call").length;
- const badge=$("#tkCallN");if(badge)badge.textContent=n;
  const pill=$("#tkCallPill");if(!pill)return;
  const tour=tourToday();
  pill.textContent=tour?"Tour day · off":"2 statements/day";
@@ -3150,18 +3176,22 @@ function renderCallPill(){
 }
 function renderCall(){
  renderCallPill();
- const calls=T.filter(t=>!t.dn&&t.g==="call").sort(cmp);
- const ls=$("#tkCallLs");if(!ls)return;
- if(!calls.length)ls.innerHTML=`<div class="tk-call-empty">No calls queued — aim for 2 statements on non-Tour days</div>`;
- else ls.innerHTML=`<ul class="tk-ls" aria-label="To call">${calls.map(t=>ui.ed===t.id?edt(t):itm(t)).join("")}</ul>`;
+ SECS.forEach(x=>{
+  const items=T.filter(t=>!t.dn&&t.g===x.g).sort(sorter(x.g));
+  const badge=$("#tk"+x.id+"N");if(badge)badge.textContent=items.length;
+  const so=$("#tk"+x.id+"Sort");if(so)so.innerHTML=items.length>1?sortSeg(x.g):"";
+  const ls=$("#tk"+x.id+"Ls");if(!ls)return;
+  if(!items.length)ls.innerHTML=`<div class="tk-call-empty">${x.empty}</div>`;
+  else ls.innerHTML=`<ul class="tk-ls" aria-label="${x.h}">${items.map(t=>ui.ed===t.id?edt(t):itm(t)).join("")}</ul>`})
 }
 const emptyHTML=(T,act,isDone)=>`<div class="tk-empty">${IC.ok}<b>${!T.length?"Nothing to do":isDone?"No completed tasks":!act.length?"You're all caught up":"No tasks match"}</b><span>${!T.length?"Add your first task above. Urgent ones float to the top.":isDone?"Completed tasks will land here.":!act.length?"Finished tasks are in Done below.":"Try another filter or clear the search."}</span></div>`;
-function inFilt(t,f){if(f==="all")return true;if(f==="0")return t.u===0;if(f==="hsa")return t.g==="hsa";if(f==="ccrt")return t.g==="ccrt";if(f==="cases")return t.g==="rec"||t.g==="inv"||t.g==="call";if(f==="done")return true;return true}
+function inFilt(t,f){if(f==="all")return true;if(f==="0")return t.u===0;if(f==="hsa")return t.g==="hsa";if(f==="ccrt")return t.g==="ccrt";if(f==="cases")return t.g==="rec"||t.g==="inv"||t.g==="call"||t.g==="visit";if(f==="done")return true;return true}
 function render(){
- const fa=document.activeElement,fi=fa&&fa.closest?fa.closest("#tkLs .tk-it:not(.tk-ed),#tkCallLs .tk-it:not(.tk-ed)"):null,fk=fi?{id:fi.dataset.id,a:fa.dataset.a}:null;
- const old=new Map();if(!RM.matches&&root.offsetWidth&&!ui.first)$$("#tkLs .tk-it,#tkCallLs .tk-it").forEach(e=>old.set(e.dataset.id,e.getBoundingClientRect().top));
+ if(ui.drag){ui.dirty=true;return}
+ const fa=document.activeElement,fi=fa&&fa.closest?fa.closest("#tkLs .tk-it:not(.tk-ed),.tk-secls .tk-it:not(.tk-ed)"):null,fk=fi?{id:fi.dataset.id,a:fa.dataset.a}:null;
+ const old=new Map();if(!RM.matches&&root.offsetWidth&&!ui.first)$$("#tkLs .tk-it,.tk-secls .tk-it").forEach(e=>old.set(e.dataset.id,e.getBoundingClientRect().top));
  const act=T.filter(t=>!t.dn).sort(cmp),dn=T.filter(t=>t.dn).sort((a,b)=>b.dn-a.dn);
- const c={all:act.length,0:act.filter(t=>t.u===0).length,hsa:act.filter(t=>t.g==="hsa").length,ccrt:act.filter(t=>t.g==="ccrt").length,cases:act.filter(t=>t.g==="rec"||t.g==="inv"||t.g==="call").length,done:dn.length,od:act.filter(isOd).length};
+ const c={all:act.length,0:act.filter(t=>t.u===0).length,hsa:act.filter(t=>t.g==="hsa").length,ccrt:act.filter(t=>t.g==="ccrt").length,cases:act.filter(t=>t.g==="rec"||t.g==="inv"||t.g==="call"||t.g==="visit").length,done:dn.length,od:act.filter(isOd).length};
  const hd=$("#tkHd");
  if(hd)hd.innerHTML=`<div class="tk-hd-l">${c.all?`<span class="tk-ct"><b class="num">${c.all}</b> open</span>`:`<span class="tk-ct">${T.length?"All caught up":"No tasks yet"}</span>`}${c[0]?`<span class="tk-pl tk-u0">${c[0]} urgent</span>`:""}${c.od?`<span class="tk-pl od">${c.od} overdue</span>`:""}</div>
   <button type="button" class="tk-ico" data-a="search" aria-label="Search tasks" aria-pressed="${ui.find}">${IC.sr}</button>
@@ -3171,17 +3201,17 @@ function render(){
  const q=ui.q.trim().toLowerCase(),mt=t=>!q||(t.t+" "+t.n+" "+(t.prog||"")+" "+subsOf(t).map(x=>x.t).join(" ")+" "+(t.rf||"")).toLowerCase().includes(q);
  const showDone=ui.f==="done";
  const hideCallsInMain=ui.f==="all"&&!q;
- const vis=(showDone?dn:act).filter(t=>inFilt(t,ui.f)&&mt(t)&&!(hideCallsInMain&&t.g==="call"));
+ const vis=(showDone?dn:act).filter(t=>inFilt(t,ui.f)&&mt(t)&&!(hideCallsInMain&&SECG.includes(t.g)));if(!showDone&&pref.main==="manual")vis.sort(manualCmp);
  renderCall();
  if(!vis.length)$("#tkLs").innerHTML=hideCallsInMain?"":emptyHTML(T,act,showDone);
- else $("#tkLs").innerHTML=`${hideCallsInMain?`<div class="tk-sec-l">Other tasks</div>`:""}<ul class="tk-ls" aria-label="${showDone?"Done tasks":hideCallsInMain?"Other tasks":"Tasks"}">${vis.map(t=>ui.ed===t.id?edt(t):itm(t)).join("")}</ul>`;
+ else $("#tkLs").innerHTML=`${showDone?"":`<div class="tk-sec-h"><span class="tk-sec-l">${hideCallsInMain?"Other tasks":"Tasks"}</span>${vis.length>1?sortSeg("main"):""}</div>`}<ul class="tk-ls" aria-label="${showDone?"Done tasks":hideCallsInMain?"Other tasks":"Tasks"}">${vis.map(t=>ui.ed===t.id?edt(t):itm(t)).join("")}</ul>`;
  const dv=showDone?[]:dn.filter(mt);
  $("#tkDn").innerHTML=dv.length?`<details class="tk-dn"${ui.dOpen?" open":""}><summary>Completed <b class="num">${dv.length}</b></summary><ul class="tk-ls" aria-label="Completed tasks">${dv.map(t=>itm(t)).join("")}</ul><button type="button" class="tk-clr" data-a="clr">Clear completed</button></details>`:"";
- if(old.size){const els=$$("#tkLs .tk-it,#tkCallLs .tk-it"),mv=[];els.forEach(e=>{const p=old.get(e.dataset.id);if(p==null){e.classList.add("new");return}const dy=p-e.getBoundingClientRect().top;if(Math.abs(dy)>1){e.style.transition="none";e.style.transform=`translateY(${dy}px)`;mv.push(e)}});
+ if(old.size){const els=$$("#tkLs .tk-it,.tk-secls .tk-it"),mv=[];els.forEach(e=>{const p=old.get(e.dataset.id);if(p==null){e.classList.add("new");return}const dy=p-e.getBoundingClientRect().top;if(Math.abs(dy)>1){e.style.transition="none";e.style.transform=`translateY(${dy}px)`;mv.push(e)}});
   if(mv.length){void root.offsetWidth;mv.forEach(e=>{e.style.transition=`transform ${DUR}ms ${EASE}`;e.style.transform="";setTimeout(()=>{e.style.transition=""},DUR+50)})}}
  ui.first=false;
  const add=$("#tkAdd");if(add){add.classList.toggle("open",ui.addOpen);const b=$("#tkMore");if(b)b.setAttribute("aria-expanded",String(ui.addOpen))}
- if(ui.fe){ui.fe=false;const i=$("#tkCallLs .tk-ed input[name=t],#tkLs .tk-ed input[name=t]");if(ui.fp){ui.fp=false;const pa=$("#tkCallLs .tk-ed textarea[name=prog],#tkLs .tk-ed textarea[name=prog]");if(pa){pa.focus();pa.setSelectionRange(pa.value.length,pa.value.length);pa.scrollIntoView({block:"center"})}}else if(i){i.focus();i.select()}}
+ if(ui.fe){ui.fe=false;const i=$(".tk-secls .tk-ed input[name=t],#tkLs .tk-ed input[name=t]");if(ui.fp){ui.fp=false;const pa=$(".tk-secls .tk-ed textarea[name=prog],#tkLs .tk-ed textarea[name=prog]");if(pa){pa.focus();pa.setSelectionRange(pa.value.length,pa.value.length);pa.scrollIntoView({block:"center"})}}else if(i){i.focus();i.select()}}
  else if(fk){const b=root.querySelector(`.tk-it[data-id="${fk.id}"] [data-a="${fk.a}"]`);if(b)b.focus({preventScroll:true})}
 }
 const find=id=>T.find(t=>t.id===id);
@@ -3196,6 +3226,8 @@ root.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!r
  else if(a==="subck"||a==="subdel"){const li2=b.closest(".tk-sr"),tk=find(b.closest(".tk-it").dataset.id),sb=tk&&(tk.subs||[]).find(x=>x.id===li2.dataset.sid);if(sb){sb.u=NOW();if(a==="subck")sb.dn=sb.dn?0:NOW();else{sb.x=1;sb.t="";sb.dn=0}save();subRefresh(b.closest("form"),tk)}}
  else if(a==="addcal"&&t)PL.open(t,b)
  else if(a==="cancel"){ui.ed=null;render()}
+ else if(a==="sort"){pref[b.dataset.w]=b.dataset.v==="manual"?"manual":"auto";prefSave();render()}
+ else if(a==="grip"){}
  else if(a==="del"&&t){if(ui.ed===t.id)ui.ed=null;del(t)}
  else if(a==="f"){ui.f=b.dataset.f;if(ui.f!=="done")ui.dOpen=false;render()}
  else if(a==="q"){const f=b.closest("form"),d=new Date();d.setDate(d.getDate()+(+b.dataset.n));f.elements.d.value=ymd(d);f.elements.tm.disabled=false;if(ui.addOpen===false&&f.id==="tkAdd"){ui.addOpen=true;$("#tkAdd").classList.add("open")}}
@@ -3213,12 +3245,55 @@ root.addEventListener("keydown",e=>{if(e.key==="Escape"&&ui.ed){ui.ed=null;rende
 function subAdd(t,f){const i=f.elements.sb,v=i.value.trim();if(!v){i.focus();return}if(subsOf(t).length>=40){toast("40 subtasks max per task");return}t.subs=(t.subs||[]).concat([{id:uid(),t:v.slice(0,160),dn:0,u:NOW()}]);i.value="";save();subRefresh(f,t);i.focus()}
 function subRefresh(f,t){const l=f.querySelector(".tk-sub-l"),c=f.querySelector(".tk-sub-c");if(l)l.innerHTML=subRows(t);if(c)c.textContent=subCount(t)}
 root.addEventListener("submit",e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
- if(f.id==="tkCallAdd"){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
-  add({t:title,n:"",u:1,d:"",tm:"",g:"call",act:"",rf:""});f.reset();f.elements.t.focus()}
+ if(f.classList.contains("tk-call-add")){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
+  add({t:title,n:"",u:1,d:"",tm:"",g:f.dataset.g||"call",act:"",rf:""});f.reset();f.elements.t.focus()}
  else if(f.id==="tkAdd"){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
   add({t:title,n:fd.get("n"),u:+fd.get("uA"),d:fd.get("d"),tm:fd.get("tm"),g:fd.get("gA"),act:fd.get("aA"),rf:fd.get("rf")});f.reset();f.elements.tm.disabled=true;syncForm(f);ui.addOpen=false;$("#tkAdd").classList.remove("open");const mb=$("#tkMore");if(mb)mb.setAttribute("aria-expanded","false");f.elements.t.focus()}
  else if(f.classList.contains("tk-ef")){const t=find(f.closest(".tk-it").dataset.id),title=String(fd.get("t")||"").trim();if(!t)return;if(!title){f.elements.t.focus();return}
   const o=clean([{t:title,n:"",u:+fd.get("uE"),d:fd.get("d"),tm:fd.get("tm"),g:fd.get("gE"),act:fd.get("aE"),rf:fd.get("rf")}])[0];const og=ui.orig&&ui.orig.id===t.id?ui.orig:{n:t.n||"",prog:t.prog||""};t.t=o.t;t.n=mergeText(t.n,String(fd.get("n")||"").slice(0,1500),og.n,1500);if(fd.has("prog")){const pv=mergeText(t.prog,String(fd.get("prog")||"").slice(0,3000),og.prog,3000);if(pv)t.prog=pv;else delete t.prog}t.u=o.u;t.d=o.d;t.tm=o.tm;t.g=o.g;t.act=o.act;t.rf=o.rf;ui.ed=null;ui.orig=null;save();render()}});
+/* ---- Drag and drop (grip handle) + keyboard (arrow keys on the handle). Pointer events cover mouse, touch and pen. ---- */
+function reorder(vis,mid,which){
+ const was=pref[which]==="manual",open=T.filter(t=>!t.dn),base=open.slice().sort(was?manualCmp:cmp),mv=base.find(t=>t.id===mid);if(!mv)return;
+ const rest=base.filter(t=>t!==mv),pos=vis.indexOf(mid);let ins;
+ if(pos>0){ins=rest.findIndex(t=>t.id===vis[pos-1])+1}else{const n=vis.length>1?rest.findIndex(t=>t.id===vis[1]):-1;ins=n<0?0:n}
+ const fin=rest.slice();fin.splice(ins,0,mv);
+ if(was&&open.every(t=>t.ord!=null)){const i=fin.indexOf(mv),lo=i>0?fin[i-1].ord:null,hi=i<fin.length-1?fin[i+1].ord:null;let v;
+  if(lo==null&&hi==null)v=1024;else if(lo==null)v=hi-1024;else if(hi==null)v=lo+1024;else v=(lo+hi)/2;
+  if(lo!=null&&hi!=null&&Math.abs(hi-lo)<1e-4)fin.forEach((t,k)=>{t.ord=(k+1)*1024});else mv.ord=v}
+ else fin.forEach((t,k)=>{t.ord=(k+1)*1024});
+ pref[which]="manual";prefSave();save();render()}
+const listOf=ul=>{const s=ul&&ul.closest(".tk-secls");return s?s.dataset.g:"main"};
+let dg=null,dgRaf=0;
+function dgPlace(){if(!dg||!dg.on)return;const py=dg.py,sib=[...dg.ul.children].filter(c=>c!==dg.li&&c!==dg.ph);let before=null;
+ for(const c of sib){const r=c.getBoundingClientRect();if(py<r.top+r.height/2){before=c;break}}
+ if(before){if(dg.ph.nextSibling!==before)dg.ul.insertBefore(dg.ph,before)}else if(dg.ul.lastElementChild!==dg.ph)dg.ul.appendChild(dg.ph)}
+const dgSc=()=>root.closest(".screen")||document.scrollingElement;
+function dgTop(){const c=dg.cont.getBoundingClientRect();dg.li.style.top=(dg.py-dg.off-c.top)+"px"}
+function dgLoop(){if(!dg||!dg.on)return;const py=dg.py,sc=dgSc(),r=sc.getBoundingClientRect?sc.getBoundingClientRect():{top:0,bottom:innerHeight},top=Math.max(r.top,0)+80,bot=Math.min(r.bottom,innerHeight)-110,z=70;let d=0;
+ if(py<top)d=-Math.min(20,Math.ceil((top-py)/z*20)||1);else if(py>bot)d=Math.min(20,Math.ceil((py-bot)/z*20)||1);
+ if(d){const b=sc.scrollTop;sc.scrollTop=b+d;if(sc.scrollTop!==b){dgTop();dgPlace()}}dgRaf=requestAnimationFrame(dgLoop)}
+function dgStart(){const li=dg.li,r=li.getBoundingClientRect();dg.on=true;ui.drag=true;dg.off=dg.py-r.top;
+ const ph=document.createElement("li");ph.className="tk-ph";ph.style.height=r.height+"px";ph.setAttribute("aria-hidden","true");dg.ph=ph;li.after(ph);
+ dg.cont=root.querySelector(".tk");const cr=dg.cont.getBoundingClientRect();li.style.cssText=`position:absolute;left:${r.left-cr.left}px;top:${r.top-cr.top}px;width:${r.width}px;margin:0;z-index:60;pointer-events:none`;li.classList.add("lift");
+ document.body.classList.add("tk-dragging");if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}dgRaf=requestAnimationFrame(dgLoop)}
+function dgEnd(commit){if(!dg)return;const d=dg;dg=null;cancelAnimationFrame(dgRaf);document.body.classList.remove("tk-dragging");
+ try{d.h.releasePointerCapture(d.pid)}catch(e){}
+ if(!d.on)return;
+ const ids=[...d.ul.children].map(c=>c===d.ph?d.id:(c===d.li?null:c.dataset.id)).filter(Boolean);
+ d.li.style.cssText="";d.li.classList.remove("lift");d.ph.remove();ui.drag=false;ui.dirty=false;
+ const orig=[...d.ul.children].filter(c=>c.dataset&&c.dataset.id).map(c=>c.dataset.id);
+ if(commit&&orig.join()!==ids.join())reorder(ids,d.id,listOf(d.ul));else render()}
+root.addEventListener("pointerdown",e=>{const h=e.target.closest(".tk-gr");if(!h||(e.pointerType==="mouse"&&e.button!==0))return;const li=h.closest(".tk-it");if(!li||li.classList.contains("tk-ed"))return;
+ e.preventDefault();dg={li,ul:li.parentElement,id:li.dataset.id,h,pid:e.pointerId,x0:e.clientX,y0:e.clientY,py:e.clientY,on:false};try{h.setPointerCapture(e.pointerId)}catch(x){}});
+addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.pid)return;dg.py=e.clientY;if(!dg.on){if(Math.abs(e.clientY-dg.y0)+Math.abs(e.clientX-dg.x0)<5)return;dgStart()}
+ e.preventDefault();dgTop();dgPlace()},{passive:false});
+addEventListener("pointerup",e=>{if(dg&&e.pointerId===dg.pid)dgEnd(true)});
+addEventListener("pointercancel",e=>{if(dg&&e.pointerId===dg.pid)dgEnd(false)});
+root.addEventListener("contextmenu",e=>{if(e.target.closest(".tk-gr"))e.preventDefault()});
+root.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".tk-gr");if(!h||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;
+ e.preventDefault();const li=h.closest(".tk-it"),ul=li.parentElement,ids=[...ul.children].map(c=>c.dataset.id).filter(Boolean),i=ids.indexOf(li.dataset.id),j=i+(e.key==="ArrowUp"?-1:1);
+ if(i<0||j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];const id=li.dataset.id;reorder(ids,id,listOf(ul));
+ const nb=root.querySelector(`.tk-it[data-id="${id}"] .tk-gr`);if(nb)nb.focus({preventScroll:false})});
 function exportJ(){const b=new Blob([JSON.stringify({v:1,exported:new Date().toISOString(),tasks:T},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tasks-backup-"+ymd()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("Backup downloaded")}
 $("#tkFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const o=JSON.parse(r.result),a=clean(Array.isArray(o)?o:o.tasks);if(!a.length)throw 0;const m=new Map(T.map(t=>[t.id,t]));a.forEach(t=>m.set(t.id,t));T=[...m.values()];save();render();toast("Imported "+a.length+" task"+(a.length>1?"s":""))}catch(x){toast("That file isn't a task backup")}};
@@ -3432,10 +3507,13 @@ function mergeServer(j){
   const hasAdd=pend.some(o=>opTid(o)===t.id&&o.kind==="add");
   if(tombs[t.id]!=null&&!hasAdd)continue;/* deleted on another device */
   out.push(t);if(!pend.some(o=>opTid(o)===t.id))heal.push(t)/* server lost it: send it again */}
+ const ordB=new Map(T.map(t=>[t.id,t.ord]));
  T=out;
  meta.sn={};T.forEach(t=>{meta.sn[t.id]=fpOf(t)});
  heal.forEach(t=>{const ops=opsGet();t.ua=t.ua||{};ops.push({opId:uid()+uid(),at:NOW(),kind:"add",id:t.id,task:pub(t)});opsPut(ops)});
  try{localStorage.setItem(KEY,JSON.stringify({v:1,tasks:T}))}catch(e){}
+ let ordCh=false;for(const t of T){if(t.ord!=null&&ordB.get(t.id)!==t.ord)ordCh=true}
+ if(ordCh){let sw=false;PW.forEach(w=>{if(pref[w]!=="manual"){pref[w]="manual";sw=true}});if(sw)prefSave()}
  let ch=0;for(const t of T){const b=before.get(t.id);if(b!==JSON.stringify(fpOf(t)))ch++}for(const id of before.keys())if(!T.some(t=>t.id===id))ch++;
  if(ui.ed&&!find(ui.ed)){ui.ed=null;ui.orig=null}
  if(ch&&!ui.ed)render();
@@ -3484,7 +3562,7 @@ root.querySelector("#tgKey").addEventListener("keydown",e=>{if(e.key==="Enter"){
 addEventListener("online",()=>{if(tg.k){if(sy.kind==="offline"||sy.kind==="retry")sy.kind="";tgSync({auto:true,retry:true})}});addEventListener("offline",()=>{if(tg.k){failSync("offline");syUI()}});
 addEventListener("storage",e=>{if(e.key===TGK){try{const o=JSON.parse(e.newValue||"null");if(o)tg=Object.assign(tg,o)}catch(x){}tgUI();renderCal()}if(e.key===CALK&&e.newValue){try{const o=JSON.parse(e.newValue);if(o&&Array.isArray(o.events)){cal.updatedAt=o.updatedAt||cal.updatedAt;cal.events=o.events;renderCal()}}catch(x){}}});
 setInterval(()=>{if(!document.hidden)tgUI()},60e3);
-addEventListener("storage",e=>{if(e.key===SYK)meta=metaLoad();if(e.key===KEY){T=load();if(!ui.ed)render();syUI()}if(e.key===OPK)syUI();if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
+addEventListener("storage",e=>{if(e.key===SRK){try{const o=JSON.parse(e.newValue||"null");if(o){pref=prefFrom(o);if(!ui.ed)render()}}catch(x){}}if(e.key===SYK)meta=metaLoad();if(e.key===KEY){T=load();if(!ui.ed)render();syUI()}if(e.key===OPK)syUI();if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!ui.ed){render();nfCheck()}if(tg.k){tgSync({auto:true,retry:true});calFetch()}syUI()}});
 setInterval(()=>{if(!ui.ed&&!document.hidden){render();nfCheck()}},60e3);
 setInterval(()=>{if(!document.hidden&&tg.k)tgSync({auto:true})},60e3);setInterval(()=>{if(!document.hidden)syUI()},30e3);
