@@ -604,6 +604,12 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .pl-td.tour{color:#fecaca;background:rgba(248,113,113,.10);border-color:rgba(248,113,113,.3)}
 .pl-sum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pl-pl.du{background:rgba(96,165,250,.14);color:#93c5fd}.pl-pl.warn{background:rgba(251,191,36,.16);color:#fcd34d}
+.pl-pg{display:flex;flex-direction:column;gap:8px;padding:2px 2px 4px}
+.pl-pgt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;color:var(--mu)}
+.pl-pgn{display:flex;gap:6px;align-items:baseline;font-variant-numeric:tabular-nums;white-space:nowrap}.pl-pgn b{font-size:20px;color:var(--tx);letter-spacing:-.02em}.pl-pgn i{font-style:normal;opacity:.5}
+.pl-pgb{height:8px;border-radius:99px;background:var(--s3);overflow:hidden}
+.pl-pgb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--ac),#7dd3fc);transition:width .3s linear}
+.pl-ft .pl-pg{margin-bottom:10px}
 .pl-sec.sm{min-height:44px;align-self:flex-start;font-size:13.5px;padding:0 14px}
 .pl-sec{min-height:44px;border:1px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font:inherit;font-weight:650;font-size:14px;padding:0 16px;cursor:pointer}
 .pl-st{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mu);padding:2px 2px}
@@ -647,7 +653,7 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .pl-ft{flex:0 0 auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);background:#111319;border-radius:0 0 22px 22px}
 .pl-ft[hidden]{display:none}
 @media (max-width:699px){.pl-ft{border-radius:0}}
-@media (prefers-reduced-motion:reduce){.pl-ov,.pl-sh{transition:none}.pl-sk,.pl-dot,.tk-ac.busy svg,.tk-td.busy svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.pl-ov,.pl-sh{transition:none}.pl-sk,.pl-dot,.tk-ac.busy svg,.tk-td.busy svg{animation:none}.pl-pgb i{transition:none}}
 .tk-ed{display:block;padding:12px;border-color:var(--bd2);border-left-color:var(--c)}.tk-ef{display:flex;flex-direction:column;gap:10px}
 .tk-ea{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .tk-ea button[data-a=cancel],.tk-ea button[data-a=del]{border:1px solid var(--bd2);background:var(--s2);color:var(--tx);border-radius:12px;padding:0 16px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
@@ -3104,7 +3110,7 @@ function toast(msg,fn){clearTimeout(tt);undo=fn||null;toastEl.innerHTML=`<span>$
 toastEl.addEventListener("click",e=>{if(e.target.closest('[data-a="undo"]')&&undo){const f=undo;undo=null;clearTimeout(tt);toastEl.classList.remove("on");f()}});
 
 /* ---- Today & Tomorrow calendar widget. Snapshot from Apps Script getCal; cache is dash-cal-cache-v1 (not in backups). ---- */
-let cal={updatedAt:"",events:[],err:"",loading:false};
+let cal={updatedAt:"",events:[],err:"",loading:false},calMissing=false;
 function calLoad(){try{const o=JSON.parse(localStorage.getItem(CALK)||"null");if(o&&Array.isArray(o.events)){cal.updatedAt=o.updatedAt||"";cal.events=o.events}}catch(e){}}
 function calSave(){try{localStorage.setItem(CALK,JSON.stringify({updatedAt:cal.updatedAt,events:cal.events}))}catch(e){}}
 function shiftYmd(s,n){const p=s.split("-").map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())}
@@ -3157,7 +3163,7 @@ function renderCal(){
  renderCallPill();
 }
 async function calFetch(){if(!tg.k){renderCal();return}if(cal.loading)return;cal.loading=true;renderCal();
- try{const j=await tgPost({a:"getCal",k:tg.k});if(j&&j.ok){cal.updatedAt=j.updatedAt||new Date().toISOString();cal.events=Array.isArray(j.events)?j.events:[];cal.err="";calSave()}else cal.err=tgErr(j)}
+ try{const j=await tgPost({a:"getCal",k:tg.k});if(j&&j.ok){calMissing=!j.updatedAt;cal.updatedAt=j.updatedAt||new Date().toISOString();cal.events=Array.isArray(j.events)?j.events:[];cal.err="";calSave()}else cal.err=tgErr(j)}
  catch(e){cal.err=navigator.onLine===false?"Offline":"Couldn't refresh"}
  cal.loading=false;renderCal()}
 
@@ -3390,51 +3396,134 @@ function draw(){if(!cur)return;const t=find(cur.id),j=jobs[cur.id];if(!t){close(
   const chips=`<div class="pl-dl" id="plDl">How long will it take?</div><div class="pl-du" role="radiogroup" aria-labelledby="plDl">${[[15,"15 mins"],[30,"30 mins"],[60,"1 hour"]].map(([m,l])=>`<button type="button" role="radio" aria-checked="${!j.oth&&j.dur===m}" data-p="dur" data-m="${m}">${l}</button>`).join("")}<button type="button" role="radio" aria-checked="${j.oth}" data-p="dur" data-m="o">Others</button></div>`+(j.oth?`<div class="pl-cu"><label><input inputmode="numeric" maxlength="2" data-p="hh" aria-label="Hours" value="${esc(j.hh)}" placeholder="0">h</label><label><input inputmode="numeric" maxlength="3" data-p="mm" aria-label="Minutes" value="${esc(j.mm)}" placeholder="0">min</label><div class="pl-ch${bad?" bad":""}" id="plCh" role="status">${bad?"Enter 5 minutes to 8 hours":"= "+esc(fmtDur(customDur(j)))}</div></div>`:"");
   body=tgl+(j.today?(tourToday()?`<div class="pl-td"><span aria-hidden="true">☀️</span><span><b>Today is a Tour day.</b> Schedule today can still suggest times — only <b>today, ${esc(dayFmt(new Date()))}</b> (SGT).</span></div>`:`<div class="pl-td"><span aria-hidden="true">☀️</span><span>Only times <b>today, ${esc(dayFmt(new Date()))}</b> (SGT). Usual rules can be overridden so you always get times today; rule-breaking slots are labelled.</span></div>`):"")+chips+`<p class="pl-note">${j.today?"Schedule today can override the usual rules (Tour day, Friday prayer, done by 6pm, or a clash). Times that follow the rules come first, then up to 3 today including ones that break a rule — those will be labelled.":"Your planner checks your work, personal and family calendars and the usual rules (no Tour days, Friday prayer, done by 6pm). It gets this task's title, category, due date, note and the length you pick."}</p>`+(t.scheduledAt?`<p class="pl-note">Currently on ${esc(when({start:t.scheduledAt}).day)}, ${esc(fmtHM(new Date(t.scheduledAt)))}. Picking a new time adds a new event.</p>`:"");foot=`<button type="button" class="pl-pri" data-p="go"${bad?" disabled":""}>${j.today?"Suggest times today":"Suggest 3 times"}</button>`}
  else if(j.phase==="tour"){body=tgl+`<div class="pl-td tour" role="alert"><span aria-hidden="true">🚫</span><span><b>Today is a Tour day.</b> ${esc(j.msg&&!/^$/.test(j.msg)?j.msg:"No time is suggested on a Tour day.")}</span></div><button type="button" class="pl-sec sm" data-p="normal">Plan another day instead</button>`;foot=`<button type="button" class="pl-pri" data-p="close">Close</button>`}
- else if(j.phase==="wait"){body=tgl+`<div class="pl-st" role="status"><span class="pl-dot"></span>Checking your calendars…</div><div class="pl-sk"></div><div class="pl-sk"></div><div class="pl-sk"></div>`;foot=`<button type="button" class="pl-pri" disabled>Finding the best times…</button>`}
+ else if(j.phase==="wait"){const quick=j.pg&&j.pg.typ<10000;body=tgl+(j.pg?pgHTML(j):`<div class="pl-st" role="status"><span class="pl-dot"></span>Checking your calendars…</div>`)+(quick?"":`<div class="pl-sk"></div><div class="pl-sk"></div><div class="pl-sk"></div>`);foot=`<button type="button" class="pl-pri" disabled>${quick?"Refreshing…":"Finding the best times…"}</button>`}
  else if(j.phase==="timeout"||j.phase==="error"){body=tgl+`<div class="pl-err" role="alert">${esc(j.msg||"Something went wrong.")}<button type="button" class="pl-sec" data-p="retry">Retry</button></div>`;foot=""}
  else if(j.phase==="ready"||j.phase==="booking"||j.phase==="bookerr"){
   body=tgl+`<div class="pl-sum"><span class="pl-pl du">${esc(fmtDur(j.durReq||j.dur))}</span>${j.todayReq?`<span class="pl-pl warn">Today only</span>`:""}</div>`+(j.today&&j.opts.length<3?`<div class="pl-td"><span aria-hidden="true">☀️</span><span>${j.opts.length===1?"Only 1 slot fits":"Only "+j.opts.length+" slots fit"} today.${j.note&&!/\bslots?\b/i.test(j.note)?" "+esc(j.note):""}</span></div>`:(j.note?`<p class="pl-note">${esc(j.note)}</p>`:""))+`<div class="pl-ops" role="radiogroup" aria-label="Suggested times">${j.opts.map((o,i)=>optHTML(o,i,j)).join("")}</div>`+(j.phase==="bookerr"?`<div class="pl-err" role="alert">${esc(j.msg||"Couldn't book that.")}</div>`:"")+(j.phase==="booking"?"":`<button type="button" class="pl-sec sm" data-p="redo">Change duration</button>`);
   const o=j.opts.find((o,i)=>(+o.rank||i+1)===j.sel),blocked=!o||(Array.isArray(o.moves)&&o.moves.some(isTourMv));
-  foot=j.phase==="booking"?`<button type="button" class="pl-pri" disabled><span class="pl-dot"></span>Booking…</button>`:`<button type="button" class="pl-pri" data-p="book"${blocked?" disabled":""}>Add to ${calName(j.cal)} calendar</button>`}
+  foot=j.phase==="booking"?pgHTML(j)+`<button type="button" class="pl-pri" disabled><span class="pl-dot"></span>Booking…</button>`:`<button type="button" class="pl-pri" data-p="book"${blocked?" disabled":""}>Add to ${calName(j.cal)} calendar</button>`}
  else if(j.phase==="booked"){body=`<div class="pl-done" role="status"><div class="pl-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Added to your ${calName(j.cal)} calendar</b><p>${esc(j.summary||"")}</p></div>`;foot=`<button type="button" class="pl-pri" data-p="close">Done</button>`}
  const fo=document.activeElement&&sh.contains(document.activeElement)?{p:document.activeElement.dataset.p,n:document.activeElement.dataset.n,c:document.activeElement.dataset.c,m:document.activeElement.dataset.m}:null;
- bd.innerHTML=body;ft.innerHTML=foot;ft.hidden=!foot;
+ bd.innerHTML=body;ft.innerHTML=foot;ft.hidden=!foot;pgSync();
  if(fo){const q=sh.querySelector(`[data-p="${fo.p}"]${fo.n?`[data-n="${fo.n}"]`:""}${fo.c?`[data-c="${fo.c}"]`:""}${fo.m?`[data-m="${fo.m}"]`:""}`);if(q&&!q.disabled)q.focus({preventScroll:true});else ov.querySelector(".pl-x").focus({preventScroll:true})}}
 function open(t,from,today){lastFocus=from||document.activeElement;cur={id:t.id};const j0=jobs[t.id],ph=j0&&j0.phase,run=ph==="wait"||ph==="booking";
  if(!j0||ph==="booked"||ph==="error"||ph==="timeout"||ph==="tour"||(!run&&!!j0.today!==!!today))jobs[t.id]=newJob(t,today,j0&&ph==="idle"?j0:null);
  ov.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>ov.classList.add("on"));draw();
- const f=sh.querySelector(".pl-pri:not([disabled])")||ov.querySelector(".pl-x");setTimeout(()=>f.focus({preventScroll:true}),30)}
-function close(){if(!cur)return;cur=null;ov.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{if(!cur)ov.hidden=true},RM.matches?0:220);
+ const f=sh.querySelector(".pl-pri:not([disabled])")||ov.querySelector(".pl-x");setTimeout(()=>f.focus({preventScroll:true}),30);
+ if(tg.k&&Date.now()-snapLast>15e3)snapRefresh().then(onSnap)}
+function close(){if(!cur)return;cur=null;pgSync();ov.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{if(!cur)ov.hidden=true},RM.matches?0:220);
  const tid=lastFocus&&lastFocus.closest&&lastFocus.closest(".tk-it")?lastFocus.closest(".tk-it").dataset.id:"";render();const da=lastFocus&&lastFocus.dataset&&lastFocus.dataset.a==="addtoday"?"addtoday":"addcal",back=(tid&&document.querySelector(`#tkRoot .tk-it[data-id="${tid}"] [data-a="${da}"]`))||(lastFocus&&document.contains(lastFocus)?lastFocus:null);if(back)back.focus({preventScroll:true})}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* ---- Instant suggestions: the options are computed here from the cached calendar snapshot (dash-cal-cache-v1). The planner routine is the fallback. ---- */
+const LP=(()=>{
+const STEP=15,WS=540,WE=1080,TWS=420,TWE=1320,OUTG={visit:1,hsa:1,ccrt:1},BUF=30,HOR=7,STALE=24*36e5;
+const iso=(ymd,m)=>ymd+"T"+pad(Math.floor(m/60))+":"+pad(m%60)+":00+08:00";
+const wdOf=ymd=>{const p=ymd.split("-").map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()};
+const dayGap=(a,b)=>Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/864e5);
+const ceil15=m=>Math.ceil(m/STEP)*STEP;
+const tmMin=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(String(s||""));return m?+m[1]*60+ +m[2]:null};
+const nowD=()=>window.__PLNOW?new Date(window.__PLNOW):new Date();
+function usable(){if(calMissing||!cal.updatedAt)return false;const u=Date.parse(cal.updatedAt);return!isNaN(u)&&nowD().getTime()-u<STALE}
+const tourDay=day=>cal.events.some(ev=>onDay(ev,day)&&/\btour\b/i.test(String(ev.title||"")));
+function busy(day){const o=[];cal.events.forEach(ev=>{const sp=evSpan(ev);if(!sp||sp.allDay||sp.a>day||sp.b<day)return;const a=sp.a<day?0:sgtMin(sp.s),b=sp.b>day?1440:sgtMin(sp.e);if(b<=a)return;const ti=String(ev.title||"Busy");o.push({a,b,title:ti,tour:/\btour\b/i.test(ti),out:!!(ev.location&&!/\b(amk|ang mo kio|office)\b/i.test(String(ev.location)))})});return o}
+const lbl=(day,today)=>day===today?"today":day===shiftYmd(today,1)?"tomorrow":fmtWD(new Date(day+"T12:00:00+08:00"));
+function mk(t,dur,day,s,extra){const out=!!OUTG[t.g];return Object.assign({start:iso(day,s),end:iso(day,s+dur),where:out?"out":"office",place:t.g==="hsa"?"HSA Outram":"",travel:out?"~30 min each way (est.)":"",doneBy6:s+dur<=WE,moves:[],overrides:[]},extra)}
+function pick(c,n,gap){const r=[];for(const x of c){if(r.length>=n)break;if(r.every(p=>p.day!==x.day||Math.abs(p.s-x.s)>=gap))r.push(x)}return r}
+function normal(t,dur,now){const nw={day:sgtYmd(now),min:sgtMin(now)},out=!!OUTG[t.g],buf=out?BUF:0,due=t.d||"",dueM=tmMin(t.tm);
+ const lim=cal.updatedAt?shiftYmd(sgtYmd(new Date(cal.updatedAt)),8):shiftYmd(nw.day,8);
+ const days=[];for(let d=nw.day,i=0;i<16&&days.length<HOR&&d<=lim;i++,d=shiftYmd(d,1)){const w=wdOf(d);if(w===0||w===6||tourDay(d))continue;days.push(d)}
+ let c=[];
+ days.forEach(day=>{const B=busy(day),outDay=B.some(x=>x.out),fri=wdOf(day)===5,idx=dayGap(nw.day,day);
+  for(let s=day===nw.day?Math.max(WS,ceil15(nw.min+buf+1)):WS;s+dur<=WE;s+=STEP){const e=s+dur;
+   if(fri&&s<870&&e>750)continue;if(B.some(x=>s-buf<x.b&&e+buf>x.a))continue;if(due===day&&dueM!=null&&e>dueM)continue;
+   let sc=-idx*6;if((s>=570&&e<=720)||(s>=870&&e<=990))sc+=4;else if(s<570)sc-=1;if(e>1050)sc-=3;
+   const prev=B.filter(x=>x.b<=s&&s-x.b<=STEP).sort((a,b)=>b.b-a.b)[0],next=B.some(x=>x.a>=e&&x.a-e<=STEP);if(prev||next)sc+=3;
+   if(out){if(outDay){sc+=2;if(B.some(x=>x.out&&(Math.abs(x.a-e)<=90||Math.abs(s-x.b)<=90)))sc+=6}if(e>990)sc-=4}else if(outDay)sc-=2;
+   c.push({day,s,e,sc,after:prev?prev.title:"",batch:out&&outDay})}});
+ let afterDue=false;if(due&&due>=nw.day){const ok=c.filter(x=>x.day<=due);if(ok.length)c=ok;else afterDue=true}
+ c.sort((a,b)=>b.sc-a.sc||(a.day<b.day?-1:a.day>b.day?1:0)||a.s-b.s);
+ const ch=[];const left=c.slice();
+ while(ch.length<3&&left.length){let bi=-1,bv=-1e9;for(let i=0;i<left.length;i++){const x=left[i];if(ch.some(p=>p.day===x.day&&Math.abs(p.s-x.s)<Math.max(90,dur+30)))continue;const v=x.sc-ch.filter(p=>p.day===x.day).length*8;if(v>bv){bv=v;bi=i}}if(bi<0)break;ch.push(left.splice(bi,1)[0])}
+ const opts=ch.map((x,i)=>mk(t,dur,x.day,x.s,{rank:i+1,why:(x.day===nw.day?"Next free slot today":"Free "+lbl(x.day,nw.day)+" slot")+" with no clashes"+(x.after?", right after "+x.after:"")+(x.batch?"; fits your out-of-office run that day":"")+".",tradeoff:afterDue?"After your due date.":x.e>1050?"Finishes close to 6pm.":""}));
+ return{opts,note:opts.length&&opts.length<3?"Only "+opts.length+" free slot"+(opts.length>1?"s":"")+" found in the next 7 working days.":""}}
+function todayOnly(t,dur,now){const day=sgtYmd(now),nm=sgtMin(now),B=busy(day),tour=tourDay(day),fri=wdOf(day)===5,from=Math.max(TWS,ceil15(nm+1)),c=[];
+ for(let s=from;s+dur<=TWE;s+=STEP){const e=s+dur,br=[],ov=B.filter(x=>!x.tour&&s<x.b&&e>x.a);let kinds=0,om=0;
+  if(tour){br.push("Tour day");kinds++}
+  if(ov.length){kinds++;ov.forEach(x=>{om+=Math.min(e,x.b)-Math.max(s,x.a)});br.push("Overlaps: "+ov[0].title);if(ov.length>1)br.push("Overlaps: "+ov[1].title+(ov.length>2?" +"+(ov.length-2)+" more":""))}
+  if(fri&&s<870&&e>750){br.push("Friday prayer");kinds++}
+  if(e>WE){br.push("Past 6pm");kinds++}
+  c.push({s,e,br,kinds,k:kinds*1e5+om*100+s})}
+ c.sort((a,b)=>a.k-b.k);let ch=pick(c.map(x=>Object.assign(x,{day})),3,Math.max(dur+30,60));if(ch.length<3){const more=c.filter(x=>!ch.includes(x)&&ch.every(p=>x.s>=p.e||x.e<=p.s));ch=ch.concat(pick(more.map(x=>Object.assign(x,{day})),3-ch.length,dur))}
+ ch.sort((a,b)=>a.k-b.k);
+ const opts=ch.map((x,i)=>mk(t,dur,day,x.s,{rank:i+1,overrides:x.br,why:x.br.length?"Schedule today override: "+x.br.join(", ")+".":"Free slot today that follows your usual rules.",tradeoff:x.br.length?"Breaks a rule. Confirm you're happy to override it.":""}));
+ return{opts,note:opts.length&&opts.every(o=>o.overrides.length)?"Nothing today follows the usual rules, so these override at least one.":"",msg:"There's no time left today. Try Add to calendar for another day."}}
+function run(t,j){const dur=j.durReq||j.dur,now=nowD();if(!durOK(dur))return null;return j.todayReq?todayOnly(t,dur,now):normal(t,dur,now)}
+return{usable,run}
+})();
+
+/* ---- Progress: real progress isn't measurable, so the percentage eases toward ~94% against a typical duration and only reaches 100% when the result arrives ---- */
+const mss=ms=>{const s=Math.max(0,Math.floor(ms/1e3));return Math.floor(s/60)+":"+pad(s%60)};
+function pgStart(j,label,typ,keep){const o=keep&&j.pg?j.pg:null;j.pg={t0:o?o.t0:Date.now(),typ,label,floor:o?o.floor:0,done:false}}
+function pgVal(j){const g=j.pg;if(!g)return 0;if(g.done)return 100;const el=Date.now()-g.t0,v=Math.min(94,Math.floor(94*(1-Math.exp(-1.6*el/g.typ))));g.floor=Math.max(g.floor,v);return g.floor}
+function pgHTML(j){const g=j.pg;if(!g)return"";const v=pgVal(j),el=mss(Date.now()-g.t0);
+ return`<div class="pl-pg" id="plPg"><div class="pl-pgt"><span>${esc(g.label)}…</span><span class="pl-pgn"><b id="plPct">${v}%</b><i aria-hidden="true">·</i><span id="plEl" title="Time elapsed">${el}</span></span></div><div class="pl-pgb" role="progressbar" aria-label="${esc(g.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" aria-valuetext="${v} percent, ${el} elapsed"><i id="plBar" style="width:${v}%"></i></div></div>`}
+function pgTick(){const j=cur&&jobs[cur.id],el=document.getElementById("plPg");if(!j||!j.pg||!el)return;const v=pgVal(j),t=mss(Date.now()-j.pg.t0),b=el.querySelector("[role=progressbar]");
+ document.getElementById("plPct").textContent=v+"%";document.getElementById("plEl").textContent=t;b.setAttribute("aria-valuenow",v);b.setAttribute("aria-valuetext",v+" percent, "+t+" elapsed");document.getElementById("plBar").style.width=v+"%"}
+let pgT=0;
+function pgSync(){const j=cur&&jobs[cur.id],on=!!(j&&j.pg&&!j.pg.done&&(j.phase==="wait"||j.phase==="booking"));if(on&&!pgT)pgT=setInterval(pgTick,250);else if(!on&&pgT){clearInterval(pgT);pgT=0}}
+async function pgDone(j){if(!j.pg)return;j.pg.done=true;pgTick();await sleep(RM.matches?80:380)}
+/* ---- Calendar snapshot refresh (background when the sheet opens) ---- */
+let snapBusy=null,snapLast=0;
+const snapKey=()=>JSON.stringify(cal.events);
+function snapRefresh(){if(snapBusy)return snapBusy;if(!tg.k)return Promise.resolve();
+ snapBusy=(async()=>{try{const j=await tgPost({a:"getCal",k:tg.k},8000);if(j&&j.ok){calMissing=!j.updatedAt;if(j.updatedAt)cal.updatedAt=j.updatedAt;cal.events=Array.isArray(j.events)?j.events:[];cal.err="";calSave();renderCal()}}catch(e){}finally{snapBusy=null;snapLast=Date.now()}})();return snapBusy}
+function onSnap(){const id=cur&&cur.id,j=id&&jobs[id];if(!j||!j.local||j.phase!=="ready"||snapKey()===j.snapKey)return;const t=find(id);let r=null;try{r=LP.run(t,j)}catch(e){}
+ if(!r||!r.opts.length)return;const prev=(j.opts.find(o=>(+o.rank||0)===j.sel)||{}).start,keep=r.opts.find(o=>o.start===prev);
+ j.opts=r.opts;j.sel=keep?keep.rank:r.opts[0].rank;j.note=((r.note?r.note+" ":"")+"Updated with your latest calendar.").trim();j.snapKey=snapKey();draw()}
 async function getP(pid){try{const j=await tgPost({a:"getProposal",k:tg.k,id:pid});return j&&j.ok?j.proposal:(j&&j.err==="not found"?{status:"gone"}:null)}catch(e){return null}}
 const redraw=id=>{if(cur&&cur.id===id)draw();else render()};
 async function suggest(id){const t=find(id),j=jobs[id];if(!t||!j)return;
  if(!durOK(j.dur))return;
- j.phase="wait";j.msg="";j.note="";j.opts=[];j.sel=0;j.started=Date.now();j.durReq=j.dur;j.todayReq=!!j.today;redraw(id);render();
+ j.msg="";j.note="";j.opts=[];j.sel=0;j.durReq=j.dur;j.todayReq=!!j.today;j.local=false;j.pg=null;
+ /* 1) Instant path: compute the options from the cached calendar snapshot. If it is missing or older than 24h, refresh it first. */
+ if(!LP.usable()){j.phase="wait";j.started=Date.now();pgStart(j,"Refreshing your calendar",2500);redraw(id);render();await snapRefresh();if(jobs[id]!==j||j.phase!=="wait")return}
+ if(LP.usable()){let r=null;try{r=LP.run(t,j)}catch(e){r=null}
+  if(r&&(r.opts.length||j.todayReq)){if(j.pg){await pgDone(j);if(jobs[id]!==j)return}j.pg=null;j.local=true;j.snapKey=snapKey();
+   if(!r.opts.length){j.phase="error";j.msg=r.msg||"No time is left today."}else{j.opts=r.opts;j.sel=r.opts[0].rank;j.note=r.note||"";j.phase="ready"}
+   redraw(id);render();return}}
+ /* 2) Fallback: ask the planner routine (slower: it reads the calendars itself). */
+ j.phase="wait";j.started=Date.now();pgStart(j,"Asking your planner",45000,true);j.pg.label="Asking your planner";j.msg="";redraw(id);render();
  const due=t.d?(t.d+(t.tm?" "+t.tm:"")):"";const catL=CM[t.g]?CM[t.g].l+(t.act?" · "+AL[t.act]:""):"";
  let r;try{r=await tgPost({a:"planTask",k:tg.k,taskId:t.id,title:t.t,category:catL,due,notes:t.n||"",calendar:j.cal,durationMin:j.durReq,todayOnly:j.todayReq,...(j.todayReq?{todayDate:sgtYmd(new Date()),overrideRules:true}:{})})}catch(e){r=null}
- if(!r||!r.ok||!r.proposalId){j.phase="error";j.msg=!r?(navigator.onLine===false?"You're offline. Try again when you're back online.":"Couldn't reach your planner. Please try again."):r.err==="auth"?"Sync key not accepted. Re-link Telegram sync.":"Couldn't start planning. Please try again in a minute.";redraw(id);render();return}
+ if(!r||!r.ok||!r.proposalId){j.pg=null;j.phase="error";j.msg=!r?(navigator.onLine===false?"You're offline. Try again when you're back online.":"Couldn't reach your planner. Please try again."):r.err==="auth"?"Sync key not accepted. Re-link Telegram sync.":"Couldn't start planning. Please try again in a minute.";redraw(id);render();return}
  j.pid=r.proposalId;
  while(jobs[id]===j&&j.phase==="wait"){if(Date.now()-j.started>MAXW){j.phase="timeout";j.msg="Your planner is taking longer than usual. Try again in a moment.";break}
   await sleep(POLL);if(jobs[id]!==j||j.phase!=="wait")return;
   const p=await getP(j.pid);if(!p)continue;
-  if(p.status==="ready"&&Array.isArray(p.options)&&p.options.length){j.opts=p.options.slice(0,3);const first=j.opts.find(o=>!(Array.isArray(o.moves)&&o.moves.some(isTourMv)));j.sel=first?(+first.rank||j.opts.indexOf(first)+1):0;j.note=String(p.note||p.message||"").slice(0,300);j.phase="ready";break}
+  if(p.status==="ready"&&Array.isArray(p.options)&&p.options.length){j.opts=p.options.slice(0,3);const first=j.opts.find(o=>!(Array.isArray(o.moves)&&o.moves.some(isTourMv)));j.sel=first?(+first.rank||j.opts.indexOf(first)+1):0;j.note=String(p.note||p.message||"").slice(0,300);await pgDone(j);if(jobs[id]!==j)return;j.pg=null;j.phase="ready";break}
   if(p.status==="error"){j.phase="error";j.msg=p.message||"Your planner couldn't find times. Please try again.";break}
   if(p.status==="gone"){j.phase="error";j.msg="That request expired. Please try again.";break}}
  redraw(id);render()}
 async function book(id){const t=find(id),j=jobs[id];if(!t||!j||!j.sel)return;
- j.phase="booking";j.msg="";redraw(id);render();
- let r;try{r=await tgPost({a:"approvePlan",k:tg.k,proposalId:j.pid,option:j.sel,calendar:j.cal})}catch(e){r=null}
- if(!r||!r.ok){j.phase=r&&r.err==="expired"?"error":"bookerr";j.msg=!r?"Couldn't reach your planner. Please try again.":r.err==="tour"?"Tours can't be moved. Pick another option.":r.err==="expired"?"These suggestions expired. Ask for new times.":"Couldn't book that time. Please try again.";redraw(id);render();return}
+ j.phase="booking";j.msg="";const o0=j.opts.find((o,i)=>(+o.rank||i+1)===j.sel)||{};
+ if(j.local)pgStart(j,"Adding to your calendar",4000);else pgStart(j,"Booking through your planner",45000);redraw(id);render();
+ const fail=(r,local)=>{j.pg=null;j.phase=r&&r.err==="expired"?"error":"bookerr";j.msg=!r?"Couldn't reach your planner. Please try again.":r.err==="tour"?(local?"That day is a Tour day. Pick another option, or use Schedule today.":"Tours can't be moved. Pick another option."):r.err==="expired"?"These suggestions expired. Ask for new times.":"Couldn't book that time. Please try again.";redraw(id);render()};
+ const done=async(p)=>{const o=j.opts.find((o,i)=>(+o.rank||i+1)===j.sel)||{};const tt=find(id);await pgDone(j);if(jobs[id]!==j)return;
+  if(tt){const sa=String((p&&p.start)||o.start||"");if(sa&&!isNaN(Date.parse(sa)))tt.scheduledAt=sa;tt.calCal=(p&&(p.calendar==="work"||p.calendar==="personal"))?p.calendar:j.cal;save()}
+  j.summary=(p&&p.summary)||(when(o).day+", "+when(o).tm);j.pg=null;j.phase="booked";redraw(id);render()};
+ let r;
+ if(j.local){try{r=await tgPost({a:"bookSlot",k:tg.k,taskId:t.id,title:t.t,calendar:j.cal,start:o0.start,end:o0.end,place:o0.place||"",where:o0.where||"",todayOnly:!!j.todayReq},30000)}catch(e){r=null}
+  if(!r||!r.ok){fail(r,true);return}
+  if(r.booked){await done(r);return}
+  if(r.proposalId){j.pid=r.proposalId;pgStart(j,"Booking through your planner",45000,true);j.pg.label="Booking through your planner";redraw(id)}else{fail(null,true);return}}
+ else{try{r=await tgPost({a:"approvePlan",k:tg.k,proposalId:j.pid,option:j.sel,calendar:j.cal})}catch(e){r=null}
+  if(!r||!r.ok){fail(r,false);return}}
  const st=Date.now();
- while(jobs[id]===j&&j.phase==="booking"){if(Date.now()-st>MAXW){j.phase="bookerr";j.msg="Still booking — check your calendar in a minute before trying again.";break}
+ while(jobs[id]===j&&j.phase==="booking"){if(Date.now()-st>MAXW){j.pg=null;j.phase="bookerr";j.msg="Still booking — check your calendar in a minute before trying again.";break}
   await sleep(POLL);const p=await getP(j.pid);if(!p)continue;
-  if(p.status==="booked"){const o=j.opts.find((o,i)=>(+o.rank||i+1)===j.sel)||{};const tt=find(id);
-   if(tt){const sa=String(p.start||o.start||"");if(sa&&!isNaN(Date.parse(sa)))tt.scheduledAt=sa;tt.calCal=(p.calendar==="work"||p.calendar==="personal")?p.calendar:j.cal;save()}
-   j.summary=p.summary||(when(o).day+", "+when(o).tm);j.phase="booked";break}
-  if(p.status==="error"){j.phase="bookerr";j.msg=p.message||"Couldn't book that time.";break}
-  if(p.status==="gone"){j.phase="error";j.msg="That request expired. Please try again.";break}}
+  if(p.status==="booked"){await done(p);return}
+  if(p.status==="error"){j.pg=null;j.phase="bookerr";j.msg=p.message||"Couldn't book that time.";break}
+  if(p.status==="gone"){j.pg=null;j.phase="error";j.msg="That request expired. Please try again.";break}}
  redraw(id);render()}
 ov.addEventListener("click",e=>{if(e.target===ov){close();return}const b=e.target.closest("[data-p]");if(!b||!cur||b.disabled)return;const id=cur.id,j=jobs[id],t=find(id),p=b.dataset.p;
  if(p==="close")close();
