@@ -653,6 +653,57 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .pl-ft{flex:0 0 auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);background:#111319;border-radius:0 0 22px 22px}
 .pl-ft[hidden]{display:none}
 @media (max-width:699px){.pl-ft{border-radius:0}}
+/* Statement slots (Tasks → To call → Suggest statement slots) */
+.tk-stm{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--ac) 38%,var(--bd2));border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 16%,var(--s2)),var(--s2));color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:filter .15s,transform .1s,border-color .15s}
+.tk-stm:hover{filter:brightness(1.08);border-color:var(--ac)}.tk-stm:active{transform:scale(.99)}
+.tk-stm:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tk-stm>svg{flex:0 0 26px;width:26px;height:26px;color:var(--ac)}
+.tk-stm>span{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.tk-stm b{font-size:14.5px;font-weight:750;letter-spacing:-.01em}
+.tk-stm small{font-size:12px;color:var(--mu);line-height:1.3}
+.tk-stm .tk-stm-go{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#04201c;background:var(--ac);border-radius:999px;padding:5px 10px}
+/* inside this sheet the theme accent is neutral so purple (youth/AA) and blue (interpreter) are the only colours that carry meaning */
+.st-ov{--ac:#e2e8f0;--ac2:rgba(226,232,240,.12)}
+.st-sec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.st-l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:2px 2px 0}
+.st-du{grid-template-columns:repeat(3,minmax(0,1fr))}
+.st-2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.st-2 button{min-height:48px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s}
+.st-2 button[aria-checked=true]{background:color-mix(in srgb,var(--ac) 16%,var(--s1));border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.st-2.aa button[aria-checked=true][data-v=y]{--k:#a78bfa;background:color-mix(in srgb,var(--k) 20%,var(--s1));border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 20%,transparent);color:#ddd0ff}
+.st-2.itp button[aria-checked=true][data-v=y]{--k:#38bdf8;background:color-mix(in srgb,var(--k) 18%,var(--s1));border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 20%,transparent);color:#bae6fd}
+.st-in{width:100%;min-height:48px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font:inherit;font-size:16px;padding:0 12px}
+.st-in:focus-visible,.st-2 button:focus-visible,.st-ch:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.st-in::placeholder{color:var(--mu2,#6b7280)}
+.st-fx{font-size:12.5px;color:var(--mu);line-height:1.4;margin:0 2px}
+.st-bds{display:flex;flex-wrap:wrap;gap:6px}
+.st-bd{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:750;line-height:1.2;border-radius:999px;padding:5px 11px;border:1px solid transparent;max-width:100%}
+.st-bd i{flex:0 0 9px;width:9px;height:9px}
+.st-bd.yth{color:#ddd0ff;background:rgba(167,139,250,.18);border-color:rgba(167,139,250,.55)}.st-bd.yth i{background:#a78bfa;transform:rotate(45deg);border-radius:2px}
+.st-bd.itp{color:#bae6fd;background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.55)}.st-bd.itp i{background:#38bdf8;border-radius:50%}
+.st-rc{display:flex;flex-direction:column;gap:8px;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:10px 12px}
+.st-rc-t{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.st-rc-t>div{min-width:0;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.st-ed{flex:0 0 auto;min-height:36px;border:1px solid var(--bd2);border-radius:10px;background:var(--s3);color:var(--tx);font:inherit;font-size:13px;font-weight:650;padding:0 12px;cursor:pointer}
+.st-fr{font-size:12px;color:var(--mu);line-height:1.4;margin:0 2px}.st-fr.old{color:#fcd34d}
+.st-day{display:flex;flex-direction:column;gap:7px}
+.st-dh{display:flex;align-items:baseline;gap:8px;margin:4px 2px 0}
+.st-dh h4{margin:0;font-size:14.5px;font-weight:750}.st-dh span{font-size:12px;color:var(--mu)}
+.st-dh .st-n{margin-left:auto;font-variant-numeric:tabular-nums}
+.st-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+.st-ch{min-height:44px;border:1.5px solid var(--bd2);border-radius:11px;background:var(--s2);color:var(--tx);font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:baseline;justify-content:center;gap:3px;font-variant-numeric:tabular-nums;padding:0 2px;transition:background .12s,border-color .12s}
+.st-ch small{font-size:10px;font-weight:700;color:var(--mu)}
+.st-ch:hover{border-color:var(--ac)}
+.st-ch[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#04201c}.st-ch[aria-pressed=true] small{color:#04201c}
+.st-none{font-size:13px;color:var(--mu);background:var(--s1);border:1px dashed var(--bd2);border-radius:12px;padding:9px 12px}
+.st-sm{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.st-sm-t{font-size:15px;font-weight:750;line-height:1.3}.st-sm-t span{font-weight:700;font-size:12px;color:#93c5fd;background:rgba(96,165,250,.14);border-radius:999px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+.st-sm-l{font-size:13px;color:var(--mu);line-height:1.4;overflow-wrap:anywhere}
+.st-act{display:grid;grid-template-columns:1fr auto;gap:8px}
+.st-act .pl-pri{text-decoration:none;min-height:48px;font-size:14.5px}.st-act .pl-sec{min-height:48px}
+.st-tip{font-size:12px;color:var(--mu);margin:8px 2px 0;line-height:1.4}
+.st-hint{font-size:12.5px;color:var(--mu);margin:8px 2px 0;line-height:1.4}
+@media (min-width:700px){.st-g{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}}
 @media (prefers-reduced-motion:reduce){.pl-ov,.pl-sh{transition:none}.pl-sk,.pl-dot,.tk-ac.busy svg,.tk-td.busy svg{animation:none}.pl-pgb i{transition:none}}
 .tk-ed{display:block;padding:12px;border-color:var(--bd2);border-left-color:var(--c)}.tk-ef{display:flex;flex-direction:column;gap:10px}
 .tk-ea{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
@@ -3064,6 +3115,7 @@ const SECS=[{g:"call",id:"Call",h:"To call",ph:"Who / case to call…",al:"Who o
 const SECG=SECS.map(x=>x.g);
 const secHTML=x=>`<section class="tk-call tk-sc-${x.g}" id="tk${x.id}" aria-label="${x.h}">
   <div class="tk-call-hd"><h2>${x.h}</h2><span class="tk-call-n" id="tk${x.id}N">0</span>${x.g==="call"?'<span class="tk-call-pill" id="tkCallPill">2 statements/day</span>':""}<span class="tk-call-so" id="tk${x.id}Sort"></span></div>
+  ${x.g==="call"?`<button type="button" class="tk-stm" data-a="stmt" aria-haspopup="dialog" aria-label="Suggest statement slots: find free 15, 45 or custom length slots in office hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.8v3.4M16 2.8v3.4"/><circle cx="12" cy="15" r="2.6"/><path d="M12 13.8V15l.9.6"/></svg><span><b>Suggest statement slots</b><small>Free times in office hours · lunch &amp; Friday prayer skipped</small></span><span class="tk-stm-go" aria-hidden="true">Suggest</span></button>`:""}
   <form class="tk-call-add" id="tk${x.id}Add" data-g="${x.g}" autocomplete="off" aria-label="Add: ${x.h}">
    <input class="tk-in" id="tk${x.id}T" name="t" maxlength="200" placeholder="${x.ph}" aria-label="${x.al}" enterkeyhint="done"><button class="tk-go" type="submit">+ Add</button>
   </form>
@@ -3251,6 +3303,7 @@ root.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!r
  else if(a==="edit"&&t){ui.ed=t.id;ui.fe=true;ui.orig={id:t.id,n:t.n||"",prog:t.prog||""};ui.fp=!!e.target.closest(".tk-pg");render()}
  else if(a==="subadd"){const f=b.closest("form"),tk=find(f.closest(".tk-it").dataset.id);if(tk)subAdd(tk,f)}
  else if(a==="subck"||a==="subdel"){const li2=b.closest(".tk-sr"),tk=find(b.closest(".tk-it").dataset.id),sb=tk&&(tk.subs||[]).find(x=>x.id===li2.dataset.sid);if(sb){sb.u=NOW();if(a==="subck")sb.dn=sb.dn?0:NOW();else{sb.x=1;sb.t="";sb.dn=0}save();subRefresh(b.closest("form"),tk)}}
+ else if(a==="stmt")PL.stmt.open(b)
  else if(a==="addcal"&&t)PL.open(t,b)
  else if(a==="addtoday"&&t)PL.open(t,b,true)
  else if(a==="cancel"){ui.ed=null;render()}
@@ -3458,7 +3511,7 @@ function todayOnly(t,dur,now){const day=sgtYmd(now),nm=sgtMin(now),B=busy(day),t
  const opts=ch.map((x,i)=>mk(t,dur,day,x.s,{rank:i+1,overrides:x.br,why:x.br.length?"Schedule today override: "+x.br.join(", ")+".":"Free slot today that follows your usual rules.",tradeoff:x.br.length?"Breaks a rule. Confirm you're happy to override it.":""}));
  return{opts,note:opts.length&&opts.every(o=>o.overrides.length)?"Nothing today follows the usual rules, so these override at least one.":"",msg:"There's no time left today. Try Add to calendar for another day."}}
 function run(t,j){const dur=j.durReq||j.dur,now=nowD();if(!durOK(dur))return null;return j.todayReq?todayOnly(t,dur,now):normal(t,dur,now)}
-return{usable,run}
+return{usable,run,tourDay,busy,wdOf,nowD,ceil15,iso,WS,WE}
 })();
 
 /* ---- Progress: real progress isn't measurable, so the percentage eases toward ~94% against a typical duration and only reaches 100% when the result arrives ---- */
@@ -3543,7 +3596,122 @@ ov.addEventListener("keydown",e=>{if(!cur)return;if(e.key==="Enter"&&e.target.ma
  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();return}
  if(e.key==="Tab"){const f=[...sh.querySelectorAll("button:not([disabled]),[href],input:not([disabled])")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&e.target.classList.contains("pl-op")){const ops=[...sh.querySelectorAll(".pl-op:not([aria-disabled=true])")],i=ops.indexOf(e.target);const n=ops[(i+(e.key==="ArrowDown"?1:-1)+ops.length)%ops.length];if(n){e.preventDefault();n.click();const q=sh.querySelector(`.pl-op[data-n="${n.dataset.n}"]`);if(q)q.focus()}}});
-return{open,busy:id=>!!(jobs[id]&&(jobs[id].phase==="wait"||jobs[id].phase==="booking"))}
+/* ---- Statement slots: a front-end-only slot finder (nothing is written to any calendar). Reuses the LP snapshot helpers. New key dash-stmt-dur-v1 remembers the last duration only. ---- */
+const STK="dash-stmt-dur-v1",STN="Ang Mo Kio Police Division",SPRE=[15,45],LUN=[720,840],FRI=[750,870];
+const ST=(()=>{
+const S={phase:"form",dur:45,oth:false,hh:"",mm:"",where:"",addr:"",rpt:"",aa:"",itp:"",sel:null,days:[],skipped:[],msg:"",upd:"",snapKey:"",copied:0};
+try{const o=JSON.parse(localStorage.getItem(STK)||"null");if(o&&durOK(+o.m))S.dur=+o.m}catch(e){}
+if(!SPRE.includes(S.dur)){S.oth=true;S.hh=String(Math.floor(S.dur/60)||"");S.mm=String(S.dur%60||"")}
+let lastF=null,open_=false;
+const so=document.createElement("div");so.className="pl-ov st-ov";so.hidden=true;
+so.innerHTML=`<div class="pl-sh" role="dialog" aria-modal="true" aria-labelledby="stTitle"><div class="pl-grab" aria-hidden="true"></div>
+ <div class="pl-hd"><div style="min-width:0;flex:1"><p class="pl-k">Suggest</p><h3 id="stTitle">Statement slots</h3></div><button type="button" class="pl-x" data-s="close" aria-label="Close">×</button></div>
+ <div class="pl-bd" id="stBd"></div><div class="pl-ft" id="stFt"></div></div>`;
+document.body.appendChild(so);
+const sh=so.querySelector(".pl-sh"),bd=so.querySelector("#stBd"),ft=so.querySelector("#stFt");
+const rpt=()=>S.rpt.trim(),addr=()=>S.addr.trim(),place=()=>S.where==="out"?addr():STN;
+const curDur=()=>S.oth?customDur(S):S.dur;
+function missing(){const m=[];if(!durOK(curDur()))m.push("a length from 5 minutes to 8 hours");if(!S.where)m.push("where the statement is");else if(S.where==="out"&&!addr())m.push("the address");if(!rpt())m.push("the report number");if(!S.aa)m.push("Need AA?");if(!S.itp)m.push("Need interpreter?");return m}
+const bAA=()=>`<span class="st-bd yth"><i aria-hidden="true"></i>Youth case · book AA</span>`,bIN=()=>`<span class="st-bd itp"><i aria-hidden="true"></i>Interpreter needed · book interpreter</span>`;
+const bds=()=>S.aa==="y"||S.itp==="y"?`<div class="st-bds" role="group" aria-label="Reminders">${S.aa==="y"?bAA():""}${S.itp==="y"?bIN():""}</div>`:"";
+const hm=(d,m)=>fmtHM(new Date(LP.iso(d,m)));
+const dLab=d=>dayFmt(new Date(d+"T12:00:00+08:00"));
+const rng=(d,s,e)=>{const a=hm(d,s),b=hm(d,e);return a.slice(-2)===b.slice(-2)?a.replace(/ (AM|PM)$/,"")+"–"+b:a+"–"+b};
+/* ---- the rules ---- */
+function compute(){const dur=curDur(),now=LP.nowD(),d0=sgtYmd(now),nm=sgtMin(now),cap=shiftYmd(d0,8),u=cal.updatedAt?shiftYmd(sgtYmd(new Date(cal.updatedAt)),8):cap,lim=u<cap?u:cap,days=[],skipped=[];
+ for(let d=d0;d<=lim;d=shiftYmd(d,1)){const w=LP.wdOf(d);if(w===0||w===6)continue;if(LP.tourDay(d)){skipped.push(d);continue}
+  const B=LP.busy(d),fri=w===5,list=[];
+  for(let s=d===d0?Math.max(LP.WS,LP.ceil15(nm+1)):LP.WS;s+dur<=LP.WE;s+=15){const e=s+dur;
+   if(s<LUN[1]&&e>LUN[0])continue;if(fri&&s<FRI[1]&&e>FRI[0])continue;if(B.some(x=>s<x.b&&e>x.a))continue;list.push(s)}
+  const ad=cal.events.filter(ev=>{const sp=evSpan(ev);return sp&&sp.allDay&&onDay(ev,d)}).map(ev=>String(ev.title||"All-day event"));
+  days.push({d,list,ad})}
+ S.days=days;S.skipped=skipped;S.snapKey=snapKey();S.d0=d0}
+const selOK=()=>{const x=S.sel;if(!x)return false;if(x.dur!==curDur())return false;const dy=S.days.find(y=>y.d===x.d);return!!(dy&&dy.list.includes(x.m))};
+/* ---- outputs ---- */
+function info(){const x=S.sel,dur=x.dur,e=x.m+dur,st=new Date(LP.iso(x.d,x.m)),en=new Date(LP.iso(x.d,e));return{day:dLab(x.d),rg:rng(x.d,x.m,e),dur,st,en}}
+const gz=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
+function lines(){const i=info(),L=["Statement taking","Report number: "+rpt(),"When: "+i.day+", "+i.rg+" ("+fmtDur(i.dur)+")","Where: "+(S.where==="out"?"Outside – "+addr():"In station – "+STN)];
+ if(S.aa==="y")L.push("Reminder: book AA (Appropriate Adult) – youth case");if(S.itp==="y")L.push("Reminder: book interpreter");return L}
+function gcal(){const i=info();let t="Statement – Report "+rpt();if(S.aa==="y")t+=" · Youth case (AA)";if(S.itp==="y")t+=" · Interpreter";
+ const q=[["action","TEMPLATE"],["text",t],["dates",gz(i.st)+"/"+gz(i.en)],["ctz","Asia/Singapore"],["location",place()],["details",lines().join("\n")]];
+ return"https://calendar.google.com/calendar/render?"+q.map(([k,v])=>k+"="+encodeURIComponent(v)).join("&")}
+function copyText(){const i=info(),h="Statement – Report "+rpt()+" · "+i.day+", "+i.rg+" · "+place();const r=[];if(S.aa==="y")r.push("Reminder: book AA (youth case)");if(S.itp==="y")r.push("Reminder: book interpreter");
+ return h+(S.where==="out"?" (outside)":"")+(r.length?"\n"+r.join("\n"):"")}
+/* ---- drawing ---- */
+function yn(k,id,lab){return`<div class="st-sec"><div class="st-l" id="${id}">${lab}</div><div class="st-2 ${k==="aa"?"aa":"itp"}" role="radiogroup" aria-labelledby="${id}">${[["y","Yes"],["n","No"]].map(([v,l])=>`<button type="button" role="radio" data-v="${v}" data-s="${k}" aria-checked="${S[k==="aa"?"aa":"itp"]===v}">${l}</button>`).join("")}</div>${k==="aa"&&S.aa==="y"?`<div class="st-bds">${bAA()}</div>`:""}${k==="itp"&&S.itp==="y"?`<div class="st-bds">${bIN()}</div>`:""}</div>`}
+function drawForm(){const dur=curDur();
+ bd.innerHTML=`<div class="st-sec"><div class="st-l" id="stDl">How long is the statement?</div><div class="pl-du st-du" role="radiogroup" aria-labelledby="stDl">${[[15,"15 mins"],[45,"45 mins"]].map(([m,l])=>`<button type="button" role="radio" aria-checked="${!S.oth&&S.dur===m}" data-s="dur" data-m="${m}">${l}</button>`).join("")}<button type="button" role="radio" aria-checked="${S.oth}" data-s="dur" data-m="o">Custom</button></div>
+  ${S.oth?`<div class="pl-cu"><label><input inputmode="numeric" maxlength="2" data-s="hh" aria-label="Hours" value="${esc(S.hh)}" placeholder="0">h</label><label><input inputmode="numeric" maxlength="3" data-s="mm" aria-label="Minutes" value="${esc(S.mm)}" placeholder="0">min</label><span class="${durOK(dur)?"pl-ch":"pl-ch bad"}" id="stCh" role="status">${durOK(dur)?"= "+fmtDur(dur):"Enter 5 minutes to 8 hours"}</span></div>`:""}</div>
+ <div class="st-sec"><div class="st-l" id="stWl">Where is the statement?</div><div class="st-2" role="radiogroup" aria-labelledby="stWl">${[["in","In station"],["out","Outside"]].map(([v,l])=>`<button type="button" role="radio" data-s="where" data-v="${v}" aria-checked="${S.where===v}">${l}</button>`).join("")}</div>
+  ${S.where==="in"?`<p class="st-fx">Location: ${esc(STN)}</p>`:""}${S.where==="out"?`<input class="st-in" data-s="addr" maxlength="200" autocomplete="off" enterkeyhint="next" placeholder="Address of the statement" aria-label="Address (required)" aria-required="true" value="${esc(S.addr)}">`:""}</div>
+ <div class="st-sec"><label class="st-l" for="stRpt">Report number</label><input class="st-in" id="stRpt" data-s="rpt" maxlength="40" autocomplete="off" autocapitalize="characters" enterkeyhint="done" placeholder="e.g. A/20261204/123" aria-required="true" value="${esc(S.rpt)}"></div>
+ ${yn("aa","stAl","Need AA? (Appropriate Adult)")}${yn("itp","stIl","Need interpreter?")}`;
+ drawFoot()}
+function drawFoot(){
+ if(S.phase==="form"){const m=missing();ft.innerHTML=`<button type="button" class="pl-pri" data-s="go"${m.length?" disabled":""}>Show available slots</button><p class="st-hint" id="stHint" role="status">${m.length?"Still needed: "+esc(m.join(", "))+".":"Office hours 9 AM–6 PM · lunch 12–2 PM and Friday prayer are skipped."}</p>`;return}
+ if(S.phase==="slots"&&selOK()){const i=info();
+  ft.innerHTML=`<div class="st-sm" role="group" aria-label="Chosen slot"><div class="st-sm-t">${esc(i.day)} · ${esc(i.rg)}<span>${esc(fmtDur(i.dur))}</span></div><div class="st-sm-l">Report ${esc(rpt())} · ${S.where==="out"?"Outside · ":"In station · "}${esc(place())}</div>${bds()}</div>
+  <div class="st-act"><a class="pl-pri" data-s="gcal" href="${esc(gcal())}" target="_blank" rel="noopener noreferrer">Add in Google Calendar</a><button type="button" class="pl-sec" data-s="copy">${S.copied?"Copied ✓":"Copy details"}</button></div><p class="st-tip" role="status" id="stCp">${S.copied?"Details copied.":"Opens a prefilled event. Pick your Work calendar there before saving."}</p>`;return}
+ if(S.phase==="slots"){ft.innerHTML=`<button type="button" class="pl-pri" disabled>Choose a time above</button>`;return}
+ ft.innerHTML=""}
+function ago(){const u=Date.parse(cal.updatedAt);if(isNaN(u))return"";const m=Math.max(0,Math.round((LP.nowD().getTime()-u)/6e4));return m<2?"just now":m<60?m+" min ago":Math.round(m/60)+" h ago"}
+function drawSlots(){const dur=curDur(),tot=S.days.reduce((n,x)=>n+x.list.length,0),old=LP.nowD().getTime()-Date.parse(cal.updatedAt)>3*36e5;
+ const first=S.days.find(x=>x.list.length),sel=selOK()?S.sel:null;
+ const chip=(d,m)=>{const t=hm(d,m).split(" "),on=sel&&sel.d===d&&sel.m===m,tab=sel?on:(first&&first.d===d&&first.list[0]===m);return`<button type="button" class="st-ch" data-s="pick" data-d="${d}" data-m="${m}" aria-pressed="${!!on}" tabindex="${tab?0:-1}" aria-label="${esc(dLab(d))}, ${esc(hm(d,m))} to ${esc(hm(d,m+dur))}">${t[0]}<small>${t[1]}</small></button>`};
+ const dayH=x=>`<section class="st-day" aria-label="${esc(dLab(x.d))}"><div class="st-dh"><h4>${esc(dLab(x.d))}</h4>${x.d===S.d0?"<span>Today</span>":x.d===shiftYmd(S.d0,1)?"<span>Tomorrow</span>":""}<span class="st-n">${x.list.length?x.list.length+" slot"+(x.list.length>1?"s":""):""}</span></div>
+  ${x.list.length?`<div class="st-g" role="group" aria-label="Start times on ${esc(dLab(x.d))}">${x.list.map(m=>chip(x.d,m)).join("")}</div>`:`<div class="st-none">${x.d===S.d0&&LP.nowD().getTime()?"No free "+esc(fmtDur(dur))+" slot left today":"No free "+esc(fmtDur(dur))+" slot"}</div>`}
+  ${x.ad.length?`<p class="st-fr">All-day: ${esc(x.ad.slice(0,3).join(", "))}${x.ad.length>3?" +"+(x.ad.length-3)+" more":""} (not treated as busy)</p>`:""}</section>`;
+ const lastD=S.days.length?S.days[S.days.length-1].d:"";
+ bd.innerHTML=`<div class="st-rc"><div class="st-rc-t"><div><b>${esc(fmtDur(dur))}</b> · ${S.where==="out"?"Outside":"In station"} · Report <b>${esc(rpt())}</b><br><span style="color:var(--mu)">${esc(place())}</span></div><button type="button" class="st-ed" data-s="edit">Edit</button></div>${bds()}</div>
+ <p class="st-fr${old?" old":""}" role="status">Calendar checked ${esc(ago()||"just now")}${old?" — may be out of date, refreshing":""}.${S.upd?" "+esc(S.upd):""}</p>
+ ${tot?`<p class="st-fr"><b>${tot}</b> free start time${tot>1?"s":""}, every 15 minutes, 9 AM–6 PM. Tap a time to choose it.</p>`:`<div class="pl-td"><span aria-hidden="true">🗓️</span><span>No free ${esc(fmtDur(dur))} slots in the days your calendar covers${dur>240?". Lunch (12–2 PM) is blocked, so nothing longer than 4 hours fits in a day":""}. Try a shorter length.</span></div>`}
+ ${S.days.map(dayH).join("")}
+ <p class="st-fr">Not shown: weekends${S.skipped.length?", Tour day"+(S.skipped.length>1?"s":"")+" ("+esc(S.skipped.map(dLab).join(", "))+")":""}, lunch 12–2 PM, Friday prayer (Fri 12:00–2:30 PM), anything that clashes with your work, personal or family calendar. Shows ${esc(S.days.length?dLab(S.days[0].d):"")}${lastD&&lastD!==S.days[0].d?" to "+esc(dLab(lastD)):""}.</p>`;
+ drawFoot()}
+function draw(){const t=so.querySelector("#stTitle");
+ if(S.phase==="form"){t.textContent="Statement slots";drawForm()}
+ else if(S.phase==="wait"){bd.innerHTML=`<div class="pl-st" role="status"><span class="pl-dot"></span>Checking your calendars…</div><div class="pl-sk"></div><div class="pl-sk"></div>`;ft.innerHTML=`<button type="button" class="pl-pri" disabled>Refreshing…</button>`}
+ else if(S.phase==="err"){bd.innerHTML=`<div class="pl-err" role="alert">${esc(S.msg)}<button type="button" class="pl-sec" data-s="go">Retry</button></div><button type="button" class="pl-sec sm" data-s="edit">Back to details</button>`;ft.innerHTML=""}
+ else drawSlots()}
+/* ---- flow ---- */
+async function show(){if(missing().length)return;S.dur=curDur();try{localStorage.setItem(STK,JSON.stringify({m:S.dur}))}catch(e){}
+ S.upd="";S.msg="";
+ if(!LP.usable()){if(!tg.k){S.phase="err";S.msg="Link Telegram sync on this device first, so I can read your calendars. I won't guess your free time without them.";draw();return}
+  S.phase="wait";draw();await snapRefresh();if(S.phase!=="wait")return;
+  if(!LP.usable()){S.phase="err";S.msg=(calMissing||!cal.updatedAt?"Your calendar copy isn't available":"Your calendar copy is more than a day old")+" and I couldn't refresh it. I won't show free slots that might be wrong. Check your connection and retry.";draw();return}}
+ compute();if(!selOK())S.sel=null;S.phase="slots";draw();const c=bd.querySelector('.st-ch[tabindex="0"]');if(c&&!S.sel)c.setAttribute("tabindex","0")}
+function onSnap(){if(!open_||S.phase!=="slots"||snapKey()===S.snapKey)return;const had=!!S.sel;compute();S.upd=had&&!selOK()?"Updated with your latest calendar — your chosen time is no longer free.":"Updated with your latest calendar.";if(!selOK())S.sel=null;draw()}
+function openIt(b){lastF=b||document.activeElement;open_=true;S.phase="form";S.copied=0;so.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>so.classList.add("on"));draw();
+ setTimeout(()=>{const f=bd.querySelector("input,button");if(f)f.focus({preventScroll:true})},30);
+ if(tg.k&&Date.now()-snapLast>15e3)snapRefresh().then(onSnap)}
+function close(){if(!open_)return;open_=false;so.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{if(!open_)so.hidden=true},RM.matches?0:220);if(lastF&&document.contains(lastF))lastF.focus({preventScroll:true})}
+async function copy(b){const t=copyText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(x){}}
+ const tip=ft.querySelector("#stCp");if(ok){b.textContent="Copied ✓";if(tip)tip.textContent="Details copied.";clearTimeout(S.ct);S.ct=setTimeout(()=>{if(S.phase==="slots"&&selOK()){const bb=ft.querySelector('[data-s="copy"]');if(bb)bb.textContent="Copy details"}},2200)}else{if(tip)tip.textContent="Couldn't copy automatically. Select and copy: "+t.replace(/\n/g," · ")}}
+so.addEventListener("click",e=>{if(e.target===so){close();return}const b=e.target.closest("[data-s]");if(!b||b.disabled)return;const p=b.dataset.s;
+ if(p==="close")close();
+ else if(p==="dur"){const m=b.dataset.m;if(m==="o"){if(!S.oth){S.oth=true;S.hh=String(Math.floor(S.dur/60)||"");S.mm=String(S.dur%60||"")}S.dur=customDur(S);drawForm();const q=bd.querySelector('[data-s="mm"]');if(q)q.focus({preventScroll:true})}else{S.oth=false;S.dur=+m;drawForm();const q=bd.querySelector(`[data-s="dur"][data-m="${m}"]`);if(q)q.focus({preventScroll:true})}}
+ else if(p==="where"){S.where=b.dataset.v;drawForm();const q=bd.querySelector(S.where==="out"?'[data-s="addr"]':`[data-s="where"][data-v="in"]`);if(q)q.focus({preventScroll:true})}
+ else if(p==="aa"||p==="itp"){S[p]=b.dataset.v;drawForm();const q=bd.querySelector(`[data-s="${p}"][data-v="${b.dataset.v}"]`);if(q)q.focus({preventScroll:true})}
+ else if(p==="go")show();
+ else if(p==="edit"){S.phase="form";draw()}
+ else if(p==="pick"){S.sel={d:b.dataset.d,m:+b.dataset.m,dur:curDur()};S.copied=0;bd.querySelectorAll(".st-ch").forEach(c=>{const on=c===b;c.setAttribute("aria-pressed",String(on));c.setAttribute("tabindex",on?"0":"-1")});drawFoot()}
+ else if(p==="copy")copy(b)});
+so.addEventListener("input",e=>{const i=e.target.closest("input[data-s]");if(!i||S.phase!=="form")return;const k=i.dataset.s;
+ if(k==="hh"||k==="mm"){const v=i.value.replace(/\D/g,"");if(v!==i.value)i.value=v;S[k]=v;const m=customDur(S);S.dur=m;const ch=bd.querySelector("#stCh"),ok=durOK(m);if(ch){ch.className=ok?"pl-ch":"pl-ch bad";ch.textContent=ok?"= "+fmtDur(m):"Enter 5 minutes to 8 hours"}}
+ else if(k==="addr")S.addr=i.value;else if(k==="rpt")S.rpt=i.value;
+ const m=missing(),g=ft.querySelector('[data-s="go"]'),h=ft.querySelector("#stHint");if(g)g.disabled=!!m.length;if(h)h.textContent=m.length?"Still needed: "+m.join(", ")+".":"Office hours 9 AM–6 PM · lunch 12–2 PM and Friday prayer are skipped."});
+so.addEventListener("keydown",e=>{if(!open_)return;
+ if(e.key==="Enter"&&e.target.matches&&e.target.matches("input[data-s]")){e.preventDefault();const g=ft.querySelector('[data-s="go"]');if(g&&!g.disabled)g.click();return}
+ if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();return}
+ if(e.key==="Tab"){const f=[...sh.querySelectorAll("button:not([disabled]),[href],input:not([disabled])")].filter(x=>x.offsetParent!==null&&x.tabIndex>=0);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+ const t=e.target;
+ if(t.classList&&t.classList.contains("st-ch")&&["ArrowRight","ArrowLeft","ArrowDown","ArrowUp","Home","End"].includes(e.key)){const all=[...bd.querySelectorAll(".st-ch")],i=all.indexOf(t);let n=i;
+  if(e.key==="ArrowRight"||e.key==="ArrowDown")n=Math.min(all.length-1,i+1);else if(e.key==="ArrowLeft"||e.key==="ArrowUp")n=Math.max(0,i-1);else if(e.key==="Home")n=0;else n=all.length-1;
+  e.preventDefault();all.forEach(c=>c.setAttribute("tabindex",c===all[n]?"0":"-1"));all[n].focus()}
+ if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&t.getAttribute&&t.getAttribute("role")==="radio"){const g=[...t.parentElement.querySelectorAll('[role="radio"]')],i=g.indexOf(t),n=g[(i+(e.key==="ArrowRight"?1:-1)+g.length)%g.length];if(n){e.preventDefault();n.focus()}}});
+return{open:openIt}
+})();
+return{open,busy:id=>!!(jobs[id]&&(jobs[id].phase==="wait"||jobs[id].phase==="booking")),stmt:ST}
 })();
 /* reminders: one notification a day for tasks due today / overdue, only while the page is open */
 const nfOn=()=>{try{return localStorage.getItem(NK)==="1"&&typeof Notification!=="undefined"&&Notification.permission==="granted"}catch(e){return false}};
