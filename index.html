@@ -793,6 +793,94 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .st-wsec{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
 .st-ov.wide .st-jump,.st-ov.wide .st-wkh{display:none}
 @media (min-width:900px){.st-ov:not(.wide) .pl-sh{max-width:560px}}
+/* 8 Dec: statement slot picker uses the whole window so a whole day of slots is visible without scrolling */
+.st-top{display:contents}
+.st-sp+.st-sp::before{content:" · "}
+@media (min-width:900px){
+.st-ov.wide{align-items:center;padding:6px}
+.st-ov.wide .pl-sh{width:100%;max-width:none;height:100%;max-height:none;border-radius:16px;border-bottom:1px solid var(--bd2)}
+.st-ov.wide .pl-grab{display:none}
+.st-ov.wide .pl-hd{padding:3px 12px 3px 18px;align-items:center}
+.st-ov.wide .pl-hd .pl-k{display:none}
+.st-ov.wide .pl-hd h3{font-size:16px}
+.st-ov.wide .pl-x{margin:0 -4px 0 auto;height:36px;width:36px;flex-basis:36px}
+.st-ov.wide .pl-bd{gap:6px;padding:0 12px 8px}
+.st-ov.wide .st-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;flex:0 0 auto}
+.st-ov.wide .st-dur{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0}
+.st-ov.wide .st-dur .st-l{margin:0;white-space:nowrap}
+.st-ov.wide .st-du{display:flex;gap:4px}
+.st-ov.wide .st-du button{min-height:34px;min-width:78px;padding:0 12px;border-radius:10px;font-size:13px}
+.st-ov.wide .st-dur .pl-cu{flex-wrap:nowrap}
+.st-ov.wide .st-dur .pl-cu input{min-height:34px;width:54px;font-size:15px;border-radius:9px}
+.st-ov.wide .st-dur .pl-cu .pl-ch{flex-basis:auto;white-space:nowrap;margin:0}
+.st-ov.wide .st-top>.st-fr{margin:0;white-space:nowrap}
+.st-ov.wide .st-top>.st-lg{margin:0 0 0 auto;white-space:nowrap;gap:4px 10px}
+.st-ov.wide .st-top>.st-cov{flex-basis:100%;margin:0}
+.st-ov.wide .st-tb{flex-basis:100%;margin:0;gap:4px}
+.st-ov.wide .st-tab{flex-direction:row;flex-wrap:wrap;gap:1px 8px;padding:4px 8px;min-height:32px;border-radius:9px}
+.st-ov.wide .st-pn{flex-basis:32px;border-radius:9px;font-size:18px}
+.st-ov.wide .st-list{padding-top:0}
+.st-ov.wide .st-wk{gap:1px;grid-template-columns:62px repeat(var(--n),minmax(0,1fr));height:100%;grid-template-rows:auto}
+.st-ov.wide .st-wh{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 6px;padding:3px 6px;border-radius:8px}
+.st-ov.wide .st-wh>*{white-space:nowrap;flex-shrink:0}
+.st-ov.wide .st-wh .st-sp{min-width:0;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
+.st-ov.wide .st-wh small{display:contents}
+.st-ov.wide .st-wc .st-ch{min-height:0;height:100%;flex-direction:row;flex-wrap:wrap;align-content:center;gap:0 7px;padding:1px 6px;border-radius:7px;border-width:1px;font-size:13px}
+.st-ov.wide .st-wc.na{min-height:0;border-radius:7px}
+.st-ov.wide .st-ch.bz{min-height:0}
+.st-ov.wide .st-ch.bz .st-cl{-webkit-line-clamp:1;font-size:10.5px;line-height:1.2}
+.st-ov.wide .st-wg{padding:0;font-size:10px;line-height:1.2}
+.st-ov.wide .st-wc .st-ch.bz.stk{flex-direction:column;gap:0}
+.st-ov.wide .st-wc .st-ch.bz .st-cl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
+.st-ov.wide .st-wc .st-ch.bz:not(.stk) .st-cl{flex:0 1 auto}
+.st-ov.wide .st-wc .st-ch.bz.nol .st-cl{display:none}
+.st-ov.wide .st-foot{margin:0;font-size:11px;line-height:1.3;flex:0 0 auto}
+}
+.st-ov.wide .st-wc .st-ch.bz .st-clt,.st-ov.wide .st-wc .st-ch.bz .st-clc{display:inline}
+.st-ov.wide .st-wc .st-ch.bz.noc .st-clc{display:none}
+@media (min-width:900px) and (max-height:760px){
+.st-ov.wide .pl-bd{padding-left:8px;padding-right:8px}
+.st-ov.wide .st-top{gap:4px 10px}
+.st-ov.wide .st-du button{min-width:64px;padding:0 8px;min-height:32px}
+.st-ov.wide .st-tab{min-height:28px;padding:2px 8px}
+.st-ov.wide .st-pn{flex-basis:28px}
+.st-ov.wide .st-wh{padding:2px 6px}
+.st-ov.wide .st-foot{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-ov.wide{padding:5px}
+.st-ov.wide .pl-hd{padding-top:3px;padding-bottom:3px}
+.st-ov.wide .pl-bd{gap:4px;padding-bottom:5px}
+}
+@media (max-width:899px){
+.st-ov .pl-sh{height:100dvh;max-height:100dvh;border-radius:0;border:0;max-width:none}
+.st-ov .pl-grab{display:none}
+.st-ov .pl-hd{padding:6px 10px 6px 16px;align-items:center}
+.st-ov .pl-hd .pl-k{display:none}
+.st-ov .pl-x{margin:0 -2px 0 auto;height:40px;width:40px;flex-basis:40px}
+.st-ov .pl-bd{gap:8px;padding-bottom:8px}
+.st-ov .st-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+.st-ov .st-dur{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;flex-basis:100%}
+.st-ov .st-du{min-width:0}
+.st-ov .st-du button{min-width:0;padding:0 4px}
+.st-ov .st-du button{white-space:nowrap}
+.st-ov .st-dur .st-l{margin:0;white-space:nowrap}
+.st-ov .st-du{display:flex;gap:5px;flex:1 1 auto}
+.st-ov .st-du button{flex:1 1 0;min-height:38px;border-radius:10px;font-size:13.5px}
+.st-ov .st-dur .pl-cu{flex-basis:100%}
+.st-ov .st-dur .pl-cu input{min-height:40px}
+.st-ov .st-top>.st-fr,.st-ov .st-top>.st-lg{margin:0}
+.st-ov .st-top>.st-cov{flex-basis:100%}
+.st-ov .st-jump{padding:4px 0;margin:0}
+.st-ov .st-wkh{top:44px;padding:5px 2px 4px}
+.st-ov .st-wsec{gap:8px}
+.st-ov .st-day{gap:5px}
+.st-ov .st-dh{margin-top:0}
+.st-ov .st-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.st-ov .st-g .st-ch{min-height:40px;border-radius:9px;font-size:13.5px}
+.st-ov .st-g .st-ch.bz{min-height:48px;padding:3px 2px;gap:1px}
+.st-ov .st-g .st-ch.bz .st-cl{font-size:9px}
+.st-ov .pl-ft{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:359px){.st-ov .st-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 
 @media (prefers-reduced-motion:reduce){.pl-ov,.pl-sh{transition:none}.pl-sk,.pl-dot,.tk-ac.busy svg,.tk-td.busy svg{animation:none}.pl-pgb i{transition:none}}
@@ -3851,9 +3939,9 @@ function weekHTML(dur){const days=curDays(),sel=selOK()&&days.some(x=>x.d===S.se
  const first=days.find(x=>x.list.length);let tabSet=false;
  const cell=(x,m)=>{const s=x.list.find(y=>y.m===m);if(!s){const why=x.d===S.d0&&m<Math.max(LP.WS,LP.ceil15(sgtMin(LP.nowD())+1))?"past":LP.wdOf(x.d)===5&&m<FRI[1]&&m+dur>FRI[0]?"Friday prayer":"not available";return`<div class="st-wc na" role="gridcell" aria-label="${esc(dLab(x.d))}, ${esc(hm(x.d,m))}: ${why}"><i aria-hidden="true"></i></div>`}
   const on=sel&&sel.d===x.d&&sel.m===m,bz=s.bz.length,lab=bz?s.bz.map(bzTxt).join(", "):"",tab=sel?on:(!tabSet&&first&&first.d===x.d&&first.list[0]===s);if(tab)tabSet=true;const t=hm(x.d,m).split(" ");
-  return`<div class="st-wc" role="gridcell"><button type="button" class="st-ch wk${bz?" bz":""}" data-s="pick" data-d="${x.d}" data-m="${m}" aria-pressed="${!!on}" tabindex="${tab?0:-1}" aria-label="${esc(dLab(x.d))}, ${esc(hm(x.d,m))} to ${esc(hm(x.d,m+dur))}${bz?", has an event: "+esc(lab):", free"}"${bz?` title="Has an event: ${esc(lab)}"`:""}><span class="st-ct">${t[0]}<small>${t[1]}</small></span>${bz?`<span class="st-cl" aria-hidden="true">${esc(s.bz[0].title)}${s.bz.length>1?" +"+(s.bz.length-1):""} · ${esc(cn(s.bz[0].cal))}</span>`:""}</button></div>`};
+  return`<div class="st-wc" role="gridcell"><button type="button" class="st-ch wk${bz?" bz":""}" data-s="pick" data-d="${x.d}" data-m="${m}" aria-pressed="${!!on}" tabindex="${tab?0:-1}" aria-label="${esc(dLab(x.d))}, ${esc(hm(x.d,m))} to ${esc(hm(x.d,m+dur))}${bz?", has an event: "+esc(lab):", free"}"${bz?` title="Has an event: ${esc(lab)}"`:""}><span class="st-ct">${t[0]}<small>${t[1]}</small></span>${bz?`<span class="st-cl" aria-hidden="true"><span class="st-clt">${esc(s.bz[0].title)}${s.bz.length>1?" +"+(s.bz.length-1):""}</span><span class="st-clc"> · ${esc(cn(s.bz[0].cal))}</span></span>`:""}</button></div>`};
  let h=`<div class="st-wk" role="grid" aria-label="Statement slots by day and time" style="--n:${days.length}"><div class="st-wh corner" role="columnheader" aria-label="Time"></div>`;
- days.forEach(x=>{const f=x.list.filter(s=>!s.bz.length).length,bz=x.list.length-f;h+=`<div class="st-wh" role="columnheader"><b>${esc(fmtWD(new Date(x.d+"T12:00:00+08:00")))}</b><span>${esc(dLab(x.d).split(" ").slice(1).join(" "))}</span><small>${x.d===S.d0?"Today<br>":""}${f} free${bz?"<br>"+bz+" w/ event"+(bz>1?"s":""):""}</small></div>`});
+ days.forEach(x=>{const f=x.list.filter(s=>!s.bz.length).length,bz=x.list.length-f;h+=`<div class="st-wh" role="columnheader"><b>${esc(fmtWD(new Date(x.d+"T12:00:00+08:00")))}</b><span>${esc(dLab(x.d).split(" ").slice(1).join(" "))}</span><small>${x.d===S.d0?"<span class=\"st-sp\">Today</span>":""}<span class="st-sp">${f} free${bz?" · "+bz+" w/ event"+(bz>1?"s":""):""}</span></small></div>`});
  let prev=null;rows.forEach(m=>{if(prev!=null&&prev+dur<=LUN[0]&&m>=LUN[1])h+=`<div class="st-wg" role="row" aria-label="Lunch 12 to 2 PM not shown"><span>Lunch 12–2 PM</span></div>`;prev=m;
   h+=`<div class="st-wt" role="rowheader">${esc(hm(days[0].d,m))}</div>`+days.map(x=>cell(x,m)).join("")});
  return h+`</div>`}
@@ -3872,14 +3960,33 @@ function drawSlots(){const dur=curDur(),tot=S.free+S.busy,old=LP.nowD().getTime(
   const lab=bz?x.bz.map(bzTxt).join(", "):"";
   return`<button type="button" class="st-ch${bz?" bz":""}" data-s="pick" data-d="${d}" data-m="${x.m}" aria-pressed="${!!on}" tabindex="${tab?0:-1}" aria-label="${esc(dLab(d))}, ${esc(hm(d,x.m))} to ${esc(hm(d,x.m+dur))}${bz?", has an event: "+esc(lab):", free"}"${bz?` title="Has an event: ${esc(lab)}"`:""}><span class="st-ct">${t[0]}<small>${t[1]}</small></span>${bz?`<span class="st-cl" aria-hidden="true">${esc(x.bz[0].title)}${x.bz.length>1?" +"+(x.bz.length-1):""} · ${esc(cn(x.bz[0].cal))}</span>`:""}</button>`};
  const lastD=S.days.length?S.days[S.days.length-1].d:"";
- bd.innerHTML=durHTML()+
+ bd.innerHTML=`<div class="st-top">`+durHTML()+
  `<p class="st-fr${old?" old":""}" role="status">Calendar checked ${esc(ago()||"just now")}${old?" — may be out of date, refreshing":""}.${S.upd?" "+esc(S.upd):""}</p>
  ${cv?`<p class="st-cov" role="status">${esc(cv)}</p>`:""}
  ${bad?"":tot?`<div class="st-lg" aria-label="Legend"><span><i class="fr" aria-hidden="true"></i>Free</span><span><i class="bz" aria-hidden="true"></i>Has an event</span><span class="st-lg-n"><b>${S.free}</b> free · <b>${S.busy}</b> with events</span></div>${desk?"":'<p class="st-fr">Every 15 minutes, 9 AM–6 PM. Tap a time to choose it. A time with an event can still be used (you\'ll confirm).</p>'}`:`<div class="pl-td"><span aria-hidden="true">🗓️</span><span>No ${esc(fmtDur(dur))} slots in the days your calendar covers${dur>240?". Lunch (12–2 PM) is blocked, so nothing longer than 4 hours fits in a day":""}. Try a shorter length.</span></div>`}
  ${bad||!desk?"":tabsHTML()}
+ </div>
  <div class="st-list"${desk&&!bad&&S.weeks[S.wk]?` role="tabpanel" id="stPanel" aria-labelledby="stTab${S.wk}"`:""}>${bad?"":desk&&S.days.length?weekHTML(dur):mobWeeks(dur,chip)}</div>
  ${bad?"":`<p class="st-fr st-foot">${desk?"Every 15 min, 9 AM–6 PM. Arrows move, Enter chooses, PageUp/PageDown switch week. ":""}Not shown: weekends${S.skipped.length?", Tour day"+(S.skipped.length>1?"s":"")+" ("+esc(S.skipped.map(dLab).join(", "))+")":""}, lunch 12–2 PM, Friday prayer${desk?"":" (Fri 12:00–2:30 PM)"}${S.days.some(x=>x.d===S.d0)?", times already past":""}. Shows ${esc(S.days.length?dLab(S.days[0].d):"")}${lastD&&lastD!==S.days[0].d?" to "+esc(dLab(lastD)):""}.</p>`}`;
- drawFoot()}
+ drawFoot();fitRows()}
+/* desktop week grid: share the list height between the time rows so a whole day fits without scrolling when the screen allows */
+function fitRows(){if(!desk)return;const list=bd.querySelector(".st-list"),wk=list&&list.querySelector(".st-wk");if(!wk)return;
+ const n=(+getComputedStyle(wk).getPropertyValue("--n")||0)+1,kids=[...wk.children],spec=[];let i=0;
+ while(i<kids.length){const k=kids[i];
+  if(k.classList.contains("st-wg")){spec.push("auto");i+=1}
+  else if(k.classList.contains("st-wh")){spec.push("auto");i+=n}
+  else{spec.push("minmax(16px,1fr)");i+=n}}
+ wk.style.gridTemplateRows=spec.join(" ");
+ /* busy cells: keep time + event title on one line when the column is wide enough, else drop the title to a second line */
+ const bz=[...wk.querySelectorAll(".st-ch.wk.bz")];bz.forEach(c=>c.classList.remove("stk","nol","noc"));
+ const info=bz.map(c=>{const t=c.querySelector(".st-ct"),l=c.querySelector(".st-cl"),lt=c.querySelector(".st-clt");if(!t||!l||!lt)return null;const cs=getComputedStyle(c);return {c,tw:t.offsetWidth,fw:l.scrollWidth,ow:lt.scrollWidth,av:c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-8}});
+ info.forEach(x=>{if(x&&x.tw+x.fw>x.av)x.c.classList.add("stk")});
+ /* short rows: hide the event title if it would be clipped */
+ /* rows too short for two lines: keep time + title on one line, and drop the title only if even that doesn't fit */
+ const hh=wk.querySelector(".st-wt"),short=!!hh&&hh.getBoundingClientRect().height<34;wk.classList.toggle("short",short);
+ if(short){info.forEach(x=>{if(!x)return;x.c.classList.remove("stk");if(x.tw+x.fw>x.av){if(x.tw+x.ow>x.av)x.c.classList.add("nol");else x.c.classList.add("noc")}})}
+}
+let frT=0;window.addEventListener("resize",()=>{if(!open_||!desk)return;cancelAnimationFrame(frT);frT=requestAnimationFrame(fitRows)});
 function draw(){const t=so.querySelector("#stTitle");
  t.textContent=desk||S.phase==="slots"?"Statement slots":S.phase==="form"?"Statement details":S.phase==="summary"?"Statement summary":"Statement slots";
  so.classList.toggle("wide",desk&&S.phase!=="wait"&&S.phase!=="err");
