@@ -653,7 +653,7 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .pl-ft{flex:0 0 auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);background:#111319;border-radius:0 0 22px 22px}
 .pl-ft[hidden]{display:none}
 @media (max-width:699px){.pl-ft{border-radius:0}}
-/* Statement slots (Tasks → To call → Suggest statement slots) */
+/* Slot Planner (Tasks → To call → Slot Planner; Statements + Others tabs) */
 .tk-stm{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--ac) 38%,var(--bd2));border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 16%,var(--s2)),var(--s2));color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:filter .15s,transform .1s,border-color .15s}
 .tk-stm:hover{filter:brightness(1.08);border-color:var(--ac)}.tk-stm:active{transform:scale(.99)}
 .tk-stm:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
@@ -663,7 +663,16 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .tk-stm small{font-size:12px;color:var(--mu);line-height:1.3}
 .tk-stm .tk-stm-go{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#04201c;background:var(--ac);border-radius:999px;padding:5px 10px}
 /* inside this sheet the theme accent is neutral so purple (youth/AA) and blue (interpreter) are the only colours that carry meaning */
-.st-ov{--ac:#e2e8f0;--ac2:rgba(226,232,240,.12)}
+.st-ov{--ac:#e2e8f0;--ac2:rgba(226,232,240,.12);--st-sat:env(safe-area-inset-top,0px);--st-sab:env(safe-area-inset-bottom,0px);--st-sal:env(safe-area-inset-left,0px);--st-sar:env(safe-area-inset-right,0px)}
+.st-ov .pl-x{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.st-ov .pl-x:hover{background:var(--s2);border-color:var(--mu)}
+.st-ov .pl-x:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.st-ov .pl-x svg{display:block;width:18px;height:18px;pointer-events:none}
+.sp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--s2);border:1px solid var(--bd);border-radius:12px;flex:0 0 auto}
+.sp-tabs button{min-height:36px;min-width:112px;border:0;border-radius:9px;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:0 14px;transition:background .15s,color .15s;touch-action:manipulation}
+.sp-tabs button[aria-selected=true]{background:#2a2f3b;color:var(--tx);box-shadow:inset 0 0 0 1px var(--bd2)}
+.sp-tabs button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.sp-tabs button[aria-disabled=true]{opacity:.55;cursor:default}
 .st-sec{display:flex;flex-direction:column;gap:8px;min-width:0}
 .st-l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:2px 2px 0}
 .st-du{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -846,16 +855,21 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .st-ov.wide .st-pn{flex-basis:28px}
 .st-ov.wide .st-wh{padding:2px 6px}
 .st-ov.wide .st-foot{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st-ov.wide{padding:5px}
+.st-ov.wide{padding:max(5px,var(--st-sat)) max(5px,var(--st-sar)) max(5px,var(--st-sab)) max(5px,var(--st-sal))}
+.st-ov.wide .sp-tabs button{min-height:28px;font-size:13px;padding:0 12px}
+.st-ov.wide .sp-tabs{border-radius:10px}
+.st-ov.wide .pl-hd{gap:10px}
 .st-ov.wide .pl-hd{padding-top:3px;padding-bottom:3px}
 .st-ov.wide .pl-bd{gap:4px;padding-bottom:5px}
 }
 @media (max-width:899px){
-.st-ov .pl-sh{height:100dvh;max-height:100dvh;border-radius:0;border:0;max-width:none}
+.st-ov .pl-sh{height:100%;max-height:100%;border-radius:0;border:0;max-width:none;padding:var(--st-sat) var(--st-sar) 0 var(--st-sal)}
 .st-ov .pl-grab{display:none}
-.st-ov .pl-hd{padding:6px 10px 6px 16px;align-items:center}
+.st-ov .pl-hd{padding:8px 12px 6px 16px;align-items:center;flex-wrap:wrap;gap:6px 10px}
 .st-ov .pl-hd .pl-k{display:none}
-.st-ov .pl-x{margin:0 -2px 0 auto;height:40px;width:40px;flex-basis:40px}
+.st-ov .pl-x{margin:0;height:44px;width:44px;flex-basis:44px;order:2}
+.sp-tabs{order:3;flex-basis:100%}
+.sp-tabs button{min-height:40px;min-width:0}
 .st-ov .pl-bd{gap:8px;padding-bottom:8px}
 .st-ov .st-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
 .st-ov .st-dur{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;flex-basis:100%}
@@ -878,7 +892,7 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .st-ov .st-g .st-ch{min-height:40px;border-radius:9px;font-size:13.5px}
 .st-ov .st-g .st-ch.bz{min-height:48px;padding:3px 2px;gap:1px}
 .st-ov .st-g .st-ch.bz .st-cl{font-size:9px}
-.st-ov .pl-ft{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+.st-ov .pl-ft{padding:8px 12px calc(8px + var(--st-sab))}
 }
 @media (max-width:359px){.st-ov .st-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
@@ -3294,7 +3308,7 @@ const SECS=[{g:"call",id:"Call",h:"To call",ph:"Who / case to call…",al:"Who o
 const SECG=SECS.map(x=>x.g);
 const secHTML=x=>`<section class="tk-call tk-sc-${x.g}" id="tk${x.id}" aria-label="${x.h}">
   <div class="tk-call-hd"><h2>${x.h}</h2><span class="tk-call-n" id="tk${x.id}N">0</span>${x.g==="call"?'<span class="tk-call-pill" id="tkCallPill">2 statements/day</span>':""}<span class="tk-call-so" id="tk${x.id}Sort"></span></div>
-  ${x.g==="call"?`<button type="button" class="tk-stm" data-a="stmt" aria-haspopup="dialog" aria-label="Suggest statement slots: find free 15, 45 or custom length slots in office hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.8v3.4M16 2.8v3.4"/><circle cx="12" cy="15" r="2.6"/><path d="M12 13.8V15l.9.6"/></svg><span><b>Suggest statement slots</b><small>Free times in office hours · lunch &amp; Friday prayer skipped</small></span><span class="tk-stm-go" aria-hidden="true">Suggest</span></button>`:""}
+  ${x.g==="call"?`<button type="button" class="tk-stm" data-a="stmt" aria-haspopup="dialog" aria-label="Slot Planner: find free slots in office hours for statements or other events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.8v3.4M16 2.8v3.4"/><circle cx="12" cy="15" r="2.6"/><path d="M12 13.8V15l.9.6"/></svg><span><b>Slot Planner</b><small>Free times in office hours for statements or other events · lunch &amp; Friday prayer skipped</small></span><span class="tk-stm-go" aria-hidden="true">Plan</span></button>`:""}
   <form class="tk-call-add" id="tk${x.id}Add" data-g="${x.g}" autocomplete="off" aria-label="Add: ${x.h}">
    <input class="tk-in" id="tk${x.id}T" name="t" maxlength="200" placeholder="${x.ph}" aria-label="${x.al}" enterkeyhint="done"><button class="tk-go" type="submit">+ Add</button>
   </form>
@@ -3780,27 +3794,27 @@ ov.addEventListener("keydown",e=>{if(!cur)return;if(e.key==="Enter"&&e.target.ma
    Every open starts blank: only the duration is remembered, in dash-stmt-dur-v1. Form entries are never stored. ---- */
 const STK="dash-stmt-dur-v1",STN="Ang Mo Kio Police Division",SPRE=[15,45],LUN=[720,840],FRI=[750,870];
 const ST=(()=>{
-const S={phase:"slots",dur:45,oth:false,hh:"",mm:"",where:"",addr:"",rpt:"",aa:"",itp:"",sel:null,ok:false,wk:-1,weeks:[],days:[],skipped:[],msg:"",upd:"",snapKey:"",copied:0,non:0,waPh:"",waMsg:null,waKey:"",cal:"work",bk:null};
+const S={mode:"st",ename:"",phase:"slots",dur:45,oth:false,hh:"",mm:"",where:"",addr:"",rpt:"",aa:"",itp:"",sel:null,ok:false,wk:-1,weeks:[],days:[],skipped:[],msg:"",upd:"",snapKey:"",copied:0,non:0,waPh:"",waMsg:null,waKey:"",cal:"work",bk:null};
 try{const o=JSON.parse(localStorage.getItem(STK)||"null");if(o&&durOK(+o.m))S.dur=+o.m}catch(e){}
 if(!SPRE.includes(S.dur)){S.oth=true;S.hh=String(Math.floor(S.dur/60)||"");S.mm=String(S.dur%60||"")}
 let lastF=null,open_=false;
 const so=document.createElement("div");so.className="pl-ov st-ov";so.hidden=true;
 so.innerHTML=`<div class="pl-sh" role="dialog" aria-modal="true" aria-labelledby="stTitle"><div class="pl-grab" aria-hidden="true"></div>
- <div class="pl-hd"><div style="min-width:0;flex:1"><p class="pl-k">Suggest</p><h3 id="stTitle">Statement slots</h3></div><button type="button" class="pl-x" data-s="close" aria-label="Close">×</button></div>
+ <div class="pl-hd"><div style="min-width:0;flex:1"><p class="pl-k">Plan</p><h3 id="stTitle">Slot Planner</h3></div><div class="sp-tabs" id="spTabs" role="tablist" aria-label="What are you planning?"><button type="button" role="tab" data-s="mode" data-m="st" id="spTabSt" aria-selected="true" tabindex="0">Statements</button><button type="button" role="tab" data-s="mode" data-m="ot" id="spTabOt" aria-selected="false" tabindex="-1">Others</button></div><button type="button" class="pl-x" data-s="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
  <div class="st-cols"><div class="pl-bd" id="stBd"></div><div class="st-side" id="stSide"></div></div><div class="pl-ft" id="stFt"></div></div>`;
 document.body.appendChild(so);
 const sh=so.querySelector(".pl-sh"),bd=so.querySelector("#stBd"),ft=so.querySelector("#stFt"),side=so.querySelector("#stSide");
 const DQ=window.matchMedia("(min-width:900px)");let desk=DQ.matches;
-const rpt=()=>S.rpt.trim(),addr=()=>S.addr.trim(),place=()=>S.where==="out"?addr():STN;
+const rpt=()=>S.rpt.trim(),addr=()=>S.addr.trim(),place=()=>S.mode==="ot"?"":S.where==="out"?addr():STN,ename=()=>S.ename.trim().replace(/\s+/g," "),isO=()=>S.mode==="ot";
 const curDur=()=>S.oth?customDur(S):S.dur;
 const CL={work:"Work",personal:"Personal",family:"Family"},cn=c=>CL[c]||"Personal";
-function missing(){const m=[];if(!S.where)m.push("where the statement is");else if(S.where==="out"&&!addr())m.push("the address");if(!rpt())m.push("the report number");if(!S.aa)m.push("Need AA?");if(!S.itp)m.push("Need interpreter?");return m}
+function missing(){const m=[];if(isO()){if(!ename())m.push("the event name");return m}if(!S.where)m.push("where the statement is");else if(S.where==="out"&&!addr())m.push("the address");if(!rpt())m.push("the report number");if(!S.aa)m.push("Need AA?");if(!S.itp)m.push("Need interpreter?");return m}
 const bAA=()=>`<span class="st-bd yth"><i aria-hidden="true"></i>Youth case · book AA</span>`,bIN=()=>`<span class="st-bd itp"><i aria-hidden="true"></i>Interpreter needed · book interpreter</span>`;
 const bds=()=>S.aa==="y"||S.itp==="y"?`<div class="st-bds" role="group" aria-label="Reminders">${S.aa==="y"?bAA():""}${S.itp==="y"?bIN():""}</div>`:"";
 const hm=(d,m)=>fmtHM(new Date(LP.iso(d,m)));
 const dLab=d=>dayFmt(new Date(d+"T12:00:00+08:00"));
 const rng=(d,s,e)=>{const a=hm(d,s),b=hm(d,e);return a.slice(-2)===b.slice(-2)?a.replace(/ (AM|PM)$/,"")+"–"+b:a+"–"+b};
-function resetForm(){S.cal="work";if(!(S.bk&&S.bk.phase==="booking"))S.bk=null;S.waPh="";S.waMsg=null;S.waKey="";S.where="";S.addr="";S.rpt="";S.aa="";S.itp="";S.sel=null;S.ok=false;S.copied=0;S.upd="";S.msg="";S.non++}
+function resetForm(){S.cal="work";if(!(S.bk&&S.bk.phase==="booking"))S.bk=null;S.waPh="";S.waMsg=null;S.waKey="";S.where="";S.addr="";S.rpt="";S.ename="";S.aa="";S.itp="";S.sel=null;S.ok=false;S.copied=0;S.upd="";S.msg="";S.non++}
 /* ---- the rules ---- */
 function busyC(day){const o=[];cal.events.forEach(ev=>{const sp=evSpan(ev);if(!sp||sp.allDay||sp.a>day||sp.b<day)return;const a=sp.a<day?0:sgtMin(sp.s),b=sp.b>day?1440:sgtMin(sp.e);if(b<=a)return;o.push({a,b,title:String(ev.title||"Busy"),cal:ev.cal})});return o}
 /* Coverage: the snapshot says how far it read ("through"). Older snapshots only carry updatedAt, so assume 7 days. Days after that are never shown as free. */
@@ -3837,12 +3851,12 @@ const bzTxt=b=>b.title+" ("+cn(b.cal)+")";
 const ovTxt=()=>{const s=selSlot();if(!s||!s.bz.length)return"";return s.bz.map(bzTxt).join(", ")};
 /* ---- outputs ---- */
 function info(){const x=S.sel,dur=x.dur,e=x.m+dur,st=new Date(LP.iso(x.d,x.m)),en=new Date(LP.iso(x.d,e));return{day:dLab(x.d),rg:rng(x.d,x.m,e),dur,st,en}}
-function lines(){const i=info(),L=["Statement taking","Report number: "+rpt(),"When: "+i.day+", "+i.rg+" ("+fmtDur(i.dur)+")","Where: "+(S.where==="out"?"Outside – "+addr():"In station – "+STN)];
+function lines(){const i=info();if(isO()){const L=["Event: "+ename(),"When: "+i.day+", "+i.rg+" ("+fmtDur(i.dur)+")"],o=ovTxt();if(o)L.push("Note: overlaps "+o);return L}const L=["Statement taking","Report number: "+rpt(),"When: "+i.day+", "+i.rg+" ("+fmtDur(i.dur)+")","Where: "+(S.where==="out"?"Outside – "+addr():"In station – "+STN)];
  if(S.aa==="y")L.push("Reminder: book AA (Appropriate Adult) – youth case");if(S.itp==="y")L.push("Reminder: book interpreter");const o=ovTxt();if(o)L.push("Note: overlaps "+o);return L}
-function evTitle(){let t="Statement – Report "+rpt();if(S.aa==="y")t+=" · Youth case (AA)";if(S.itp==="y")t+=" · Interpreter";return t}
+function evTitle(){if(isO())return ename();let t="Statement – Report "+rpt();if(S.aa==="y")t+=" · Youth case (AA)";if(S.itp==="y")t+=" · Interpreter";return t}
 /* ---- Add to calendar: same path as the task page. bookSlot books directly when the server can; otherwise it hands the slot to the planner (proposalId) and we poll getProposal until booked/error/gone. The Work/Personal choice and booking state live in memory only. ---- */
 const BPOLL=4000,BMAXW=180e3;
-function bkKey(){return S.sel?[S.sel.d,S.sel.m,S.sel.dur,S.where,addr(),rpt(),S.aa,S.itp,S.cal].join("|"):""}
+function bkKey(){return S.sel?[S.mode,S.sel.d,S.sel.m,S.sel.dur,ename(),S.where,addr(),rpt(),S.aa,S.itp,S.cal].join("|"):""}
 function bkSync(){const b=S.bk;if(b&&b.phase!=="booking"&&b.key!==bkKey())S.bk=null}
 let bkTm=0;
 function bkTick(){const b=S.bk,el=document.getElementById("stPg");if(!b||!b.pg||!el){return}const v=pgVal(b),t=mss(Date.now()-b.pg.t0),bar=el.querySelector("[role=progressbar]");
@@ -3861,14 +3875,14 @@ function actHTML(){bkSync();const b=S.bk,ph=b?b.phase:"idle",lock=ph==="booking"
  else tip=`<p class="st-tip" role="status" id="stCp">${S.copied?"Details copied.":"Saves to your "+esc(cn(S.cal))+" calendar. Nothing else is changed."}</p>`;
  return tg_+btn+tip}
 function drawAct(){if(!open_||S.phase!=="summary"||!selOK())return;const a=document.activeElement,k=a&&so.contains(a)&&a.dataset?(a.dataset.s||"")+"|"+(a.dataset.c||""):"";
- const box=desk?side.querySelector(".st-side-f"):ft;if(!box)return;box.innerHTML=actHTML();bkTimer();
+ const box=desk?side.querySelector(".st-side-f"):ft.querySelector("#stActBox");if(!box)return;box.innerHTML=actHTML();bkTimer();
  if(k){const q=[...box.querySelectorAll("[data-s]")].find(x=>(x.dataset.s||"")+"|"+(x.dataset.c||"")===k&&!x.disabled);if(q)q.focus({preventScroll:true})}}
 const bkErr=r=>!r?(navigator.onLine===false?"You're offline. Try again when you're back online.":"Couldn't reach your planner. Please try again."):r.err==="auth"?"Sync key not accepted. Re-link Telegram sync.":r.err==="tour"?"That day is a Tour day. Pick another time.":r.err==="bad time"?"That time can't be booked. Pick another slot.":"Couldn't book that time. Please try again.";
 async function bookCal(){if(!selOK()||missing().length)return;bkSync();if(S.bk&&(S.bk.phase==="booking"||S.bk.phase==="booked"))return;
- const i=info(),b={phase:"booking",cal:S.cal,msg:"",key:bkKey(),pg:null,sum:""};pgStart(b,"Adding to your calendar",4000);S.bk=b;drawAct();
- const fin=async(p)=>{if(S.bk!==b)return;if(b.pg){b.pg.done=true;bkTick();await sleep(RM.matches?80:380)}if(S.bk!==b)return;b.pg=null;b.phase="booked";b.sum=i.day+", "+i.rg;bkTimer();drawAct();if(!open_)toast("Statement added to your "+cn(b.cal)+" calendar")};
- const fail=(m)=>{if(S.bk!==b)return;b.pg=null;b.phase="err";b.msg=m;bkTimer();drawAct();if(!open_)toast("Couldn't add the statement: "+m)};
- let r;try{r=await tgPost({a:"bookSlot",k:tg.k,kind:"statement",taskId:"stmt-"+Date.now().toString(36),title:evTitle(),notes:lines().join("\n"),calendar:b.cal,start:i.st.toISOString(),end:i.en.toISOString(),place:place(),where:S.where==="out"?"out":"office",todayOnly:false},30000)}catch(e){r=null}
+ const i=info(),o=isO(),b={phase:"booking",cal:S.cal,msg:"",key:bkKey(),pg:null,sum:""};pgStart(b,"Adding to your calendar",4000);S.bk=b;drawAct();
+ const fin=async(p)=>{if(S.bk!==b)return;if(b.pg){b.pg.done=true;bkTick();await sleep(RM.matches?80:380)}if(S.bk!==b)return;b.pg=null;b.phase="booked";b.sum=i.day+", "+i.rg;bkTimer();drawAct();if(!open_)toast((o?"Event":"Statement")+" added to your "+cn(b.cal)+" calendar")};
+ const fail=(m)=>{if(S.bk!==b)return;b.pg=null;b.phase="err";b.msg=m;bkTimer();drawAct();if(!open_)toast("Couldn't add the "+(o?"event":"statement")+": "+m)};
+ let r;try{r=await tgPost({a:"bookSlot",k:tg.k,kind:"statement",taskId:(o?"slot-":"stmt-")+Date.now().toString(36),title:evTitle(),notes:o?"":lines().join("\n"),calendar:b.cal,start:i.st.toISOString(),end:i.en.toISOString(),place:place(),where:!o&&S.where==="out"?"out":"office",todayOnly:false},30000)}catch(e){r=null}
  if(!r||!r.ok){fail(bkErr(r));return}
  if(r.booked){await fin(r);return}
  if(!r.proposalId){fail(bkErr(null));return}
@@ -3879,7 +3893,7 @@ async function bookCal(){if(!selOK()||missing().length)return;bkSync();if(S.bk&&
   if(p.status==="booked"){await fin(p);return}
   if(p.status==="error"){fail(p.message||"Couldn't book that time.");return}
   if(p.status==="gone"){fail("That request expired. Please try again.");return}}}
-function copyText(){const i=info(),h="Statement – Report "+rpt()+" · "+i.day+", "+i.rg+" · "+place();const r=[];if(S.aa==="y")r.push("Reminder: book AA (youth case)");if(S.itp==="y")r.push("Reminder: book interpreter");const o=ovTxt();if(o)r.push("Note: overlaps "+o);
+function copyText(){const i=info();if(isO()){const o=ovTxt();return ename()+" · "+i.day+", "+i.rg+" ("+fmtDur(i.dur)+")"+(o?"\nNote: overlaps "+o:"")}const h="Statement – Report "+rpt()+" · "+i.day+", "+i.rg+" · "+place();const r=[];if(S.aa==="y")r.push("Reminder: book AA (youth case)");if(S.itp==="y")r.push("Reminder: book interpreter");const o=ovTxt();if(o)r.push("Note: overlaps "+o);
  return h+(S.where==="out"?" (outside)":"")+(r.length?"\n"+r.join("\n"):"")}
 /* ---- WhatsApp message for the witness (witness-facing: no report number, AA/interpreter or overlap notes). Nothing is sent by the app or stored. ---- */
 const canShare=()=>{try{return typeof navigator.share==="function"}catch(e){return false}};
@@ -3909,12 +3923,13 @@ async function waCopy(b){const t=waText();let ok=false;try{await navigator.clipb
 async function waShare(b){try{await navigator.share({text:waText()})}catch(e){}}
 /* ---- drawing ---- */
 function durHTML(){const dur=curDur();
- return`<div class="st-sec st-dur"><div class="st-l" id="stDl">How long is the statement?</div><div class="pl-du st-du" role="radiogroup" aria-labelledby="stDl">${[[15,"15 mins"],[45,"45 mins"]].map(([m,l])=>`<button type="button" role="radio" aria-checked="${!S.oth&&S.dur===m}" data-s="dur" data-m="${m}">${l}</button>`).join("")}<button type="button" role="radio" aria-checked="${S.oth}" data-s="dur" data-m="o">Custom</button></div>
+ return`<div class="st-sec st-dur"><div class="st-l" id="stDl">How long is the ${isO()?"event":"statement"}?</div><div class="pl-du st-du" role="radiogroup" aria-labelledby="stDl">${[[15,"15 mins"],[45,"45 mins"]].map(([m,l])=>`<button type="button" role="radio" aria-checked="${!S.oth&&S.dur===m}" data-s="dur" data-m="${m}">${l}</button>`).join("")}<button type="button" role="radio" aria-checked="${S.oth}" data-s="dur" data-m="o">Custom</button></div>
   ${S.oth?`<div class="pl-cu"><label><input inputmode="numeric" maxlength="2" data-s="hh" aria-label="Hours" value="${esc(S.hh)}" placeholder="0" autocomplete="off">h</label><label><input inputmode="numeric" maxlength="3" data-s="mm" aria-label="Minutes" value="${esc(S.mm)}" placeholder="0" autocomplete="off">min</label><span class="${durOK(dur)?"pl-ch":"pl-ch bad"}" id="stCh" role="status">${durOK(dur)?"= "+fmtDur(dur):"Enter 5 minutes to 8 hours"}</span></div>`:""}</div>`}
 function yn(k,id,lab){return`<div class="st-sec"><div class="st-l" id="${id}">${lab}</div><div class="st-2 ${k==="aa"?"aa":"itp"}" role="radiogroup" aria-labelledby="${id}">${[["y","Yes"],["n","No"]].map(([v,l])=>`<button type="button" role="radio" data-v="${v}" data-s="${k}" aria-checked="${S[k==="aa"?"aa":"itp"]===v}">${l}</button>`).join("")}</div>${k==="aa"&&S.aa==="y"?`<div class="st-bds">${bAA()}</div>`:""}${k==="itp"&&S.itp==="y"?`<div class="st-bds">${bIN()}</div>`:""}</div>`}
 function slotLine(){const i=info();return`<div class="st-sm-t">${esc(i.day)} · ${esc(i.rg)}<span>${esc(fmtDur(i.dur))}</span></div>`}
 const ovHTML=()=>{const o=ovTxt();return o?`<div class="st-ov2" role="note"><b>Overlaps:</b> ${esc(o)}</div>`:""};
-function formHTML(){return `<form class="st-fm" autocomplete="off" onsubmit="return false">
+function formHTML(){if(isO())return `<form class="st-fm" autocomplete="off" onsubmit="return false"><div class="st-sec"><label class="st-l" for="stNm${S.non}">Event name</label><input class="st-in" id="stNm${S.non}" data-s="ename" name="st-n-${S.non}" maxlength="120" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="e.g. Team briefing" aria-required="true" value="${esc(S.ename)}"></div></form>`;
+ return `<form class="st-fm" autocomplete="off" onsubmit="return false">
  <div class="st-sec"><div class="st-l" id="stWl">Where is the statement?</div><div class="st-2" role="radiogroup" aria-labelledby="stWl">${[["in","In station"],["out","Outside"]].map(([v,l])=>`<button type="button" role="radio" data-s="where" data-v="${v}" aria-checked="${S.where===v}">${l}</button>`).join("")}</div>
   ${S.where==="in"?`<p class="st-fx">Location: ${esc(STN)}</p>`:""}${S.where==="out"?`<input class="st-in" data-s="addr" name="st-a-${S.non}" maxlength="200" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Address of the statement" aria-label="Address (required)" aria-required="true" value="${esc(S.addr)}">`:""}</div>
  <div class="st-sec"><label class="st-l" for="stRpt${S.non}">Report number</label><input class="st-in" id="stRpt${S.non}" data-s="rpt" name="st-r-${S.non}" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done" placeholder="e.g. A/20261204/123" aria-required="true" value="${esc(S.rpt)}"></div>
@@ -3928,11 +3943,11 @@ function drawFoot(){
   if(!selOK()){ft.innerHTML=`<button type="button" class="pl-pri" disabled>Choose a time above</button>`;return}
   const i=info();
   if(isBusy()&&!S.ok){ft.innerHTML=`<div class="st-sm" role="group" aria-label="Chosen slot">${slotLine()}${ovHTML()}</div><div class="st-act"><button type="button" class="pl-pri st-use" data-s="use">Use anyway</button><button type="button" class="pl-sec" data-s="unpick">Pick another</button></div><p class="st-tip">This time overlaps an event. Nothing is moved or changed; it just lets you book over it.</p>`;return}
-  ft.innerHTML=`<div class="st-sm" role="group" aria-label="Chosen slot">${slotLine()}${isBusy()?ovHTML():""}</div><button type="button" class="pl-pri" data-s="next">Next: statement details</button>`;return}
+  ft.innerHTML=`<div class="st-sm" role="group" aria-label="Chosen slot">${slotLine()}${isBusy()?ovHTML():""}</div><button type="button" class="pl-pri" data-s="next">Next: ${isO()?"event":"statement"} details</button>`;return}
  if(S.phase==="form"){const m=missing();ft.innerHTML=`<button type="button" class="pl-pri" data-s="review"${m.length?" disabled":""}>Review</button><p class="st-hint" id="stHint" role="status">${m.length?"Still needed: "+esc(m.join(", "))+".":""}</p>`;return}
  if(S.phase==="summary"){const i=info();
-  ft.innerHTML=`<div class="st-sm" role="group" aria-label="Statement summary"><div class="st-sm-t">${esc(i.day)} · ${esc(i.rg)}<span>${esc(fmtDur(i.dur))}</span></div><div class="st-sm-l">Report ${esc(rpt())} · ${S.where==="out"?"Outside · ":"In station · "}${esc(place())}</div>${bds()}${ovHTML()}</div>
-  ${actHTML()}`;bkTimer();return}
+  ft.innerHTML=`<div class="st-sm" role="group" aria-label="${isO()?"Event":"Statement"} summary"><div class="st-sm-t">${esc(i.day)} · ${esc(i.rg)}<span>${esc(fmtDur(i.dur))}</span></div><div class="st-sm-l">${isO()?esc(ename()):`Report ${esc(rpt())} · ${S.where==="out"?"Outside · ":"In station · "}${esc(place())}`}</div>${isO()?"":bds()}${ovHTML()}</div>
+  <div id="stActBox">${actHTML()}</div>`;bkTimer();return}
  ft.innerHTML=""}
 function ago(){const u=Date.parse(cal.updatedAt);if(isNaN(u))return"";const m=Math.max(0,Math.round((LP.nowD().getTime()-u)/6e4));return m<2?"just now":m<60?m+" min ago":Math.round(m/60)+" h ago"}
 function weekHTML(dur){const days=curDays(),sel=selOK()&&days.some(x=>x.d===S.sel.d)?S.sel:null,rows=[...new Set(days.flatMap(x=>x.list.map(s=>s.m)))].sort((a,b)=>a-b);
@@ -3940,7 +3955,7 @@ function weekHTML(dur){const days=curDays(),sel=selOK()&&days.some(x=>x.d===S.se
  const cell=(x,m)=>{const s=x.list.find(y=>y.m===m);if(!s){const why=x.d===S.d0&&m<Math.max(LP.WS,LP.ceil15(sgtMin(LP.nowD())+1))?"past":LP.wdOf(x.d)===5&&m<FRI[1]&&m+dur>FRI[0]?"Friday prayer":"not available";return`<div class="st-wc na" role="gridcell" aria-label="${esc(dLab(x.d))}, ${esc(hm(x.d,m))}: ${why}"><i aria-hidden="true"></i></div>`}
   const on=sel&&sel.d===x.d&&sel.m===m,bz=s.bz.length,lab=bz?s.bz.map(bzTxt).join(", "):"",tab=sel?on:(!tabSet&&first&&first.d===x.d&&first.list[0]===s);if(tab)tabSet=true;const t=hm(x.d,m).split(" ");
   return`<div class="st-wc" role="gridcell"><button type="button" class="st-ch wk${bz?" bz":""}" data-s="pick" data-d="${x.d}" data-m="${m}" aria-pressed="${!!on}" tabindex="${tab?0:-1}" aria-label="${esc(dLab(x.d))}, ${esc(hm(x.d,m))} to ${esc(hm(x.d,m+dur))}${bz?", has an event: "+esc(lab):", free"}"${bz?` title="Has an event: ${esc(lab)}"`:""}><span class="st-ct">${t[0]}<small>${t[1]}</small></span>${bz?`<span class="st-cl" aria-hidden="true"><span class="st-clt">${esc(s.bz[0].title)}${s.bz.length>1?" +"+(s.bz.length-1):""}</span><span class="st-clc"> · ${esc(cn(s.bz[0].cal))}</span></span>`:""}</button></div>`};
- let h=`<div class="st-wk" role="grid" aria-label="Statement slots by day and time" style="--n:${days.length}"><div class="st-wh corner" role="columnheader" aria-label="Time"></div>`;
+ let h=`<div class="st-wk" role="grid" aria-label="Slots by day and time" style="--n:${days.length}"><div class="st-wh corner" role="columnheader" aria-label="Time"></div>`;
  days.forEach(x=>{const f=x.list.filter(s=>!s.bz.length).length,bz=x.list.length-f;h+=`<div class="st-wh" role="columnheader"><b>${esc(fmtWD(new Date(x.d+"T12:00:00+08:00")))}</b><span>${esc(dLab(x.d).split(" ").slice(1).join(" "))}</span><small>${x.d===S.d0?"<span class=\"st-sp\">Today</span>":""}<span class="st-sp">${f} free${bz?" · "+bz+" w/ event"+(bz>1?"s":""):""}</span></small></div>`});
  let prev=null;rows.forEach(m=>{if(prev!=null&&prev+dur<=LUN[0]&&m>=LUN[1])h+=`<div class="st-wg" role="row" aria-label="Lunch 12 to 2 PM not shown"><span>Lunch 12–2 PM</span></div>`;prev=m;
   h+=`<div class="st-wt" role="rowheader">${esc(hm(days[0].d,m))}</div>`+days.map(x=>cell(x,m)).join("")});
@@ -3988,23 +4003,23 @@ function fitRows(){if(!desk)return;const list=bd.querySelector(".st-list"),wk=li
 }
 let frT=0;window.addEventListener("resize",()=>{if(!open_||!desk)return;cancelAnimationFrame(frT);frT=requestAnimationFrame(fitRows)});
 function draw(){const t=so.querySelector("#stTitle");
- t.textContent=desk||S.phase==="slots"?"Statement slots":S.phase==="form"?"Statement details":S.phase==="summary"?"Statement summary":"Statement slots";
+ const nm=isO()?"Event":"Statement";t.textContent=desk||S.phase==="slots"?"Slot Planner":S.phase==="form"?nm+" details":S.phase==="summary"?nm+" summary":"Slot Planner";tabsSync();
  so.classList.toggle("wide",desk&&S.phase!=="wait"&&S.phase!=="err");
  if(S.phase==="wait"){bd.innerHTML=`<div class="pl-st" role="status"><span class="pl-dot"></span>Checking your calendars…</div><div class="pl-sk"></div><div class="pl-sk"></div>`;ft.innerHTML=`<button type="button" class="pl-pri" disabled>Refreshing…</button>`;side.innerHTML=""}
  else if(S.phase==="err"){bd.innerHTML=`<div class="pl-err" role="alert">${esc(S.msg)}<button type="button" class="pl-sec" data-s="retry">Retry</button></div>`;ft.innerHTML="";side.innerHTML=""}
  else if(desk){drawSlots();sideDraw()}
  else if(S.phase==="form")drawForm();
- else if(S.phase==="summary"){bd.innerHTML=`<div class="st-rc"><div class="st-rc-t"><div><b>${esc(fmtDur(S.sel.dur))}</b> · ${S.where==="out"?"Outside":"In station"} · Report <b>${esc(rpt())}</b><br><span style="color:var(--mu)">${esc(place())}</span></div><button type="button" class="st-ed" data-s="edit">Edit</button></div>${bds()}</div><p class="st-fr">Check the summary below, then pick Work or Personal and add it to your calendar, or copy the details.</p>`+waHTML();drawFoot()}
+ else if(S.phase==="summary"){bd.innerHTML=isO()?`<div class="st-rc"><div class="st-rc-t"><div><b>${esc(ename())}</b><br><span style="color:var(--mu)">${esc(info().day)} · ${esc(info().rg)} · ${esc(fmtDur(S.sel.dur))}</span></div><button type="button" class="st-ed" data-s="edit">Edit</button></div></div><p class="st-fr">Check the summary below, then pick Work or Personal and add it to your calendar, or copy the details.</p>`:`<div class="st-rc"><div class="st-rc-t"><div><b>${esc(fmtDur(S.sel.dur))}</b> · ${S.where==="out"?"Outside":"In station"} · Report <b>${esc(rpt())}</b><br><span style="color:var(--mu)">${esc(place())}</span></div><button type="button" class="st-ed" data-s="edit">Edit</button></div>${bds()}</div><p class="st-fr">Check the summary below, then pick Work or Personal and add it to your calendar, or copy the details.</p>`+waHTML();drawFoot()}
  else drawSlots()}
 /* desktop right panel: chosen slot -> form -> summary, stacked in one sticky column */
 function pane(){return desk?side:bd}
 function sideDraw(){let h="",f="";
- if(!selOK()){h=`<div class="st-ph"><b>1 · Pick a time</b><span>Choose a slot on the left. Times with an event are striped amber; you can still use them.</span></div><div class="st-ph dim"><b>2 · Statement details</b><span>Where, report number, AA and interpreter.</span></div><div class="st-ph dim"><b>3 · Add or copy</b><span>Pick Work or Personal, then add it to your calendar or copy the details.</span></div>`;
+ if(!selOK()){h=`<div class="st-ph"><b>1 · Pick a time</b><span>Choose a slot on the left. Times with an event are striped amber; you can still use them.</span></div><div class="st-ph dim"><b>2 · ${isO()?"Event name":"Statement details"}</b><span>${isO()?"Give the event a name.":"Where, report number, AA and interpreter."}</span></div><div class="st-ph dim"><b>3 · Add or copy</b><span>Pick Work or Personal, then add it to your calendar or copy the details.</span></div>`;
   side.innerHTML=h;ft.innerHTML="";return}
  if(isBusy()&&!S.ok){h=`<div class="st-sm st-side-sm">${slotLine()}${ovHTML()}</div><div class="st-act"><button type="button" class="pl-pri st-use" data-s="use">Use anyway</button><button type="button" class="pl-sec" data-s="unpick">Pick another</button></div><p class="st-tip">This time overlaps an event. Nothing is moved or changed; it just lets you book over it.</p>`;side.innerHTML=h;ft.innerHTML="";return}
  const chosen=`<div class="st-rc"><div class="st-rc-t"><div>${slotLine()}</div><button type="button" class="st-ed" data-s="unpick">Change</button></div>${ovHTML()}</div>`;
  if(S.phase!=="summary"){const m=missing();h=chosen+formHTML();f=`<button type="button" class="pl-pri" data-s="review"${m.length?" disabled":""}>Review</button><p class="st-hint" id="stHint" role="status">${m.length?"Still needed: "+esc(m.join(", "))+".":""}</p>`}
- else{const i=info();h=chosen+`<div class="st-sum" role="group" aria-label="Statement summary"><div class="st-sum-h"><b>Summary</b><button type="button" class="st-ed" data-s="edit">Edit details</button></div><div class="st-sm-l">Report ${esc(rpt())} · ${S.where==="out"?"Outside · ":"In station · "}${esc(place())}</div>${bds()}</div>`+waHTML();
+ else{const i=info();h=chosen+`<div class="st-sum" role="group" aria-label="${isO()?"Event":"Statement"} summary"><div class="st-sum-h"><b>Summary</b><button type="button" class="st-ed" data-s="edit">${isO()?"Edit name":"Edit details"}</button></div><div class="st-sm-l">${isO()?"Event: "+esc(ename()):`Report ${esc(rpt())} · ${S.where==="out"?"Outside · ":"In station · "}${esc(place())}`}</div>${isO()?"":bds()}</div>`+(isO()?"":waHTML());
   f=actHTML()}
  side.innerHTML=`<div class="st-side-b">${h}</div><div class="st-side-f">${f}</div>`;bkTimer()}
 /* ---- weeks (desktop tabs, mobile jump bar) ---- */
@@ -4024,14 +4039,20 @@ function stSnap(){if(!open_||(S.phase!=="slots"&&S.phase!=="form"&&S.phase!=="su
  if(had&&!now){S.sel=null;S.ok=false;if(S.phase!=="slots")S.phase="slots";S.upd="Updated with your latest calendar — your chosen time is no longer listed."}
  else{if(now&&nowBusy&&!wasBusy)S.ok=false;S.upd="Updated with your latest calendar."}
  draw()}
-function openIt(b){lastF=b||document.activeElement;open_=true;resetForm();S.wk=-1;S.phase="slots";so.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>so.classList.add("on"));show();
+function openIt(b){lastF=b||document.activeElement;open_=true;resetForm();S.mode="st";S.wk=-1;S.phase="slots";so.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>so.classList.add("on"));show();
  setTimeout(()=>{const f=bd.querySelector('[data-s="dur"][aria-checked="true"]')||bd.querySelector("button");if(f)f.focus({preventScroll:true})},30);
  if(tg.k&&Date.now()-snapLast>15e3)snapRefresh().then(stSnap)}
+function tabsSync(){const bz=!!(S.bk&&S.bk.phase==="booking");["st","ot"].forEach(m=>{const t=so.querySelector("#spTab"+(m==="st"?"St":"Ot"));if(!t)return;const on=S.mode===m;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;if(bz&&!on)t.setAttribute("aria-disabled","true");else t.removeAttribute("aria-disabled")})}
+/* Switching tab clears the form (entries never carry across) but keeps a chosen slot and the duration. */
+function setMode(m,foc){if(!open_||S.mode===m||(m!=="st"&&m!=="ot"))return;if(S.bk&&S.bk.phase==="booking")return;if(S.phase!=="slots"&&S.phase!=="form"&&S.phase!=="summary")return;
+ const sel=selOK()?S.sel:null,ok=S.ok;resetForm();S.mode=m;S.sel=sel;S.ok=sel?ok:false;S.phase=sel&&desk?"form":"slots";draw();
+ if(foc){const t=so.querySelector("#spTab"+(m==="st"?"St":"Ot"));if(t)t.focus({preventScroll:true})}}
 function close(){if(!open_)return;open_=false;saveDur();resetForm();so.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{if(!open_)so.hidden=true},RM.matches?0:220);if(lastF&&document.contains(lastF))lastF.focus({preventScroll:true})}
 async function copy(b){const t=copyText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(x){}}
  const tip=sh.querySelector("#stCp");if(ok){b.textContent="Copied ✓";if(tip)tip.textContent="Details copied.";clearTimeout(S.ct);S.ct=setTimeout(()=>{const bb=sh.querySelector('[data-s="copy"]');if(bb)bb.textContent="Copy details"},2200)}else{if(tip)tip.textContent="Couldn't copy automatically. Select and copy: "+t.replace(/\n/g," · ")}}
 so.addEventListener("click",e=>{if(e.target===so){close();return}const b=e.target.closest("[data-s]");if(!b||b.disabled)return;const p=b.dataset.s;
  if(p==="close")close();
+ else if(p==="mode")setMode(b.dataset.m,true);
  else if(p==="dur"){const m=b.dataset.m;if(m==="o"){if(!S.oth){S.oth=true;S.hh=String(Math.floor(S.dur/60)||"");S.mm=String(S.dur%60||"")}S.dur=customDur(S)}else{S.oth=false;S.dur=+m}
   saveDur();compute();if(!selOK()){S.sel=null;S.ok=false;if(desk)S.phase="slots"}desk?draw():drawSlots();const q=m==="o"?bd.querySelector('[data-s="mm"]'):bd.querySelector(`[data-s="dur"][data-m="${m}"]`);if(q)q.focus({preventScroll:true})}
  else if(p==="pick"){const d=b.dataset.d,m=+b.dataset.m,same=S.sel&&S.sel.d===d&&S.sel.m===m;if(!same){S.sel={d,m,dur:curDur()};S.ok=false;S.copied=0}
@@ -4047,7 +4068,7 @@ so.addEventListener("click",e=>{if(e.target===so){close();return}const b=e.targe
  else if(p==="where"){S.where=b.dataset.v;desk?draw():drawForm();const q=pane().querySelector(S.where==="out"?'[data-s="addr"]':`[data-s="where"][data-v="in"]`);if(q)q.focus({preventScroll:true})}
  else if(p==="aa"||p==="itp"){S[p]=b.dataset.v;desk?draw():drawForm();const q=pane().querySelector(`[data-s="${p}"][data-v="${b.dataset.v}"]`);if(q)q.focus({preventScroll:true})}
  else if(p==="review"){if(!missing().length){S.phase="summary";draw();const q=pane().querySelector('[data-s="book"]');if(q)q.focus({preventScroll:true})}}
- else if(p==="edit"){S.phase="form";draw();const q=pane().querySelector('[data-s="rpt"]');if(q)q.focus({preventScroll:true})}
+ else if(p==="edit"){S.phase="form";draw();const q=pane().querySelector(isO()?'[data-s="ename"]':'[data-s="rpt"]');if(q)q.focus({preventScroll:true})}
  else if(p==="retry")show();
  else if(p==="cal"){if(S.bk&&S.bk.phase==="booking")return;S.cal=b.dataset.c;bkSync();drawAct()}
  else if(p==="book")bookCal();
@@ -4062,7 +4083,7 @@ so.addEventListener("input",e=>{const i=e.target.closest("input[data-s],textarea
    const keep=[S.hh,S.mm];desk?draw():drawSlots();const q=bd.querySelector(`[data-s="${k}"]`);if(q){q.focus({preventScroll:true});try{q.setSelectionRange(q.value.length,q.value.length)}catch(x){}}}
   return}
  if(!desk&&S.phase!=="form")return;if(desk&&!selOK())return;
- if(k==="addr")S.addr=i.value;else if(k==="rpt")S.rpt=i.value;
+ if(k==="addr")S.addr=i.value;else if(k==="rpt")S.rpt=i.value;else if(k==="ename")S.ename=i.value;
  const m=missing(),g=sh.querySelector('[data-s="review"]'),h=sh.querySelector("#stHint");if(g)g.disabled=!!m.length;if(h)h.textContent=m.length?"Still needed: "+m.join(", ")+".":""});
 document.addEventListener("keydown",e=>{if(open_&&e.key==="Escape"&&!so.contains(e.target)){e.preventDefault();close()}});
 so.addEventListener("keydown",e=>{if(!open_)return;
@@ -4070,7 +4091,8 @@ so.addEventListener("keydown",e=>{if(!open_)return;
  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();return}
  if(e.key==="Tab"){const f=[...sh.querySelectorAll("button:not([disabled]),[href],input:not([disabled])")].filter(x=>x.offsetParent!==null&&x.tabIndex>=0);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
  const t=e.target;
- if(desk&&t.getAttribute&&t.getAttribute("role")==="tab"&&["ArrowRight","ArrowLeft","Home","End"].includes(e.key)){const en=S.weeks.filter(w=>w.days.length),i=en.findIndex(w=>w.i===+t.dataset.w);let k=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:e.key==="Home"?0:en.length-1;k=Math.max(0,Math.min(en.length-1,k));e.preventDefault();if(en[k]&&en[k].i!==+t.dataset.w)setWeek(en[k].i,"tab");return}
+ if(t.dataset&&t.dataset.s==="mode"&&["ArrowRight","ArrowLeft","Home","End"].includes(e.key)){e.preventDefault();setMode(e.key==="ArrowLeft"||e.key==="Home"?"st":"ot",true);return}
+ if(desk&&t.getAttribute&&t.getAttribute("role")==="tab"&&t.dataset.s!=="mode"&&["ArrowRight","ArrowLeft","Home","End"].includes(e.key)){const en=S.weeks.filter(w=>w.days.length),i=en.findIndex(w=>w.i===+t.dataset.w);let k=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:e.key==="Home"?0:en.length-1;k=Math.max(0,Math.min(en.length-1,k));e.preventDefault();if(en[k]&&en[k].i!==+t.dataset.w)setWeek(en[k].i,"tab");return}
  if(desk&&t.classList&&t.classList.contains("st-ch")&&(e.key==="PageDown"||e.key==="PageUp")){const en=S.weeks.filter(w=>w.days.length),i=en.indexOf(S.weeks[S.wk])+(e.key==="PageDown"?1:-1);e.preventDefault();if(en[i])setWeek(en[i].i,"grid",{m:+t.dataset.m,w:LP.wdOf(t.dataset.d)});return}
  if(t.classList&&t.classList.contains("st-ch")&&["ArrowRight","ArrowLeft","ArrowDown","ArrowUp","Home","End"].includes(e.key)){let n=null;
   if(desk&&t.classList.contains("wk")){const CD=curDays(),days=CD.map(x=>x.d),di=days.indexOf(t.dataset.d),rows=[...new Set(CD.flatMap(x=>x.list.map(y=>y.m)))].sort((a,b)=>a-b),ri=rows.indexOf(+t.dataset.m);
