@@ -701,6 +701,10 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .st-sm-l{font-size:13px;color:var(--mu);line-height:1.4;overflow-wrap:anywhere}
 .st-act{display:grid;grid-template-columns:1fr auto;gap:8px}
 .st-act .pl-pri{text-decoration:none;min-height:48px;font-size:14.5px}.st-act .pl-sec{min-height:48px}
+.st-cal-h{font-size:12px;font-weight:700;color:var(--mu);margin:0 2px 6px}.st-cal{margin-bottom:10px}
+.st-bk{margin:10px 2px 0}.st-bk.ok,.st-bk.bad{font-size:13px;line-height:1.45;border-radius:12px;padding:9px 12px;margin:10px 0 0}
+.st-bk.ok{color:#a7f3d0;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.3)}.st-bk.bad{color:#fecaca;background:rgba(248,113,113,.10);border:1px solid rgba(248,113,113,.3)}
+.st-bk .pl-pg{padding:0}
 .st-tip{font-size:12px;color:var(--mu);margin:8px 2px 0;line-height:1.4}
 .st-hint{font-size:12.5px;color:var(--mu);margin:8px 2px 0;line-height:1.4}
 @media (min-width:700px){.st-g{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
@@ -3684,11 +3688,11 @@ ov.addEventListener("keydown",e=>{if(!cur)return;if(e.key==="Enter"&&e.target.ma
  if(e.key==="Tab"){const f=[...sh.querySelectorAll("button:not([disabled]),[href],input:not([disabled])")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&e.target.classList.contains("pl-op")){const ops=[...sh.querySelectorAll(".pl-op:not([aria-disabled=true])")],i=ops.indexOf(e.target);const n=ops[(i+(e.key==="ArrowDown"?1:-1)+ops.length)%ops.length];if(n){e.preventDefault();n.click();const q=sh.querySelector(`.pl-op[data-n="${n.dataset.n}"]`);if(q)q.focus()}}});
 /* ---- Statement slots: a front-end-only slot finder (nothing is written to any calendar; no event is moved or edited). Reuses the LP snapshot helpers.
-   Flow: slots (duration at top, pick a slot; busy slots shown, choosing one needs "Use anyway") -> form (where, report no, AA, interpreter) -> summary (Add in Google Calendar / Copy details).
+   Flow: slots (duration at top, pick a slot; busy slots shown, choosing one needs "Use anyway") -> form (where, report no, AA, interpreter) -> summary (Work/Personal picker + Add to calendar / Copy details). Add to calendar books through the same tgPost bookSlot path as the task page (kind:"statement"); the Work/Personal choice is never stored.
    Every open starts blank: only the duration is remembered, in dash-stmt-dur-v1. Form entries are never stored. ---- */
 const STK="dash-stmt-dur-v1",STN="Ang Mo Kio Police Division",SPRE=[15,45],LUN=[720,840],FRI=[750,870];
 const ST=(()=>{
-const S={phase:"slots",dur:45,oth:false,hh:"",mm:"",where:"",addr:"",rpt:"",aa:"",itp:"",sel:null,ok:false,wk:-1,weeks:[],days:[],skipped:[],msg:"",upd:"",snapKey:"",copied:0,non:0,waPh:"",waMsg:null,waKey:""};
+const S={phase:"slots",dur:45,oth:false,hh:"",mm:"",where:"",addr:"",rpt:"",aa:"",itp:"",sel:null,ok:false,wk:-1,weeks:[],days:[],skipped:[],msg:"",upd:"",snapKey:"",copied:0,non:0,waPh:"",waMsg:null,waKey:"",cal:"work",bk:null};
 try{const o=JSON.parse(localStorage.getItem(STK)||"null");if(o&&durOK(+o.m))S.dur=+o.m}catch(e){}
 if(!SPRE.includes(S.dur)){S.oth=true;S.hh=String(Math.floor(S.dur/60)||"");S.mm=String(S.dur%60||"")}
 let lastF=null,open_=false;
@@ -3708,7 +3712,7 @@ const bds=()=>S.aa==="y"||S.itp==="y"?`<div class="st-bds" role="group" aria-lab
 const hm=(d,m)=>fmtHM(new Date(LP.iso(d,m)));
 const dLab=d=>dayFmt(new Date(d+"T12:00:00+08:00"));
 const rng=(d,s,e)=>{const a=hm(d,s),b=hm(d,e);return a.slice(-2)===b.slice(-2)?a.replace(/ (AM|PM)$/,"")+"–"+b:a+"–"+b};
-function resetForm(){S.waPh="";S.waMsg=null;S.waKey="";S.where="";S.addr="";S.rpt="";S.aa="";S.itp="";S.sel=null;S.ok=false;S.copied=0;S.upd="";S.msg="";S.non++}
+function resetForm(){S.cal="work";if(!(S.bk&&S.bk.phase==="booking"))S.bk=null;S.waPh="";S.waMsg=null;S.waKey="";S.where="";S.addr="";S.rpt="";S.aa="";S.itp="";S.sel=null;S.ok=false;S.copied=0;S.upd="";S.msg="";S.non++}
 /* ---- the rules ---- */
 function busyC(day){const o=[];cal.events.forEach(ev=>{const sp=evSpan(ev);if(!sp||sp.allDay||sp.a>day||sp.b<day)return;const a=sp.a<day?0:sgtMin(sp.s),b=sp.b>day?1440:sgtMin(sp.e);if(b<=a)return;o.push({a,b,title:String(ev.title||"Busy"),cal:ev.cal})});return o}
 /* Coverage: the snapshot says how far it read ("through"). Older snapshots only carry updatedAt, so assume 7 days. Days after that are never shown as free. */
@@ -3745,12 +3749,48 @@ const bzTxt=b=>b.title+" ("+cn(b.cal)+")";
 const ovTxt=()=>{const s=selSlot();if(!s||!s.bz.length)return"";return s.bz.map(bzTxt).join(", ")};
 /* ---- outputs ---- */
 function info(){const x=S.sel,dur=x.dur,e=x.m+dur,st=new Date(LP.iso(x.d,x.m)),en=new Date(LP.iso(x.d,e));return{day:dLab(x.d),rg:rng(x.d,x.m,e),dur,st,en}}
-const gz=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
 function lines(){const i=info(),L=["Statement taking","Report number: "+rpt(),"When: "+i.day+", "+i.rg+" ("+fmtDur(i.dur)+")","Where: "+(S.where==="out"?"Outside – "+addr():"In station – "+STN)];
  if(S.aa==="y")L.push("Reminder: book AA (Appropriate Adult) – youth case");if(S.itp==="y")L.push("Reminder: book interpreter");const o=ovTxt();if(o)L.push("Note: overlaps "+o);return L}
-function gcal(){const i=info();let t="Statement – Report "+rpt();if(S.aa==="y")t+=" · Youth case (AA)";if(S.itp==="y")t+=" · Interpreter";
- const q=[["action","TEMPLATE"],["text",t],["dates",gz(i.st)+"/"+gz(i.en)],["ctz","Asia/Singapore"],["location",place()],["details",lines().join("\n")]];
- return"https://calendar.google.com/calendar/render?"+q.map(([k,v])=>k+"="+encodeURIComponent(v)).join("&")}
+function evTitle(){let t="Statement – Report "+rpt();if(S.aa==="y")t+=" · Youth case (AA)";if(S.itp==="y")t+=" · Interpreter";return t}
+/* ---- Add to calendar: same path as the task page. bookSlot books directly when the server can; otherwise it hands the slot to the planner (proposalId) and we poll getProposal until booked/error/gone. The Work/Personal choice and booking state live in memory only. ---- */
+const BPOLL=4000,BMAXW=180e3;
+function bkKey(){return S.sel?[S.sel.d,S.sel.m,S.sel.dur,S.where,addr(),rpt(),S.aa,S.itp,S.cal].join("|"):""}
+function bkSync(){const b=S.bk;if(b&&b.phase!=="booking"&&b.key!==bkKey())S.bk=null}
+let bkTm=0;
+function bkTick(){const b=S.bk,el=document.getElementById("stPg");if(!b||!b.pg||!el){return}const v=pgVal(b),t=mss(Date.now()-b.pg.t0),bar=el.querySelector("[role=progressbar]");
+ document.getElementById("stPct").textContent=v+"%";document.getElementById("stEl").textContent=t;bar.setAttribute("aria-valuenow",v);bar.setAttribute("aria-valuetext",v+" percent, "+t+" elapsed");document.getElementById("stBar").style.width=v+"%"}
+function bkTimer(){const on=!!(S.bk&&S.bk.phase==="booking"&&S.bk.pg&&!S.bk.pg.done);if(on&&!bkTm)bkTm=setInterval(bkTick,250);else if(!on&&bkTm){clearInterval(bkTm);bkTm=0}}
+function bkPg(b){const g=b.pg;if(!g)return"";const v=pgVal(b),el=mss(Date.now()-g.t0);
+ return`<div class="pl-pg" id="stPg"><div class="pl-pgt"><span>${esc(g.label)}…</span><span class="pl-pgn"><b id="stPct">${v}%</b><i aria-hidden="true">·</i><span id="stEl" title="Time elapsed">${el}</span></span></div><div class="pl-pgb" role="progressbar" aria-label="${esc(g.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" aria-valuetext="${v} percent, ${el} elapsed"><i id="stBar" style="width:${v}%"></i></div></div>`}
+function actHTML(){bkSync();const b=S.bk,ph=b?b.phase:"idle",lock=ph==="booking"||ph==="booked",cs=b?b.cal:S.cal;
+ const tg_=`<div class="st-cal-h" id="stCalH">Save to calendar</div><div class="pl-tg st-cal" role="radiogroup" aria-labelledby="stCalH">${["work","personal"].map(c=>`<button type="button" role="radio" class="tk-cal-${c}" style="--k:${c==="work"?"#818cf8":"#34d399"}" aria-checked="${(lock?cs:S.cal)===c}" data-s="cal" data-c="${c}"${lock?" disabled":""}><i></i>${cn(c)}</button>`).join("")}</div>`;
+ const lab=ph==="booking"?"Adding…":ph==="booked"?"Added ✓":ph==="err"?"Try again":"Add to calendar";
+ const btn=`<div class="st-act"><button type="button" class="pl-pri" data-s="book"${lock?" disabled":""}>${lab}</button><button type="button" class="pl-sec" data-s="copy">${S.copied?"Copied ✓":"Copy details"}</button></div>`;
+ let tip;
+ if(ph==="booking")tip=`<div class="st-bk">${bkPg(b)}</div>`;
+ else if(ph==="booked")tip=`<p class="st-bk ok" role="status" id="stBk">✓ Added to your ${esc(cn(b.cal))} calendar${b.sum?" · "+esc(b.sum):""}.</p>`;
+ else if(ph==="err")tip=`<p class="st-bk bad" role="alert" id="stBk">${esc(b.msg)}</p>`;
+ else tip=`<p class="st-tip" role="status" id="stCp">${S.copied?"Details copied.":"Saves to your "+esc(cn(S.cal))+" calendar. Nothing else is changed."}</p>`;
+ return tg_+btn+tip}
+function drawAct(){if(!open_||S.phase!=="summary"||!selOK())return;const a=document.activeElement,k=a&&so.contains(a)&&a.dataset?(a.dataset.s||"")+"|"+(a.dataset.c||""):"";
+ const box=desk?side.querySelector(".st-side-f"):ft;if(!box)return;box.innerHTML=actHTML();bkTimer();
+ if(k){const q=[...box.querySelectorAll("[data-s]")].find(x=>(x.dataset.s||"")+"|"+(x.dataset.c||"")===k&&!x.disabled);if(q)q.focus({preventScroll:true})}}
+const bkErr=r=>!r?(navigator.onLine===false?"You're offline. Try again when you're back online.":"Couldn't reach your planner. Please try again."):r.err==="auth"?"Sync key not accepted. Re-link Telegram sync.":r.err==="tour"?"That day is a Tour day. Pick another time.":r.err==="bad time"?"That time can't be booked. Pick another slot.":"Couldn't book that time. Please try again.";
+async function bookCal(){if(!selOK()||missing().length)return;bkSync();if(S.bk&&(S.bk.phase==="booking"||S.bk.phase==="booked"))return;
+ const i=info(),b={phase:"booking",cal:S.cal,msg:"",key:bkKey(),pg:null,sum:""};pgStart(b,"Adding to your calendar",4000);S.bk=b;drawAct();
+ const fin=async(p)=>{if(S.bk!==b)return;if(b.pg){b.pg.done=true;bkTick();await sleep(RM.matches?80:380)}if(S.bk!==b)return;b.pg=null;b.phase="booked";b.sum=i.day+", "+i.rg;bkTimer();drawAct();if(!open_)toast("Statement added to your "+cn(b.cal)+" calendar")};
+ const fail=(m)=>{if(S.bk!==b)return;b.pg=null;b.phase="err";b.msg=m;bkTimer();drawAct();if(!open_)toast("Couldn't add the statement: "+m)};
+ let r;try{r=await tgPost({a:"bookSlot",k:tg.k,kind:"statement",taskId:"stmt-"+Date.now().toString(36),title:evTitle(),notes:lines().join("\n"),calendar:b.cal,start:i.st.toISOString(),end:i.en.toISOString(),place:place(),where:S.where==="out"?"out":"office",todayOnly:false},30000)}catch(e){r=null}
+ if(!r||!r.ok){fail(bkErr(r));return}
+ if(r.booked){await fin(r);return}
+ if(!r.proposalId){fail(bkErr(null));return}
+ pgStart(b,"Booking through your planner",45000,true);b.pg.label="Booking through your planner";drawAct();
+ const st=Date.now();
+ while(S.bk===b&&b.phase==="booking"){if(Date.now()-st>BMAXW){fail("Still booking — check your calendar in a minute before trying again.");return}
+  await sleep(BPOLL);const p=await getP(r.proposalId);if(!p)continue;
+  if(p.status==="booked"){await fin(p);return}
+  if(p.status==="error"){fail(p.message||"Couldn't book that time.");return}
+  if(p.status==="gone"){fail("That request expired. Please try again.");return}}}
 function copyText(){const i=info(),h="Statement – Report "+rpt()+" · "+i.day+", "+i.rg+" · "+place();const r=[];if(S.aa==="y")r.push("Reminder: book AA (youth case)");if(S.itp==="y")r.push("Reminder: book interpreter");const o=ovTxt();if(o)r.push("Note: overlaps "+o);
  return h+(S.where==="out"?" (outside)":"")+(r.length?"\n"+r.join("\n"):"")}
 /* ---- WhatsApp message for the witness (witness-facing: no report number, AA/interpreter or overlap notes). Nothing is sent by the app or stored. ---- */
@@ -3795,6 +3835,7 @@ function drawForm(){
  bd.innerHTML=`<div class="st-rc"><div class="st-rc-t"><div>${slotLine()}</div><button type="button" class="st-ed" data-s="back">Change time</button></div>${ovHTML()}</div>`+formHTML();
  drawFoot()}
 function drawFoot(){
+ if(desk){ft.innerHTML="";return}
  if(S.phase==="slots"){
   if(!selOK()){ft.innerHTML=`<button type="button" class="pl-pri" disabled>Choose a time above</button>`;return}
   const i=info();
@@ -3803,7 +3844,7 @@ function drawFoot(){
  if(S.phase==="form"){const m=missing();ft.innerHTML=`<button type="button" class="pl-pri" data-s="review"${m.length?" disabled":""}>Review</button><p class="st-hint" id="stHint" role="status">${m.length?"Still needed: "+esc(m.join(", "))+".":""}</p>`;return}
  if(S.phase==="summary"){const i=info();
   ft.innerHTML=`<div class="st-sm" role="group" aria-label="Statement summary"><div class="st-sm-t">${esc(i.day)} · ${esc(i.rg)}<span>${esc(fmtDur(i.dur))}</span></div><div class="st-sm-l">Report ${esc(rpt())} · ${S.where==="out"?"Outside · ":"In station · "}${esc(place())}</div>${bds()}${ovHTML()}</div>
-  <div class="st-act"><a class="pl-pri" data-s="gcal" href="${esc(gcal())}" target="_blank" rel="noopener noreferrer">Add in Google Calendar</a><button type="button" class="pl-sec" data-s="copy">${S.copied?"Copied ✓":"Copy details"}</button></div><p class="st-tip" role="status" id="stCp">${S.copied?"Details copied.":"Opens a prefilled event. Pick your Work calendar there before saving."}</p>`;return}
+  ${actHTML()}`;bkTimer();return}
  ft.innerHTML=""}
 function ago(){const u=Date.parse(cal.updatedAt);if(isNaN(u))return"";const m=Math.max(0,Math.round((LP.nowD().getTime()-u)/6e4));return m<2?"just now":m<60?m+" min ago":Math.round(m/60)+" h ago"}
 function weekHTML(dur){const days=curDays(),sel=selOK()&&days.some(x=>x.d===S.sel.d)?S.sel:null,rows=[...new Set(days.flatMap(x=>x.list.map(s=>s.m)))].sort((a,b)=>a-b);
@@ -3846,19 +3887,19 @@ function draw(){const t=so.querySelector("#stTitle");
  else if(S.phase==="err"){bd.innerHTML=`<div class="pl-err" role="alert">${esc(S.msg)}<button type="button" class="pl-sec" data-s="retry">Retry</button></div>`;ft.innerHTML="";side.innerHTML=""}
  else if(desk){drawSlots();sideDraw()}
  else if(S.phase==="form")drawForm();
- else if(S.phase==="summary"){bd.innerHTML=`<div class="st-rc"><div class="st-rc-t"><div><b>${esc(fmtDur(S.sel.dur))}</b> · ${S.where==="out"?"Outside":"In station"} · Report <b>${esc(rpt())}</b><br><span style="color:var(--mu)">${esc(place())}</span></div><button type="button" class="st-ed" data-s="edit">Edit</button></div>${bds()}</div><p class="st-fr">Check the summary below, then add it in Google Calendar or copy the details.</p>`+waHTML();drawFoot()}
+ else if(S.phase==="summary"){bd.innerHTML=`<div class="st-rc"><div class="st-rc-t"><div><b>${esc(fmtDur(S.sel.dur))}</b> · ${S.where==="out"?"Outside":"In station"} · Report <b>${esc(rpt())}</b><br><span style="color:var(--mu)">${esc(place())}</span></div><button type="button" class="st-ed" data-s="edit">Edit</button></div>${bds()}</div><p class="st-fr">Check the summary below, then pick Work or Personal and add it to your calendar, or copy the details.</p>`+waHTML();drawFoot()}
  else drawSlots()}
 /* desktop right panel: chosen slot -> form -> summary, stacked in one sticky column */
 function pane(){return desk?side:bd}
 function sideDraw(){let h="",f="";
- if(!selOK()){h=`<div class="st-ph"><b>1 · Pick a time</b><span>Choose a slot on the left. Times with an event are striped amber; you can still use them.</span></div><div class="st-ph dim"><b>2 · Statement details</b><span>Where, report number, AA and interpreter.</span></div><div class="st-ph dim"><b>3 · Add or copy</b><span>Add in Google Calendar or copy the details.</span></div>`;
+ if(!selOK()){h=`<div class="st-ph"><b>1 · Pick a time</b><span>Choose a slot on the left. Times with an event are striped amber; you can still use them.</span></div><div class="st-ph dim"><b>2 · Statement details</b><span>Where, report number, AA and interpreter.</span></div><div class="st-ph dim"><b>3 · Add or copy</b><span>Pick Work or Personal, then add it to your calendar or copy the details.</span></div>`;
   side.innerHTML=h;ft.innerHTML="";return}
  if(isBusy()&&!S.ok){h=`<div class="st-sm st-side-sm">${slotLine()}${ovHTML()}</div><div class="st-act"><button type="button" class="pl-pri st-use" data-s="use">Use anyway</button><button type="button" class="pl-sec" data-s="unpick">Pick another</button></div><p class="st-tip">This time overlaps an event. Nothing is moved or changed; it just lets you book over it.</p>`;side.innerHTML=h;ft.innerHTML="";return}
  const chosen=`<div class="st-rc"><div class="st-rc-t"><div>${slotLine()}</div><button type="button" class="st-ed" data-s="unpick">Change</button></div>${ovHTML()}</div>`;
  if(S.phase!=="summary"){const m=missing();h=chosen+formHTML();f=`<button type="button" class="pl-pri" data-s="review"${m.length?" disabled":""}>Review</button><p class="st-hint" id="stHint" role="status">${m.length?"Still needed: "+esc(m.join(", "))+".":""}</p>`}
  else{const i=info();h=chosen+`<div class="st-sum" role="group" aria-label="Statement summary"><div class="st-sum-h"><b>Summary</b><button type="button" class="st-ed" data-s="edit">Edit details</button></div><div class="st-sm-l">Report ${esc(rpt())} · ${S.where==="out"?"Outside · ":"In station · "}${esc(place())}</div>${bds()}</div>`+waHTML();
-  f=`<div class="st-act"><a class="pl-pri" data-s="gcal" href="${esc(gcal())}" target="_blank" rel="noopener noreferrer">Add in Google Calendar</a><button type="button" class="pl-sec" data-s="copy">${S.copied?"Copied ✓":"Copy details"}</button></div><p class="st-tip" role="status" id="stCp">${S.copied?"Details copied.":"Opens a prefilled event. Pick your Work calendar there before saving."}</p>`}
- side.innerHTML=`<div class="st-side-b">${h}</div><div class="st-side-f">${f}</div>`}
+  f=actHTML()}
+ side.innerHTML=`<div class="st-side-b">${h}</div><div class="st-side-f">${f}</div>`;bkTimer()}
 /* ---- weeks (desktop tabs, mobile jump bar) ---- */
 function setWeek(i,from,keep){const w=S.weeks[i];if(!w||!w.days.length)return;S.wk=i;drawSlots();
  if(from==="tab"){const q=bd.querySelector("#stTab"+i);if(q)q.focus({preventScroll:true})}
@@ -3898,9 +3939,11 @@ so.addEventListener("click",e=>{if(e.target===so){close();return}const b=e.targe
  else if(p==="back"){S.phase="slots";draw()}
  else if(p==="where"){S.where=b.dataset.v;desk?draw():drawForm();const q=pane().querySelector(S.where==="out"?'[data-s="addr"]':`[data-s="where"][data-v="in"]`);if(q)q.focus({preventScroll:true})}
  else if(p==="aa"||p==="itp"){S[p]=b.dataset.v;desk?draw():drawForm();const q=pane().querySelector(`[data-s="${p}"][data-v="${b.dataset.v}"]`);if(q)q.focus({preventScroll:true})}
- else if(p==="review"){if(!missing().length){S.phase="summary";draw();const q=pane().querySelector('[data-s="gcal"]');if(q)q.focus({preventScroll:true})}}
+ else if(p==="review"){if(!missing().length){S.phase="summary";draw();const q=pane().querySelector('[data-s="book"]');if(q)q.focus({preventScroll:true})}}
  else if(p==="edit"){S.phase="form";draw();const q=pane().querySelector('[data-s="rpt"]');if(q)q.focus({preventScroll:true})}
  else if(p==="retry")show();
+ else if(p==="cal"){if(S.bk&&S.bk.phase==="booking")return;S.cal=b.dataset.c;bkSync();drawAct()}
+ else if(p==="book")bookCal();
  else if(p==="copy")copy(b);
  else if(p==="wacopy")waCopy(b);
  else if(p==="washare")waShare(b)});
