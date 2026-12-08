@@ -754,6 +754,30 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .st-ch.wk[aria-pressed=true]:hover{background:var(--ac);color:#04201c}
 .st-ch.wk.bz[aria-pressed=true]:hover{background-color:#2a2415;color:#fef3c7}
 .st-ch.wk.bz:hover{border-color:#fbbf24;background-color:#26221a}
+/* 3 weeks: coverage note, desktop week tabs, mobile jump bar + sticky week headings */
+.st-cov{margin:0 2px;font-size:12.5px;line-height:1.4;color:#fde68a;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.42);border-radius:10px;padding:7px 10px}
+.st-tb{display:flex;align-items:stretch;gap:6px;margin:2px 0 4px}
+.st-pn{flex:0 0 36px;border:1px solid var(--bd2);background:var(--s2);color:var(--tx);border-radius:10px;font-size:20px;line-height:1;cursor:pointer}
+.st-pn:hover:not([disabled]){border-color:var(--ac);background:var(--s3)}.st-pn[disabled]{opacity:.35;cursor:default}
+.st-tabs{flex:1 1 auto;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.st-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:6px 6px;border:1px solid var(--bd2);background:var(--s2);color:var(--tx);border-radius:10px;cursor:pointer;font:inherit;text-align:center}
+.st-tab b{font-size:13px;display:inline-flex;align-items:center;gap:5px}.st-tab span{font-size:11.5px;color:var(--mu)}.st-tab small{font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.st-tab:hover:not([aria-disabled=true]){border-color:var(--ac);background:var(--s3)}
+.st-tab[aria-selected=true]{border-color:var(--ac);background:var(--ac2);box-shadow:inset 0 -2px 0 var(--ac)}
+.st-tab[aria-selected=true] b{color:var(--ac)}
+.st-tab.off{opacity:.5;border-style:dashed;cursor:default}
+.st-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.st-tab:focus-visible,.st-pn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.st-jump{position:sticky;top:0;z-index:4;box-shadow:0 -8px 0 #111319;display:flex;gap:6px;padding:6px 0;margin:4px 0 0;background:#111319;overflow-x:auto;scrollbar-width:none}
+.st-jump::-webkit-scrollbar{display:none}
+.st-jump button{flex:0 0 auto;border:1px solid var(--bd2);background:var(--s2);color:var(--tx);border-radius:999px;padding:0 14px;min-height:36px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.st-jump button[aria-current=true]{border-color:var(--ac);background:var(--ac2);color:var(--ac)}
+.st-wkh{position:sticky;top:48px;z-index:3;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:8px 2px 6px;margin-top:0;background:#111319;border-bottom:1px solid var(--bd);scroll-margin-top:6px}
+.st-wkh b{font-size:14.5px}.st-wkh span{font-size:12.5px;color:var(--mu)}.st-wkh small{margin-left:auto;font-size:11.5px;color:var(--mu)}
+.st-ov.wide .st-foot{font-size:11px;margin-top:6px}
+.st-jump,.st-wkh,.st-day{flex-shrink:0}
+.st-wsec{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.st-ov.wide .st-jump,.st-ov.wide .st-wkh{display:none}
 @media (min-width:900px){.st-ov:not(.wide) .pl-sh{max-width:560px}}
 
 
@@ -3215,9 +3239,9 @@ function toast(msg,fn){clearTimeout(tt);undo=fn||null;toastEl.innerHTML=`<span>$
 toastEl.addEventListener("click",e=>{if(e.target.closest('[data-a="undo"]')&&undo){const f=undo;undo=null;clearTimeout(tt);toastEl.classList.remove("on");f()}});
 
 /* ---- Today & Tomorrow calendar widget. Snapshot from Apps Script getCal; cache is dash-cal-cache-v1 (not in backups). ---- */
-let cal={updatedAt:"",events:[],err:"",loading:false},calMissing=false;
-function calLoad(){try{const o=JSON.parse(localStorage.getItem(CALK)||"null");if(o&&Array.isArray(o.events)){cal.updatedAt=o.updatedAt||"";cal.events=o.events}}catch(e){}}
-function calSave(){try{localStorage.setItem(CALK,JSON.stringify({updatedAt:cal.updatedAt,events:cal.events}))}catch(e){}}
+let cal={updatedAt:"",from:"",through:"",events:[],err:"",loading:false},calMissing=false;
+function calLoad(){try{const o=JSON.parse(localStorage.getItem(CALK)||"null");if(o&&Array.isArray(o.events)){cal.updatedAt=o.updatedAt||"";cal.from=o.from||"";cal.through=o.through||"";cal.events=o.events}}catch(e){}}
+function calSave(){try{localStorage.setItem(CALK,JSON.stringify({updatedAt:cal.updatedAt,from:cal.from,through:cal.through,events:cal.events}))}catch(e){}}
 function shiftYmd(s,n){const p=s.split("-").map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())}
 function evSpan(ev){
  const start=String(ev.start||""),end=String(ev.end||"");
@@ -3268,7 +3292,7 @@ function renderCal(){
  renderCallPill();
 }
 async function calFetch(){if(!tg.k){renderCal();return}if(cal.loading)return;cal.loading=true;renderCal();
- try{const j=await tgPost({a:"getCal",k:tg.k});if(j&&j.ok){calMissing=!j.updatedAt;cal.updatedAt=j.updatedAt||new Date().toISOString();cal.events=Array.isArray(j.events)?j.events:[];cal.err="";calSave()}else cal.err=tgErr(j)}
+ try{const j=await tgPost({a:"getCal",k:tg.k});if(j&&j.ok){calMissing=!j.updatedAt;cal.updatedAt=j.updatedAt||new Date().toISOString();cal.from=j.from||"";cal.through=j.through||"";cal.events=Array.isArray(j.events)?j.events:[];cal.err="";calSave()}else cal.err=tgErr(j)}
  catch(e){cal.err=navigator.onLine===false?"Offline":"Couldn't refresh"}
  cal.loading=false;renderCal()}
 
@@ -3580,9 +3604,9 @@ function pgSync(){const j=cur&&jobs[cur.id],on=!!(j&&j.pg&&!j.pg.done&&(j.phase=
 async function pgDone(j){if(!j.pg)return;j.pg.done=true;pgTick();await sleep(RM.matches?80:380)}
 /* ---- Calendar snapshot refresh (background when the sheet opens) ---- */
 let snapBusy=null,snapLast=0;
-const snapKey=()=>JSON.stringify(cal.events);
+const snapKey=()=>JSON.stringify(cal.events)+"|"+(cal.through||"");
 function snapRefresh(){if(snapBusy)return snapBusy;if(!tg.k)return Promise.resolve();
- snapBusy=(async()=>{try{const j=await tgPost({a:"getCal",k:tg.k},8000);if(j&&j.ok){calMissing=!j.updatedAt;if(j.updatedAt)cal.updatedAt=j.updatedAt;cal.events=Array.isArray(j.events)?j.events:[];cal.err="";calSave();renderCal()}}catch(e){}finally{snapBusy=null;snapLast=Date.now()}})();return snapBusy}
+ snapBusy=(async()=>{try{const j=await tgPost({a:"getCal",k:tg.k},8000);if(j&&j.ok){calMissing=!j.updatedAt;if(j.updatedAt)cal.updatedAt=j.updatedAt;cal.from=j.from||"";cal.through=j.through||"";cal.events=Array.isArray(j.events)?j.events:[];cal.err="";calSave();renderCal()}}catch(e){}finally{snapBusy=null;snapLast=Date.now()}})();return snapBusy}
 function onSnap(){const id=cur&&cur.id,j=id&&jobs[id];if(!j||!j.local||j.phase!=="ready"||snapKey()===j.snapKey)return;const t=find(id);let r=null;try{r=LP.run(t,j)}catch(e){}
  if(!r||!r.opts.length)return;const prev=(j.opts.find(o=>(+o.rank||0)===j.sel)||{}).start,keep=r.opts.find(o=>o.start===prev);
  j.opts=r.opts;j.sel=keep?keep.rank:r.opts[0].rank;j.note=((r.note?r.note+" ":"")+"Updated with your latest calendar.").trim();j.snapKey=snapKey();draw()}
@@ -3654,7 +3678,7 @@ ov.addEventListener("keydown",e=>{if(!cur)return;if(e.key==="Enter"&&e.target.ma
    Every open starts blank: only the duration is remembered, in dash-stmt-dur-v1. Form entries are never stored. ---- */
 const STK="dash-stmt-dur-v1",STN="Ang Mo Kio Police Division",SPRE=[15,45],LUN=[720,840],FRI=[750,870];
 const ST=(()=>{
-const S={phase:"slots",dur:45,oth:false,hh:"",mm:"",where:"",addr:"",rpt:"",aa:"",itp:"",sel:null,ok:false,days:[],skipped:[],msg:"",upd:"",snapKey:"",copied:0,non:0};
+const S={phase:"slots",dur:45,oth:false,hh:"",mm:"",where:"",addr:"",rpt:"",aa:"",itp:"",sel:null,ok:false,wk:-1,weeks:[],days:[],skipped:[],msg:"",upd:"",snapKey:"",copied:0,non:0};
 try{const o=JSON.parse(localStorage.getItem(STK)||"null");if(o&&durOK(+o.m))S.dur=+o.m}catch(e){}
 if(!SPRE.includes(S.dur)){S.oth=true;S.hh=String(Math.floor(S.dur/60)||"");S.mm=String(S.dur%60||"")}
 let lastF=null,open_=false;
@@ -3677,18 +3701,32 @@ const rng=(d,s,e)=>{const a=hm(d,s),b=hm(d,e);return a.slice(-2)===b.slice(-2)?a
 function resetForm(){S.where="";S.addr="";S.rpt="";S.aa="";S.itp="";S.sel=null;S.ok=false;S.copied=0;S.upd="";S.msg="";S.non++}
 /* ---- the rules ---- */
 function busyC(day){const o=[];cal.events.forEach(ev=>{const sp=evSpan(ev);if(!sp||sp.allDay||sp.a>day||sp.b<day)return;const a=sp.a<day?0:sgtMin(sp.s),b=sp.b>day?1440:sgtMin(sp.e);if(b<=a)return;o.push({a,b,title:String(ev.title||"Busy"),cal:ev.cal})});return o}
-function compute(){const dur=curDur(),now=LP.nowD(),d0=sgtYmd(now),nm=sgtMin(now),cap=shiftYmd(d0,8),u=cal.updatedAt?shiftYmd(sgtYmd(new Date(cal.updatedAt)),8):cap,lim=u<cap?u:cap,days=[],skipped=[];
- S.free=0;S.busy=0;
- if(!durOK(dur)){S.days=[];S.skipped=[];return}
- for(let d=d0;d<=lim;d=shiftYmd(d,1)){const w=LP.wdOf(d);if(w===0||w===6)continue;if(LP.tourDay(d)){skipped.push(d);continue}
+/* Coverage: the snapshot says how far it read ("through"). Older snapshots only carry updatedAt, so assume 7 days. Days after that are never shown as free. */
+const HZ=21;
+function covEnd(){if(/^\d{4}-\d{2}-\d{2}$/.test(cal.through||""))return cal.through;if(!cal.updatedAt)return"";const u=new Date(cal.updatedAt);return isNaN(u)?"":shiftYmd(sgtYmd(u),7)}
+const monOf=d=>shiftYmd(d,-((LP.wdOf(d)+6)%7));
+function compute(){const dur=curDur(),now=LP.nowD(),d0=sgtYmd(now),nm=sgtMin(now),hz=shiftYmd(d0,HZ),cv=covEnd(),lim=cv&&cv<hz?cv:hz,days=[],skipped=[],wm={},weeks=[],m0=monOf(d0);
+ S.free=0;S.busy=0;S.cov=cv;S.hz=hz;S.part=!cv||cv<hz;S.d0=d0;
+ if(!durOK(dur)){S.days=[];S.skipped=[];S.weeks=[];S.wk=-1;S.snapKey=snapKey();return}
+ for(let d=d0;d<=hz;d=shiftYmd(d,1)){const w=LP.wdOf(d);if(w===0||w===6)continue;
+  const mo=monOf(d);let W=wm[mo];if(!W){W=wm[mo]={m:mo,i:weeks.length,off:Math.round((Date.parse(mo+"T00:00:00Z")-Date.parse(m0+"T00:00:00Z"))/6048e5),a:d,z:d,days:[],unc:0,free:0,busy:0};weeks.push(W)}
+  W.z=d;
+  if(d>lim){W.unc++;continue}
+  if(LP.tourDay(d)){skipped.push(d);continue}
   const B=busyC(d),fri=w===5,list=[];
   for(let s=d===d0?Math.max(LP.WS,LP.ceil15(nm+1)):LP.WS;s+dur<=LP.WE;s+=15){const e=s+dur;
    if(s<LUN[1]&&e>LUN[0])continue;if(fri&&s<FRI[1]&&e>FRI[0])continue;
-   const bz=B.filter(x=>s<x.b&&e>x.a).map(x=>({title:x.title,cal:x.cal}));if(bz.length)S.busy++;else S.free++;
+   const bz=B.filter(x=>s<x.b&&e>x.a).map(x=>({title:x.title,cal:x.cal}));if(bz.length){S.busy++;W.busy++}else{S.free++;W.free++}
    list.push({m:s,bz})}
   const ad=cal.events.filter(ev=>{const sp=evSpan(ev);return sp&&sp.allDay&&onDay(ev,d)}).map(ev=>String(ev.title||"All-day event"));
-  days.push({d,list,ad})}
- S.days=days;S.skipped=skipped;S.snapKey=snapKey();S.d0=d0}
+  const o={d,list,ad};days.push(o);W.days.push(o)}
+ S.days=days;S.skipped=skipped;S.weeks=weeks;S.snapKey=snapKey();
+ if(!(S.wk>=0&&weeks[S.wk]&&weeks[S.wk].days.length)){const f=weeks.find(x=>x.days.length);S.wk=f?f.i:-1}}
+const curDays=()=>{const w=S.weeks&&S.weeks[S.wk];return w?w.days:[]};
+const wkLab=w=>w.off===0?"This week":w.off===1?"Next week":"Week "+(w.off+1);
+const wkRng=w=>{const A=dLab(w.a).split(" "),Z=dLab(w.z).split(" ");return A[1]+(A[2]===Z[2]?"":" "+A[2])+(w.a===w.z?"":"–"+Z[1])+" "+Z[2]};
+const wkCnt=w=>w.free+" free"+(w.busy?" · "+w.busy+" w/ event"+(w.busy>1?"s":""):"");
+const covNote=()=>S.part?(S.cov?"Calendar only loaded up to "+dLab(S.cov)+"; later days appear after the next sync.":"Calendar coverage unknown; no days shown until the next sync."):"";
 const slotAt=(d,m)=>{const dy=S.days.find(y=>y.d===d);return dy?dy.list.find(x=>x.m===m):null};
 const selSlot=()=>{const x=S.sel;if(!x||x.dur!==curDur())return null;return slotAt(x.d,x.m)};
 const selOK=()=>!!selSlot();
@@ -3732,7 +3770,7 @@ function drawFoot(){
   <div class="st-act"><a class="pl-pri" data-s="gcal" href="${esc(gcal())}" target="_blank" rel="noopener noreferrer">Add in Google Calendar</a><button type="button" class="pl-sec" data-s="copy">${S.copied?"Copied ✓":"Copy details"}</button></div><p class="st-tip" role="status" id="stCp">${S.copied?"Details copied.":"Opens a prefilled event. Pick your Work calendar there before saving."}</p>`;return}
  ft.innerHTML=""}
 function ago(){const u=Date.parse(cal.updatedAt);if(isNaN(u))return"";const m=Math.max(0,Math.round((LP.nowD().getTime()-u)/6e4));return m<2?"just now":m<60?m+" min ago":Math.round(m/60)+" h ago"}
-function weekHTML(dur){const days=S.days,sel=selOK()?S.sel:null,rows=[...new Set(days.flatMap(x=>x.list.map(s=>s.m)))].sort((a,b)=>a-b);
+function weekHTML(dur){const days=curDays(),sel=selOK()&&days.some(x=>x.d===S.sel.d)?S.sel:null,rows=[...new Set(days.flatMap(x=>x.list.map(s=>s.m)))].sort((a,b)=>a-b);
  const first=days.find(x=>x.list.length);let tabSet=false;
  const cell=(x,m)=>{const s=x.list.find(y=>y.m===m);if(!s){const why=x.d===S.d0&&m<Math.max(LP.WS,LP.ceil15(sgtMin(LP.nowD())+1))?"past":LP.wdOf(x.d)===5&&m<FRI[1]&&m+dur>FRI[0]?"Friday prayer":"not available";return`<div class="st-wc na" role="gridcell" aria-label="${esc(dLab(x.d))}, ${esc(hm(x.d,m))}: ${why}"><i aria-hidden="true"></i></div>`}
   const on=sel&&sel.d===x.d&&sel.m===m,bz=s.bz.length,lab=bz?s.bz.map(bzTxt).join(", "):"",tab=sel?on:(!tabSet&&first&&first.d===x.d&&first.list[0]===s);if(tab)tabSet=true;const t=hm(x.d,m).split(" ");
@@ -3742,20 +3780,28 @@ function weekHTML(dur){const days=S.days,sel=selOK()?S.sel:null,rows=[...new Set
  let prev=null;rows.forEach(m=>{if(prev!=null&&prev+dur<=LUN[0]&&m>=LUN[1])h+=`<div class="st-wg" role="row" aria-label="Lunch 12 to 2 PM not shown"><span>Lunch 12–2 PM</span></div>`;prev=m;
   h+=`<div class="st-wt" role="rowheader">${esc(hm(days[0].d,m))}</div>`+days.map(x=>cell(x,m)).join("")});
  return h+`</div>`}
+const dayRow=(x,dur,chip)=>`<section class="st-day" aria-label="${esc(dLab(x.d))}"><div class="st-dh"><h4>${esc(dLab(x.d))}</h4>${x.d===S.d0?"<span>Today</span>":x.d===shiftYmd(S.d0,1)?"<span>Tomorrow</span>":""}<span class="st-n">${x.list.length?x.list.filter(s=>!s.bz.length).length+" free"+(x.list.some(s=>s.bz.length)?" · "+x.list.filter(s=>s.bz.length).length+" with events":""):""}</span></div>
+  ${x.list.length?`<div class="st-g" role="group" aria-label="Start times on ${esc(dLab(x.d))}">${x.list.map(s=>chip(x.d,s)).join("")}</div>`:`<div class="st-none">No ${esc(fmtDur(dur))} slots${x.d===S.d0?" left today":""}</div>`}
+  ${x.ad.length?`<p class="st-fr">All-day: ${esc(x.ad.slice(0,3).join(", "))}${x.ad.length>3?" +"+(x.ad.length-3)+" more":""} (not treated as busy)</p>`:""}</section>`;
+function tabsHTML(){const ws=S.weeks,sel=selOK()?S.sel:null,on=S.weeks[S.wk];if(!ws.length)return"";const en=ws.filter(w=>w.days.length),ix=en.indexOf(on);
+ return`<div class="st-tb"><button type="button" class="st-pn" data-s="wprev" aria-label="Previous week"${ix<=0?" disabled":""}>‹</button><div class="st-tabs" role="tablist" aria-label="Weeks">${ws.map(w=>{const dis=!w.days.length,a=w.i===S.wk,here=sel&&w.days.some(x=>x.d===sel.d);
+  return`<button type="button" role="tab" id="stTab${w.i}" class="st-tab${dis?" off":""}" data-s="wk" data-w="${w.i}" aria-selected="${a}" aria-controls="stPanel" tabindex="${a?0:-1}"${dis?` aria-disabled="true" title="${w.unc?"Calendar not loaded for this week yet":"No days to show"}"`:""}><b>${esc(wkLab(w))}${here?'<i class="st-dot" aria-label=", your chosen time is in this week"></i>':""}</b><span>${esc(wkRng(w))}</span><small>${dis?(w.unc?"Not loaded yet":"No days"):esc(wkCnt(w))}</small></button>`}).join("")}</div><button type="button" class="st-pn" data-s="wnext" aria-label="Next week"${ix<0||ix>=en.length-1?" disabled":""}>›</button></div>`}
+function mobWeeks(dur,chip){const en=S.weeks.filter(w=>w.days.length);
+ const jump=en.length>1?`<nav class="st-jump" aria-label="Jump to week">${en.map(w=>`<button type="button" data-s="jump" data-w="${w.i}"${w.i===en[0].i?' aria-current="true"':""}>${esc(wkLab(w))}</button>`).join("")}</nav>`:"";
+ return jump+en.map(w=>`<div class="st-wsec"><div class="st-wkh" id="stW${w.i}" data-w="${w.i}" role="heading" aria-level="3"><b>${esc(wkLab(w))}</b><span>${esc(wkRng(w))}</span><small>${esc(wkCnt(w))}</small></div>`+w.days.map(x=>dayRow(x,dur,chip)).join("")+`</div>`).join("")}
 function drawSlots(){const dur=curDur(),tot=S.free+S.busy,old=LP.nowD().getTime()-Date.parse(cal.updatedAt)>3*36e5,bad=!durOK(dur);
- const first=S.days.find(x=>x.list.length),sel=selOK()?S.sel:null;
+ const first=S.days.find(x=>x.list.length),sel=selOK()?S.sel:null,cv=covNote();
  const chip=(d,x)=>{const t=hm(d,x.m).split(" "),on=sel&&sel.d===d&&sel.m===x.m,tab=sel?on:(first&&first.d===d&&first.list[0]===x),bz=x.bz.length;
   const lab=bz?x.bz.map(bzTxt).join(", "):"";
   return`<button type="button" class="st-ch${bz?" bz":""}" data-s="pick" data-d="${d}" data-m="${x.m}" aria-pressed="${!!on}" tabindex="${tab?0:-1}" aria-label="${esc(dLab(d))}, ${esc(hm(d,x.m))} to ${esc(hm(d,x.m+dur))}${bz?", has an event: "+esc(lab):", free"}"${bz?` title="Has an event: ${esc(lab)}"`:""}><span class="st-ct">${t[0]}<small>${t[1]}</small></span>${bz?`<span class="st-cl" aria-hidden="true">${esc(x.bz[0].title)}${x.bz.length>1?" +"+(x.bz.length-1):""} · ${esc(cn(x.bz[0].cal))}</span>`:""}</button>`};
- const dayH=x=>`<section class="st-day" aria-label="${esc(dLab(x.d))}"><div class="st-dh"><h4>${esc(dLab(x.d))}</h4>${x.d===S.d0?"<span>Today</span>":x.d===shiftYmd(S.d0,1)?"<span>Tomorrow</span>":""}<span class="st-n">${x.list.length?x.list.filter(s=>!s.bz.length).length+" free"+(x.list.some(s=>s.bz.length)?" · "+x.list.filter(s=>s.bz.length).length+" with events":""):""}</span></div>
-  ${x.list.length?`<div class="st-g" role="group" aria-label="Start times on ${esc(dLab(x.d))}">${x.list.map(s=>chip(x.d,s)).join("")}</div>`:`<div class="st-none">No ${esc(fmtDur(dur))} slots${x.d===S.d0?" left today":""}</div>`}
-  ${x.ad.length?`<p class="st-fr">All-day: ${esc(x.ad.slice(0,3).join(", "))}${x.ad.length>3?" +"+(x.ad.length-3)+" more":""} (not treated as busy)</p>`:""}</section>`;
  const lastD=S.days.length?S.days[S.days.length-1].d:"";
  bd.innerHTML=durHTML()+
  `<p class="st-fr${old?" old":""}" role="status">Calendar checked ${esc(ago()||"just now")}${old?" — may be out of date, refreshing":""}.${S.upd?" "+esc(S.upd):""}</p>
- ${bad?"":tot?`<div class="st-lg" aria-label="Legend"><span><i class="fr" aria-hidden="true"></i>Free</span><span><i class="bz" aria-hidden="true"></i>Has an event</span><span class="st-lg-n"><b>${S.free}</b> free · <b>${S.busy}</b> with events</span></div><p class="st-fr">Every 15 minutes, 9 AM–6 PM. Tap a time to choose it. A time with an event can still be used (you'll confirm).</p>`:`<div class="pl-td"><span aria-hidden="true">🗓️</span><span>No ${esc(fmtDur(dur))} slots in the days your calendar covers${dur>240?". Lunch (12–2 PM) is blocked, so nothing longer than 4 hours fits in a day":""}. Try a shorter length.</span></div>`}
- <div class="st-list">${bad?"":desk&&S.days.length?weekHTML(dur):S.days.map(dayH).join("")}</div>
- ${bad?"":`<p class="st-fr">Not shown: weekends${S.skipped.length?", Tour day"+(S.skipped.length>1?"s":"")+" ("+esc(S.skipped.map(dLab).join(", "))+")":""}, lunch 12–2 PM, Friday prayer (Fri 12:00–2:30 PM)${S.days.some(x=>x.d===S.d0)?", times already past":""}. Shows ${esc(S.days.length?dLab(S.days[0].d):"")}${lastD&&lastD!==S.days[0].d?" to "+esc(dLab(lastD)):""}.</p>`}`;
+ ${cv?`<p class="st-cov" role="status">${esc(cv)}</p>`:""}
+ ${bad?"":tot?`<div class="st-lg" aria-label="Legend"><span><i class="fr" aria-hidden="true"></i>Free</span><span><i class="bz" aria-hidden="true"></i>Has an event</span><span class="st-lg-n"><b>${S.free}</b> free · <b>${S.busy}</b> with events</span></div>${desk?"":'<p class="st-fr">Every 15 minutes, 9 AM–6 PM. Tap a time to choose it. A time with an event can still be used (you\'ll confirm).</p>'}`:`<div class="pl-td"><span aria-hidden="true">🗓️</span><span>No ${esc(fmtDur(dur))} slots in the days your calendar covers${dur>240?". Lunch (12–2 PM) is blocked, so nothing longer than 4 hours fits in a day":""}. Try a shorter length.</span></div>`}
+ ${bad||!desk?"":tabsHTML()}
+ <div class="st-list"${desk&&!bad&&S.weeks[S.wk]?` role="tabpanel" id="stPanel" aria-labelledby="stTab${S.wk}"`:""}>${bad?"":desk&&S.days.length?weekHTML(dur):mobWeeks(dur,chip)}</div>
+ ${bad?"":`<p class="st-fr st-foot">${desk?"Every 15 min, 9 AM–6 PM. Arrows move, Enter chooses, PageUp/PageDown switch week. ":""}Not shown: weekends${S.skipped.length?", Tour day"+(S.skipped.length>1?"s":"")+" ("+esc(S.skipped.map(dLab).join(", "))+")":""}, lunch 12–2 PM, Friday prayer${desk?"":" (Fri 12:00–2:30 PM)"}${S.days.some(x=>x.d===S.d0)?", times already past":""}. Shows ${esc(S.days.length?dLab(S.days[0].d):"")}${lastD&&lastD!==S.days[0].d?" to "+esc(dLab(lastD)):""}.</p>`}`;
  drawFoot()}
 function draw(){const t=so.querySelector("#stTitle");
  t.textContent=desk||S.phase==="slots"?"Statement slots":S.phase==="form"?"Statement details":S.phase==="summary"?"Statement summary":"Statement slots";
@@ -3777,6 +3823,12 @@ function sideDraw(){let h="",f="";
  else{const i=info();h=chosen+`<div class="st-sum" role="group" aria-label="Statement summary"><div class="st-sum-h"><b>Summary</b><button type="button" class="st-ed" data-s="edit">Edit details</button></div><div class="st-sm-l">Report ${esc(rpt())} · ${S.where==="out"?"Outside · ":"In station · "}${esc(place())}</div>${bds()}</div>`;
   f=`<div class="st-act"><a class="pl-pri" data-s="gcal" href="${esc(gcal())}" target="_blank" rel="noopener noreferrer">Add in Google Calendar</a><button type="button" class="pl-sec" data-s="copy">${S.copied?"Copied ✓":"Copy details"}</button></div><p class="st-tip" role="status" id="stCp">${S.copied?"Details copied.":"Opens a prefilled event. Pick your Work calendar there before saving."}</p>`}
  side.innerHTML=`<div class="st-side-b">${h}</div><div class="st-side-f">${f}</div>`}
+/* ---- weeks (desktop tabs, mobile jump bar) ---- */
+function setWeek(i,from,keep){const w=S.weeks[i];if(!w||!w.days.length)return;S.wk=i;drawSlots();
+ if(from==="tab"){const q=bd.querySelector("#stTab"+i);if(q)q.focus({preventScroll:true})}
+ else if(from==="grid"){let q=keep&&bd.querySelector(`.st-ch[data-m="${keep.m}"][data-d="${(w.days.find(x=>x.list.some(y=>y.m===keep.m)&&LP.wdOf(x.d)===keep.w)||{}).d}"]`);if(!q)q=bd.querySelector(".st-ch");if(q){bd.querySelectorAll(".st-ch").forEach(c=>c.setAttribute("tabindex",c===q?"0":"-1"));q.focus({preventScroll:true})}}}
+function jumpMark(w){bd.querySelectorAll(".st-jump [data-w]").forEach(c=>{if(+c.dataset.w===w)c.setAttribute("aria-current","true");else c.removeAttribute("aria-current")})}
+let scT=0;bd.addEventListener("scroll",()=>{if(desk||scT)return;scT=requestAnimationFrame(()=>{scT=0;const hs=[...bd.querySelectorAll(".st-wkh")];if(!hs.length)return;const top=bd.getBoundingClientRect().top+110;let w=+hs[0].dataset.w;hs.forEach(h=>{if(h.getBoundingClientRect().top<=top)w=+h.dataset.w});jumpMark(w)})},{passive:true});
 /* ---- flow ---- */
 async function show(){S.upd="";S.msg="";
  if(!LP.usable()){if(!tg.k){S.phase="err";S.msg="Link Telegram sync on this device first, so I can read your calendars. I won't guess your free time without them.";draw();return}
@@ -3788,7 +3840,7 @@ function stSnap(){if(!open_||(S.phase!=="slots"&&S.phase!=="form"&&S.phase!=="su
  if(had&&!now){S.sel=null;S.ok=false;if(S.phase!=="slots")S.phase="slots";S.upd="Updated with your latest calendar — your chosen time is no longer listed."}
  else{if(now&&nowBusy&&!wasBusy)S.ok=false;S.upd="Updated with your latest calendar."}
  draw()}
-function openIt(b){lastF=b||document.activeElement;open_=true;resetForm();S.phase="slots";so.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>so.classList.add("on"));show();
+function openIt(b){lastF=b||document.activeElement;open_=true;resetForm();S.wk=-1;S.phase="slots";so.hidden=false;document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>so.classList.add("on"));show();
  setTimeout(()=>{const f=bd.querySelector('[data-s="dur"][aria-checked="true"]')||bd.querySelector("button");if(f)f.focus({preventScroll:true})},30);
  if(tg.k&&Date.now()-snapLast>15e3)snapRefresh().then(stSnap)}
 function close(){if(!open_)return;open_=false;saveDur();resetForm();so.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>{if(!open_)so.hidden=true},RM.matches?0:220);if(lastF&&document.contains(lastF))lastF.focus({preventScroll:true})}
@@ -3801,13 +3853,16 @@ so.addEventListener("click",e=>{if(e.target===so){close();return}const b=e.targe
  else if(p==="pick"){const d=b.dataset.d,m=+b.dataset.m,same=S.sel&&S.sel.d===d&&S.sel.m===m;if(!same){S.sel={d,m,dur:curDur()};S.ok=false;S.copied=0}
   if(desk){if(!same)S.phase="form";draw();const q=bd.querySelector(`.st-ch[data-d="${d}"][data-m="${m}"]`);if(q)q.focus({preventScroll:true});return}
   bd.querySelectorAll(".st-ch").forEach(c=>{const on=c.dataset.d===d&&+c.dataset.m===m;c.setAttribute("aria-pressed",String(on));c.setAttribute("tabindex",on?"0":"-1")});drawFoot()}
+ else if(p==="wk"){if(b.getAttribute("aria-disabled")==="true")return;setWeek(+b.dataset.w,"tab")}
+ else if(p==="wprev"||p==="wnext"){const en=S.weeks.filter(w=>w.days.length),i=en.indexOf(S.weeks[S.wk])+(p==="wnext"?1:-1);if(en[i])setWeek(en[i].i,"tab")}
+ else if(p==="jump"){const el=bd.querySelector("#stW"+b.dataset.w);if(el){el.scrollIntoView({block:"start",behavior:RM.matches?"auto":"smooth"});jumpMark(+b.dataset.w)}}
  else if(p==="unpick"){S.sel=null;S.ok=false;if(desk)S.phase="slots";bd.querySelectorAll(".st-ch").forEach(c=>c.setAttribute("aria-pressed","false"));if(desk)draw();else drawFoot()}
  else if(p==="use"){S.ok=true;if(desk)S.phase="form";draw()}
  else if(p==="next"){S.phase="form";draw();bd.scrollTop=0}
  else if(p==="back"){S.phase="slots";draw()}
  else if(p==="where"){S.where=b.dataset.v;desk?draw():drawForm();const q=pane().querySelector(S.where==="out"?'[data-s="addr"]':`[data-s="where"][data-v="in"]`);if(q)q.focus({preventScroll:true})}
  else if(p==="aa"||p==="itp"){S[p]=b.dataset.v;desk?draw():drawForm();const q=pane().querySelector(`[data-s="${p}"][data-v="${b.dataset.v}"]`);if(q)q.focus({preventScroll:true})}
- else if(p==="review"){if(!missing().length){S.phase="summary";draw()}}
+ else if(p==="review"){if(!missing().length){S.phase="summary";draw();const q=pane().querySelector('[data-s="gcal"]');if(q)q.focus({preventScroll:true})}}
  else if(p==="edit"){S.phase="form";draw();const q=pane().querySelector('[data-s="rpt"]');if(q)q.focus({preventScroll:true})}
  else if(p==="retry")show();
  else if(p==="copy")copy(b)});
@@ -3819,18 +3874,21 @@ so.addEventListener("input",e=>{const i=e.target.closest("input[data-s]");if(!i)
  if(!desk&&S.phase!=="form")return;if(desk&&!selOK())return;
  if(k==="addr")S.addr=i.value;else if(k==="rpt")S.rpt=i.value;
  const m=missing(),g=sh.querySelector('[data-s="review"]'),h=sh.querySelector("#stHint");if(g)g.disabled=!!m.length;if(h)h.textContent=m.length?"Still needed: "+m.join(", ")+".":""});
+document.addEventListener("keydown",e=>{if(open_&&e.key==="Escape"&&!so.contains(e.target)){e.preventDefault();close()}});
 so.addEventListener("keydown",e=>{if(!open_)return;
  if(e.key==="Enter"&&e.target.matches&&e.target.matches("input[data-s]")){e.preventDefault();const g=sh.querySelector('[data-s="review"]');if(g&&!g.disabled)g.click();return}
  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();return}
  if(e.key==="Tab"){const f=[...sh.querySelectorAll("button:not([disabled]),[href],input:not([disabled])")].filter(x=>x.offsetParent!==null&&x.tabIndex>=0);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
  const t=e.target;
+ if(desk&&t.getAttribute&&t.getAttribute("role")==="tab"&&["ArrowRight","ArrowLeft","Home","End"].includes(e.key)){const en=S.weeks.filter(w=>w.days.length),i=en.findIndex(w=>w.i===+t.dataset.w);let k=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:e.key==="Home"?0:en.length-1;k=Math.max(0,Math.min(en.length-1,k));e.preventDefault();if(en[k]&&en[k].i!==+t.dataset.w)setWeek(en[k].i,"tab");return}
+ if(desk&&t.classList&&t.classList.contains("st-ch")&&(e.key==="PageDown"||e.key==="PageUp")){const en=S.weeks.filter(w=>w.days.length),i=en.indexOf(S.weeks[S.wk])+(e.key==="PageDown"?1:-1);e.preventDefault();if(en[i])setWeek(en[i].i,"grid",{m:+t.dataset.m,w:LP.wdOf(t.dataset.d)});return}
  if(t.classList&&t.classList.contains("st-ch")&&["ArrowRight","ArrowLeft","ArrowDown","ArrowUp","Home","End"].includes(e.key)){let n=null;
-  if(desk&&t.classList.contains("wk")){const days=S.days.map(x=>x.d),di=days.indexOf(t.dataset.d),rows=[...new Set(S.days.flatMap(x=>x.list.map(y=>y.m)))].sort((a,b)=>a-b),ri=rows.indexOf(+t.dataset.m);
-   const has=(dd,mm)=>{const x=S.days[dd];return !!(x&&x.list.some(y=>y.m===mm))};
+  if(desk&&t.classList.contains("wk")){const CD=curDays(),days=CD.map(x=>x.d),di=days.indexOf(t.dataset.d),rows=[...new Set(CD.flatMap(x=>x.list.map(y=>y.m)))].sort((a,b)=>a-b),ri=rows.indexOf(+t.dataset.m);
+   const has=(dd,mm)=>{const x=CD[dd];return !!(x&&x.list.some(y=>y.m===mm))};
    const q=(dd,mm)=>so.querySelector(`.st-ch[data-d="${days[dd]}"][data-m="${rows[mm]}"]`);
    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const st=e.key==="ArrowRight"?1:-1;for(let k=di+st;k>=0&&k<days.length;k+=st)if(has(k,rows[ri])){n=q(k,ri);break}}
    else if(e.key==="ArrowDown"||e.key==="ArrowUp"){const st=e.key==="ArrowDown"?1:-1;for(let k=ri+st;k>=0&&k<rows.length;k+=st)if(has(di,rows[k])){n=q(di,k);break}}
-   else if(e.key==="Home"||e.key==="End"){const x=S.days[di],l=x?x.list:[];if(l.length)n=bd.querySelector(`.st-ch[data-d="${days[di]}"][data-m="${e.key==="Home"?l[0].m:l[l.length-1].m}"]`)}
+   else if(e.key==="Home"||e.key==="End"){const x=CD[di],l=x?x.list:[];if(l.length)n=bd.querySelector(`.st-ch[data-d="${days[di]}"][data-m="${e.key==="Home"?l[0].m:l[l.length-1].m}"]`)}
       e.preventDefault();if(n){bd.querySelectorAll(".st-ch").forEach(c=>c.setAttribute("tabindex",c===n?"0":"-1"));n.focus()}}
   else{const all=[...bd.querySelectorAll(".st-ch")],i=all.indexOf(t);let k=i;
    if(e.key==="ArrowRight"||e.key==="ArrowDown")k=Math.min(all.length-1,i+1);else if(e.key==="ArrowLeft"||e.key==="ArrowUp")k=Math.max(0,i-1);else if(e.key==="Home")k=0;else k=all.length-1;
@@ -3999,7 +4057,7 @@ root.querySelector("#tgOn").addEventListener("change",e=>{tg.on=e.target.checked
 root.querySelector("#tgDg").addEventListener("change",e=>{tg.dg=e.target.checked;tgSave();tgUI();tgSync()});
 root.querySelector("#tgKey").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();root.querySelector('[data-tg="save"]').click()}});
 addEventListener("online",()=>{if(tg.k){if(sy.kind==="offline"||sy.kind==="retry")sy.kind="";tgSync({auto:true,retry:true})}});addEventListener("offline",()=>{if(tg.k){failSync("offline");syUI()}});
-addEventListener("storage",e=>{if(e.key===TGK){try{const o=JSON.parse(e.newValue||"null");if(o)tg=Object.assign(tg,o)}catch(x){}tgUI();renderCal()}if(e.key===CALK&&e.newValue){try{const o=JSON.parse(e.newValue);if(o&&Array.isArray(o.events)){cal.updatedAt=o.updatedAt||cal.updatedAt;cal.events=o.events;renderCal()}}catch(x){}}});
+addEventListener("storage",e=>{if(e.key===TGK){try{const o=JSON.parse(e.newValue||"null");if(o)tg=Object.assign(tg,o)}catch(x){}tgUI();renderCal()}if(e.key===CALK&&e.newValue){try{const o=JSON.parse(e.newValue);if(o&&Array.isArray(o.events)){cal.updatedAt=o.updatedAt||cal.updatedAt;cal.from=o.from||"";cal.through=o.through||"";cal.events=o.events;renderCal()}}catch(x){}}});
 setInterval(()=>{if(!document.hidden)tgUI()},60e3);
 addEventListener("storage",e=>{if(e.key===SRK){try{const o=JSON.parse(e.newValue||"null");if(o){pref=prefFrom(o);if(!ui.ed)render()}}catch(x){}}if(e.key===SYK)meta=metaLoad();if(e.key===KEY){T=load();if(!ui.ed)render();syUI()}if(e.key===OPK)syUI();if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!ui.ed){render();nfCheck()}if(tg.k){tgSync({auto:true,retry:true});calFetch()}syUI()}});
