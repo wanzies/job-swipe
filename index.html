@@ -774,7 +774,17 @@ body.tk-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing;overs
 .st-jump button[aria-current=true]{border-color:var(--ac);background:var(--ac2);color:var(--ac)}
 .st-wkh{position:sticky;top:48px;z-index:3;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:8px 2px 6px;margin-top:0;background:#111319;border-bottom:1px solid var(--bd);scroll-margin-top:6px}
 .st-wkh b{font-size:14.5px}.st-wkh span{font-size:12.5px;color:var(--mu)}.st-wkh small{margin-left:auto;font-size:11.5px;color:var(--mu)}
+.st-wa{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(37,211,102,.38);border-radius:14px;padding:9px 12px;background:rgba(37,211,102,.06)}
+.st-wa-h{display:flex;flex-direction:column;gap:1px}.st-wa-h b{font-size:14px}.st-wa-h span{font-size:12px;color:var(--mu)}
+.st-wa-t{resize:vertical;min-height:70px;line-height:1.4;font:inherit;font-size:15px;padding:10px 12px}
+.st-wa-pl{font-size:12.5px;font-weight:650;margin-top:2px}.st-wa-pl span{font-weight:500;color:var(--mu)}
+.st-wa-ph{margin:0;font-size:12px;color:var(--mu);line-height:1.35;min-height:0}.st-wa-ph:empty{display:none}.st-wa-ph.bad{color:#fca5a5}
+.st-wa-act{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.st-wa-act .pl-pri{text-decoration:none;min-height:44px;font-size:14px;background:#25d366;color:#052e16}
+.st-wa-act .pl-sec{min-height:44px;font-size:13.5px;padding:0 12px}
+@media (max-width:420px){.st-wa-act{grid-template-columns:1fr 1fr}.st-wa-act .st-wa-open{grid-column:1/-1}}
 .st-ov.wide .st-foot{font-size:11px;margin-top:6px}
+@media (min-width:900px) and (max-height:900px){.st-ov.wide .st-side-b{gap:8px;padding:10px 14px}.st-ov.wide .st-wa{gap:5px;padding:8px 10px}.st-ov.wide .st-wa-t{min-height:62px}}
 .st-jump,.st-wkh,.st-day{flex-shrink:0}
 .st-wsec{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
 .st-ov.wide .st-jump,.st-ov.wide .st-wkh{display:none}
@@ -3678,7 +3688,7 @@ ov.addEventListener("keydown",e=>{if(!cur)return;if(e.key==="Enter"&&e.target.ma
    Every open starts blank: only the duration is remembered, in dash-stmt-dur-v1. Form entries are never stored. ---- */
 const STK="dash-stmt-dur-v1",STN="Ang Mo Kio Police Division",SPRE=[15,45],LUN=[720,840],FRI=[750,870];
 const ST=(()=>{
-const S={phase:"slots",dur:45,oth:false,hh:"",mm:"",where:"",addr:"",rpt:"",aa:"",itp:"",sel:null,ok:false,wk:-1,weeks:[],days:[],skipped:[],msg:"",upd:"",snapKey:"",copied:0,non:0};
+const S={phase:"slots",dur:45,oth:false,hh:"",mm:"",where:"",addr:"",rpt:"",aa:"",itp:"",sel:null,ok:false,wk:-1,weeks:[],days:[],skipped:[],msg:"",upd:"",snapKey:"",copied:0,non:0,waPh:"",waMsg:null,waKey:""};
 try{const o=JSON.parse(localStorage.getItem(STK)||"null");if(o&&durOK(+o.m))S.dur=+o.m}catch(e){}
 if(!SPRE.includes(S.dur)){S.oth=true;S.hh=String(Math.floor(S.dur/60)||"");S.mm=String(S.dur%60||"")}
 let lastF=null,open_=false;
@@ -3698,7 +3708,7 @@ const bds=()=>S.aa==="y"||S.itp==="y"?`<div class="st-bds" role="group" aria-lab
 const hm=(d,m)=>fmtHM(new Date(LP.iso(d,m)));
 const dLab=d=>dayFmt(new Date(d+"T12:00:00+08:00"));
 const rng=(d,s,e)=>{const a=hm(d,s),b=hm(d,e);return a.slice(-2)===b.slice(-2)?a.replace(/ (AM|PM)$/,"")+"–"+b:a+"–"+b};
-function resetForm(){S.where="";S.addr="";S.rpt="";S.aa="";S.itp="";S.sel=null;S.ok=false;S.copied=0;S.upd="";S.msg="";S.non++}
+function resetForm(){S.waPh="";S.waMsg=null;S.waKey="";S.where="";S.addr="";S.rpt="";S.aa="";S.itp="";S.sel=null;S.ok=false;S.copied=0;S.upd="";S.msg="";S.non++}
 /* ---- the rules ---- */
 function busyC(day){const o=[];cal.events.forEach(ev=>{const sp=evSpan(ev);if(!sp||sp.allDay||sp.a>day||sp.b<day)return;const a=sp.a<day?0:sgtMin(sp.s),b=sp.b>day?1440:sgtMin(sp.e);if(b<=a)return;o.push({a,b,title:String(ev.title||"Busy"),cal:ev.cal})});return o}
 /* Coverage: the snapshot says how far it read ("through"). Older snapshots only carry updatedAt, so assume 7 days. Days after that are never shown as free. */
@@ -3743,6 +3753,32 @@ function gcal(){const i=info();let t="Statement – Report "+rpt();if(S.aa==="y"
  return"https://calendar.google.com/calendar/render?"+q.map(([k,v])=>k+"="+encodeURIComponent(v)).join("&")}
 function copyText(){const i=info(),h="Statement – Report "+rpt()+" · "+i.day+", "+i.rg+" · "+place();const r=[];if(S.aa==="y")r.push("Reminder: book AA (youth case)");if(S.itp==="y")r.push("Reminder: book interpreter");const o=ovTxt();if(o)r.push("Note: overlaps "+o);
  return h+(S.where==="out"?" (outside)":"")+(r.length?"\n"+r.join("\n"):"")}
+/* ---- WhatsApp message for the witness (witness-facing: no report number, AA/interpreter or overlap notes). Nothing is sent by the app or stored. ---- */
+const canShare=()=>{try{return typeof navigator.share==="function"}catch(e){return false}};
+function waDefault(){const i=info(),pl=S.where==="out"?addr():STN;
+ return "Hi, as spoken, I'll meet you on "+i.day+" at "+hm(S.sel.d,S.sel.m)+(pl?" at "+pl:"")+" for statement taking."}
+function waSync(){const k=[S.sel?S.sel.d:"",S.sel?S.sel.m:"",S.sel?S.sel.dur:"",S.where,addr()].join("|");if(k!==S.waKey){S.waKey=k;S.waMsg=null}}
+const waText=()=>{waSync();return S.waMsg==null?waDefault():S.waMsg};
+function waNorm(v){const t=String(v||"").trim();if(!t)return{empty:true,n:"",ok:false};
+ if(!/^[+\d\s().-]+$/.test(t))return{ok:false,n:""};
+ let d=t.replace(/\D/g,"");if(d.indexOf("0065")===0)d=d.slice(2);
+ if(/^[3689]\d{7}$/.test(d))return{ok:true,n:"65"+d};
+ if(/^65[3689]\d{7}$/.test(d))return{ok:true,n:d};
+ return{ok:false,n:""}}
+const waHref=()=>{const p=waNorm(S.waPh);return"https://wa.me/"+(p.ok?p.n:"")+"?text="+encodeURIComponent(waText())};
+function waPhoneHint(){const p=waNorm(S.waPh);if(p.empty)return"";if(p.ok)return"Will open a chat with +"+p.n.slice(0,2)+" "+p.n.slice(2,6)+" "+p.n.slice(6)+".";return"Doesn't look like a Singapore number. Leave it blank to pick the contact in WhatsApp."}
+function waHTML(){const t=waText(),p=waNorm(S.waPh),h=waPhoneHint();
+ return `<section class="st-wa" aria-labelledby="stWaH"><div class="st-wa-h"><b id="stWaH">WhatsApp message</b><span>For the person you're taking the statement from</span></div>
+  <textarea class="st-in st-wa-t" data-s="wamsg" id="stWaM${S.non}" name="st-wm-${S.non}" rows="3" maxlength="1000" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="WhatsApp message (editable)">${esc(t)}</textarea>
+  <label class="st-wa-pl" for="stWaP${S.non}">Phone number <span>(optional, Singapore)</span></label>
+  <input class="st-in st-wa-p" data-s="waph" id="stWaP${S.non}" name="st-wp-${S.non}" type="tel" inputmode="tel" maxlength="20" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="e.g. 9123 4567" value="${esc(S.waPh)}" aria-describedby="stWaPhH${S.non}">
+  <p class="st-wa-ph${h&&!p.ok?" bad":""}" id="stWaPhH${S.non}" role="status">${esc(h)}</p>
+  <div class="st-wa-act"><a class="pl-pri st-wa-open" data-s="waopen" href="${esc(waHref())}" target="_blank" rel="noopener noreferrer">Open in WhatsApp</a>${canShare()?'<button type="button" class="pl-sec" data-s="washare">Share</button>':""}<button type="button" class="pl-sec" data-s="wacopy">Copy message</button></div>
+  <p class="st-tip" role="status" id="stWaTip">Opens WhatsApp${p.ok?" with this number":", where you pick the contact"}. Nothing is sent until you press send there.</p></section>`}
+function waUpdateLinks(){const href=waHref();sh.querySelectorAll('[data-s="waopen"]').forEach(a=>a.setAttribute("href",href))}
+async function waCopy(b){const t=waText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(x){}}
+ const tip=sh.querySelector("#stWaTip");if(ok){b.textContent="Copied ✓";if(tip)tip.textContent="Message copied.";clearTimeout(S.wt);S.wt=setTimeout(()=>{const bb=sh.querySelector('[data-s="wacopy"]');if(bb)bb.textContent="Copy message"},2200)}else{if(tip)tip.textContent="Couldn't copy automatically. Select the message above and copy it."}}
+async function waShare(b){try{await navigator.share({text:waText()})}catch(e){}}
 /* ---- drawing ---- */
 function durHTML(){const dur=curDur();
  return`<div class="st-sec st-dur"><div class="st-l" id="stDl">How long is the statement?</div><div class="pl-du st-du" role="radiogroup" aria-labelledby="stDl">${[[15,"15 mins"],[45,"45 mins"]].map(([m,l])=>`<button type="button" role="radio" aria-checked="${!S.oth&&S.dur===m}" data-s="dur" data-m="${m}">${l}</button>`).join("")}<button type="button" role="radio" aria-checked="${S.oth}" data-s="dur" data-m="o">Custom</button></div>
@@ -3810,7 +3846,7 @@ function draw(){const t=so.querySelector("#stTitle");
  else if(S.phase==="err"){bd.innerHTML=`<div class="pl-err" role="alert">${esc(S.msg)}<button type="button" class="pl-sec" data-s="retry">Retry</button></div>`;ft.innerHTML="";side.innerHTML=""}
  else if(desk){drawSlots();sideDraw()}
  else if(S.phase==="form")drawForm();
- else if(S.phase==="summary"){bd.innerHTML=`<div class="st-rc"><div class="st-rc-t"><div><b>${esc(fmtDur(S.sel.dur))}</b> · ${S.where==="out"?"Outside":"In station"} · Report <b>${esc(rpt())}</b><br><span style="color:var(--mu)">${esc(place())}</span></div><button type="button" class="st-ed" data-s="edit">Edit</button></div>${bds()}</div><p class="st-fr">Check the summary below, then add it in Google Calendar or copy the details.</p>`;drawFoot()}
+ else if(S.phase==="summary"){bd.innerHTML=`<div class="st-rc"><div class="st-rc-t"><div><b>${esc(fmtDur(S.sel.dur))}</b> · ${S.where==="out"?"Outside":"In station"} · Report <b>${esc(rpt())}</b><br><span style="color:var(--mu)">${esc(place())}</span></div><button type="button" class="st-ed" data-s="edit">Edit</button></div>${bds()}</div><p class="st-fr">Check the summary below, then add it in Google Calendar or copy the details.</p>`+waHTML();drawFoot()}
  else drawSlots()}
 /* desktop right panel: chosen slot -> form -> summary, stacked in one sticky column */
 function pane(){return desk?side:bd}
@@ -3820,7 +3856,7 @@ function sideDraw(){let h="",f="";
  if(isBusy()&&!S.ok){h=`<div class="st-sm st-side-sm">${slotLine()}${ovHTML()}</div><div class="st-act"><button type="button" class="pl-pri st-use" data-s="use">Use anyway</button><button type="button" class="pl-sec" data-s="unpick">Pick another</button></div><p class="st-tip">This time overlaps an event. Nothing is moved or changed; it just lets you book over it.</p>`;side.innerHTML=h;ft.innerHTML="";return}
  const chosen=`<div class="st-rc"><div class="st-rc-t"><div>${slotLine()}</div><button type="button" class="st-ed" data-s="unpick">Change</button></div>${ovHTML()}</div>`;
  if(S.phase!=="summary"){const m=missing();h=chosen+formHTML();f=`<button type="button" class="pl-pri" data-s="review"${m.length?" disabled":""}>Review</button><p class="st-hint" id="stHint" role="status">${m.length?"Still needed: "+esc(m.join(", "))+".":""}</p>`}
- else{const i=info();h=chosen+`<div class="st-sum" role="group" aria-label="Statement summary"><div class="st-sum-h"><b>Summary</b><button type="button" class="st-ed" data-s="edit">Edit details</button></div><div class="st-sm-l">Report ${esc(rpt())} · ${S.where==="out"?"Outside · ":"In station · "}${esc(place())}</div>${bds()}</div>`;
+ else{const i=info();h=chosen+`<div class="st-sum" role="group" aria-label="Statement summary"><div class="st-sum-h"><b>Summary</b><button type="button" class="st-ed" data-s="edit">Edit details</button></div><div class="st-sm-l">Report ${esc(rpt())} · ${S.where==="out"?"Outside · ":"In station · "}${esc(place())}</div>${bds()}</div>`+waHTML();
   f=`<div class="st-act"><a class="pl-pri" data-s="gcal" href="${esc(gcal())}" target="_blank" rel="noopener noreferrer">Add in Google Calendar</a><button type="button" class="pl-sec" data-s="copy">${S.copied?"Copied ✓":"Copy details"}</button></div><p class="st-tip" role="status" id="stCp">${S.copied?"Details copied.":"Opens a prefilled event. Pick your Work calendar there before saving."}</p>`}
  side.innerHTML=`<div class="st-side-b">${h}</div><div class="st-side-f">${f}</div>`}
 /* ---- weeks (desktop tabs, mobile jump bar) ---- */
@@ -3865,8 +3901,12 @@ so.addEventListener("click",e=>{if(e.target===so){close();return}const b=e.targe
  else if(p==="review"){if(!missing().length){S.phase="summary";draw();const q=pane().querySelector('[data-s="gcal"]');if(q)q.focus({preventScroll:true})}}
  else if(p==="edit"){S.phase="form";draw();const q=pane().querySelector('[data-s="rpt"]');if(q)q.focus({preventScroll:true})}
  else if(p==="retry")show();
- else if(p==="copy")copy(b)});
-so.addEventListener("input",e=>{const i=e.target.closest("input[data-s]");if(!i)return;const k=i.dataset.s;
+ else if(p==="copy")copy(b);
+ else if(p==="wacopy")waCopy(b);
+ else if(p==="washare")waShare(b)});
+so.addEventListener("input",e=>{const i=e.target.closest("input[data-s],textarea[data-s]");if(!i)return;const k=i.dataset.s;
+ if(k==="wamsg"||k==="waph"){if(k==="wamsg")S.waMsg=i.value;else{S.waPh=i.value;const h=sh.querySelector(".st-wa-ph");if(h){const t=waPhoneHint(),p=waNorm(S.waPh);h.textContent=t;h.classList.toggle("bad",!!(t&&!p.ok))}const tip=sh.querySelector("#stWaTip");if(tip&&!/copied/i.test(tip.textContent))tip.textContent="Opens WhatsApp"+(waNorm(S.waPh).ok?" with this number":", where you pick the contact")+". Nothing is sent until you press send there."}
+  waUpdateLinks();return}
  if(k==="hh"||k==="mm"){const v=i.value.replace(/\D/g,"");if(v!==i.value)i.value=v;S[k]=v;const m=customDur(S);S.dur=m;const ch=bd.querySelector("#stCh"),ok=durOK(m);if(ch){ch.className=ok?"pl-ch":"pl-ch bad";ch.textContent=ok?"= "+fmtDur(m):"Enter 5 minutes to 8 hours"}
   if(S.phase==="slots"||desk){saveDur();compute();if(!selOK()){S.sel=null;S.ok=false;if(desk)S.phase="slots"}
    const keep=[S.hh,S.mm];desk?draw():drawSlots();const q=bd.querySelector(`[data-s="${k}"]`);if(q){q.focus({preventScroll:true});try{q.setSelectionRange(q.value.length,q.value.length)}catch(x){}}}
