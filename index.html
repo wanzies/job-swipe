@@ -172,8 +172,9 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 .r3-pop b{transform:var(--sk);font-size:32px;color:#fff;text-shadow:0 2px 0 #000,0 0 2px #000}
 .r3-pop em:empty,.r3-pop b:empty{display:none}
 .r3-bl{position:absolute;left:14px;bottom:14px;display:flex;flex-direction:column;gap:1px}
-.r3-tag{transform:var(--sk);font-size:24px;letter-spacing:.06em;color:rgba(255,255,255,.5);text-shadow:0 2px 0 #000;transition:color .2s}
-.r3-tag i{font-style:normal;color:rgba(255,255,255,.25);margin-left:4px}
+/* opaque dim colour: a translucent fill let the offset black text-shadow show through the glyphs and read as a strike-through */
+.r3-tag{transform:var(--sk);font-size:24px;letter-spacing:.06em;color:#9aa0ad;text-shadow:0 2px 0 #000;transition:color .2s}
+.r3-tag i{font-style:normal;color:#5b606c;margin-left:4px}
 .r3-tag.on{color:#fff}.r3-tag.on i{color:#ffd43b;text-shadow:0 0 10px #ffb300}
 .r3-boost{position:relative;width:min(250px,40vw);height:18px;margin-top:6px;transform:skewX(-22deg);border:2px solid rgba(255,255,255,.75);background:rgba(0,0,0,.5);overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.5)}
 .r3-boost u{position:absolute;inset:0;transform-origin:left center;background:linear-gradient(90deg,#c62800,#ff6a00 45%,#ffb300 80%,#ffe680);transition:transform .25s}
@@ -183,6 +184,8 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 .r3-boost span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;letter-spacing:.14em;transform:skewX(22deg);text-shadow:0 1px 2px #000}
 .r3-spd{position:absolute;right:16px;bottom:calc(var(--np) + 28px);display:flex;align-items:baseline;gap:8px;padding:0 18px 2px;transform:var(--sk);background:linear-gradient(180deg,rgba(24,32,66,.9),rgba(8,11,28,.9));border:2px solid rgba(150,180,255,.6);box-shadow:0 3px 0 rgba(0,0,0,.45);text-shadow:0 2px 0 #000}
 .r3-spd span{font-size:22px;color:#ff9a3c;letter-spacing:.05em}.r3-spd b{font-size:56px;line-height:1;font-variant-numeric:tabular-nums;min-width:2.1ch;text-align:right}
+.r3-wx{position:absolute;top:58px;right:12px;font:600 11px Inter,sans-serif;letter-spacing:.07em;color:#e6ebf7;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.6);white-space:nowrap;opacity:.88}
+.r3-hud.narrow .r3-wx{top:44px;right:8px;font-size:9.5px}
 .r3-hint{position:absolute;left:0;right:0;top:33%;text-align:center;font:600 13px Inter,sans-serif;text-shadow:0 1px 3px #000;opacity:0;transition:opacity .4s}
 .r3-hud.narrow .r3-p{top:8px;padding:2px 10px 3px;gap:6px}.r3-hud.narrow .r3-p span{font-size:13px}.r3-hud.narrow .r3-p b{font-size:22px}
 .r3-hud.narrow .r3-tl{padding-left:16px}.r3-hud.narrow .r3-tr{padding-right:16px}.r3-hud.narrow .r3-tl span{max-width:42px;white-space:normal;line-height:.95;font-size:11px}
@@ -1930,7 +1933,7 @@ function npTick(dt){NP.el+=dt;if(NP.el>=NP.dur)nextTrack();else{const s=Math.flo
 /* 3D upgrade: race3d.js (Three.js r170, self-hosted in vendor/) replaces this 2D canvas when WebGL works; the 2D scene stays as the fallback */
 function glOK(){try{const c=document.createElement("canvas");return!!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){return false}}
 function lost3d(){if(G3){try{G3.destroy()}catch(e){}G3=null}if(cv)cv.style.display="";W=0;if(on)size()}
-function load3d(){if(try3)return;try3=true;if(!glOK())return;import("./race3d.js?v=43").then(m=>{if(G3)return;const g=m.create({wrap:$("rcWrap"),RM,np:npEl,onLost:lost3d});if(!g)return;G3=g;cv.style.display="none";W=0;if(on)size()}).catch(e=>{console.warn("redline 3D off:",e&&e.message)})}
+function load3d(){if(try3)return;try3=true;if(!glOK())return;import("./race3d.js?v=44").then(m=>{if(G3)return;const g=m.create({wrap:$("rcWrap"),RM,np:npEl,onLost:lost3d});if(!g)return;G3=g;cv.style.display="none";W=0;if(on)size()}).catch(e=>{console.warn("redline 3D off:",e&&e.message)})}
 function frame(ts){raf=0;if(!on||document.visibilityState!=="visible")return;raf=requestAnimationFrame(frame);const dt=lastT?Math.min(.05,(ts-lastT)/1000):1/60;lastT=ts;
  if(G3){npTick(dt);try{G3.frame(dt)}catch(e){console.warn("redline 3D error:",e&&e.message,e&&e.stack);lost3d()}return}
  if(dt>1/38)slow++;else slow=Math.max(0,slow-1);if(slow>90){slow=0;if(DD>90)DD-=20;else if(DPR>1.25){DPR=1.25;W=0;size()}}
@@ -1948,7 +1951,7 @@ function build(){const el=$("race");el.innerHTML=`<div class="rc-wrap" id="rcWra
 function enter(){if(!built)build();on=true;$("race").classList.add("act");size();load3d();lastT=0;if(!raf&&document.visibilityState==="visible")raf=requestAnimationFrame(frame)}
 function leave(){if(!on)return;on=false;$("race").classList.remove("act");if(raf){cancelAnimationFrame(raf);raf=0}}
 document.addEventListener("visibilitychange",()=>{if(!on)return;if(document.visibilityState==="visible"){lastT=0;if(!raf)raf=requestAnimationFrame(frame)}else if(raf){cancelAnimationFrame(raf);raf=0}});
-return{active:a=>a?enter():leave(),_dbg:{mode:()=>G3?"3d":"2d",g3:()=>G3&&G3.state(),g3seek:fn=>G3&&G3.seek(fn),g3boost:()=>G3&&G3.boost(),state:()=>({z:P.z,x:P.x,v:P.v,drift:P.drift,yaw:P.yaw,bT:P.bT,meter:P.meter,score:P.score,cars:cars.length,segs:segs.length,DD,DPR,W,H,raf:!!raf,on,track:TRACKS[NP.i],curve:(segAt(P.z+PZ)||{}).c}),boost:()=>{P.meter=1},
+return{active:a=>a?enter():leave(),_dbg:{mode:()=>G3?"3d":"2d",g3:()=>G3&&G3.state(),g3seek:fn=>G3&&G3.seek(fn),g3boost:()=>G3&&G3.boost(),g3env:o=>G3&&G3.env(o),g3cam:m=>G3&&G3.cam(m),state:()=>({z:P.z,x:P.x,v:P.v,drift:P.drift,yaw:P.yaw,bT:P.bT,meter:P.meter,score:P.score,cars:cars.length,segs:segs.length,DD,DPR,W,H,raf:!!raf,on,track:TRACKS[NP.i],curve:(segAt(P.z+PZ)||{}).c}),boost:()=>{P.meter=1},
  seek:fn=>{/* advance sim quickly until fn(state) true; for tests */for(let i=0;i<4000;i++){update(1/60);if(fn(P,segAt(P.z+PZ)))return true}return false},draw:()=>draw(),nextTrack:()=>nextTrack()}};
 })();
 
