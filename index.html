@@ -1956,7 +1956,7 @@ function npTick(dt){NP.el+=dt;if(NP.el>=NP.dur)nextTrack();else{const s=Math.flo
 /* 3D upgrade: race3d.js (Three.js r170, self-hosted in vendor/) replaces this 2D canvas when WebGL works; the 2D scene stays as the fallback */
 function glOK(){try{const c=document.createElement("canvas");return!!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){return false}}
 function lost3d(){if(G3){try{G3.destroy()}catch(e){}G3=null}if(cv)cv.style.display="";W=0;if(on)size()}
-function load3d(){if(try3)return;try3=true;if(!glOK())return;import("./race3d.js?v=45b").then(m=>{if(G3)return;const g=m.create({wrap:$("rcWrap"),RM,np:npEl,onLost:lost3d});if(!g)return;G3=g;cv.style.display="none";W=0;if(on)size()}).catch(e=>{console.warn("redline 3D off:",e&&e.message)})}
+function load3d(){if(try3)return;try3=true;if(!glOK())return;import("./race3d.js?v=45c").then(m=>{if(G3)return;const g=m.create({wrap:$("rcWrap"),RM,np:npEl,onLost:lost3d});if(!g)return;G3=g;cv.style.display="none";W=0;if(on)size()}).catch(e=>{console.warn("redline 3D off:",e&&e.message)})}
 function frame(ts){raf=0;if(!on||document.visibilityState!=="visible")return;raf=requestAnimationFrame(frame);const dt=lastT?Math.min(.05,(ts-lastT)/1000):1/60;lastT=ts;
  if(G3){npTick(dt);try{G3.frame(dt)}catch(e){console.warn("redline 3D error:",e&&e.message,e&&e.stack);lost3d()}return}
  if(dt>1/38)slow++;else slow=Math.max(0,slow-1);if(slow>90){slow=0;if(DD>90)DD-=20;else if(DPR>1.25){DPR=1.25;W=0;size()}}

@@ -395,7 +395,7 @@ export function create(opt){
   dNear=.1;dFov=60;
   if(mode==="chase"){dP.copy(chP);dL.copy(cl0);dFov=P.fov;dNear=.3;return}
   if(mode==="front"){const az=RM?0:Math.sin(P.t*.35)*.1,r=1+sw*.5,lx0=2.55*sv*r,lz0=4.5,c=Math.cos(az),s2=Math.sin(az),tx=-.05*sv,tz=1.1,ox=lx0-tx,oz=lz0-tz;
-   const k=por?1.25:1;S(tx+(ox*c+oz*s2)*k,.62+(por?.35:0),tz+(-ox*s2+oz*c)*k,dP);S(tx,.52,tz,dL);dFov=por?66:46;return}
+   const k=por?1.4:1,tz2=por?.1:tz;S(tx+(ox*c+oz*s2)*k,.62+(por?.35:0),tz+(-ox*s2+oz*c)*k,dP);S(tx,.52,tz2,dL);dFov=por?68:46;return}
   if(mode==="hood"){S(0,1.08,1.5,dP);S(0,.95,30,dL);dFov=(por?78:68)+fk;return}
   if(mode==="side"){S(5.9*sv*(1+sw*.4)*(por?1.2:1),1.25+(por?.25:0),.7+sw*3,dP);S(0,.6,.0,dL);dFov=por?72:44;return}
   if(mode==="drone"){let cv=false;for(let k=-1;k<=8;k++)if(covAt(P.d-12+k*4)){cv=true;break}
