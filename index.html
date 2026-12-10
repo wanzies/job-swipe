@@ -222,6 +222,55 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 body[data-tab=race] #hd,body[data-tab=race] #tabbar{transition:opacity .5s ease,background-color .35s,border-color .35s}
 body[data-tab=race].r-cine.r-cine-idle #hd,body[data-tab=race].r-cine.r-cine-idle #tabbar{opacity:.2}
 body[data-tab=race].r-cine.r-cine-idle #hd:hover,body[data-tab=race].r-cine.r-cine-idle #tabbar:hover,body[data-tab=race].r-cine.r-cine-idle #tabbar:focus-within,body[data-tab=race].r-cine.r-cine-idle #hd:focus-within{opacity:1}
+/* garage (NFSU-style showroom: garage3d.js WebGL scene + overlay UI; "now playing" shows invented songs, no audio) */
+#garage{--ac:#4da3ff;--ac2:rgba(77,163,255,.14);padding:4px 10px 10px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px));overflow:hidden}
+@media (min-width:900px){#garage{padding:6px 24px 20px}}
+#garage:not(.act) *{animation-play-state:paused!important}
+.gr-wrap{position:relative;height:100%;min-height:300px;max-width:1240px;margin:0 auto;border-radius:16px;overflow:hidden;background:radial-gradient(120% 80% at 50% 100%,#0d1b3a 0%,#050812 55%,#020306 100%);border:1px solid rgba(120,170,255,.14);box-shadow:0 10px 40px rgba(0,0,0,.45);font-family:"Barlow Condensed",Inter,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+.gr-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.gr-wrap.orb .gr-cv{cursor:grabbing}
+.gr-ui{position:absolute;inset:0;pointer-events:none;opacity:1;transition:opacity .6s ease}
+.gr-wrap.orb .gr-ui{opacity:0;transition:opacity .3s ease}
+.gr-top{position:absolute;left:14px;top:12px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gr-ttl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gr-ttl small{font:600 10px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.2em;color:#7dc4ff;text-transform:uppercase}
+.gr-ttl b{font-size:clamp(24px,5.2vw,40px);line-height:.95;font-weight:700;font-style:italic;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 2px 0 #000,0 0 18px rgba(60,140,255,.55)}
+.gr-ttl span{font-size:13px;font-weight:600;letter-spacing:.1em;color:#c9d6f2;text-shadow:0 1px 2px #000}
+.gr-wx{flex:0 0 auto;margin-top:2px;padding:5px 10px;border-radius:999px;background:rgba(6,10,24,.66);border:1px solid rgba(120,170,255,.3);font:600 10.5px Inter,sans-serif;letter-spacing:.08em;color:#e6ebf7;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gr-wx:empty{display:none}
+.gr-cr{margin-top:4px;font:500 9px Inter,sans-serif;letter-spacing:.01em;color:rgba(230,235,247,.62);text-shadow:0 1px 2px #000;pointer-events:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gr-cr a{color:inherit;text-decoration:none}.gr-cr a:hover{text-decoration:underline}
+.gr-st{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:26px 16px calc(12px + env(safe-area-inset-bottom,0px)*0);background:linear-gradient(0deg,rgba(2,4,10,.92),rgba(2,4,10,.6) 60%,transparent)}
+.gr-s{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gr-s span{font-size:15px;font-weight:700;font-style:italic;letter-spacing:.06em;text-shadow:0 2px 0 #000;white-space:nowrap}
+.gr-bar{position:relative;height:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.gr-bar u{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(180deg,#b6ff7a,#4fcf2c 45%,#2e9a17);box-shadow:0 0 10px rgba(110,240,70,.55);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.gr-bar u::after{content:"";position:absolute;right:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#eaffd8;box-shadow:0 0 8px #9dff5c}
+.gr-s em{font:500 10px "JetBrains Mono",ui-monospace,monospace;font-style:normal;color:#9fb0cc;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr-wrap .rc-np{bottom:calc(var(--gst,74px) + 10px);right:12px;width:min(60%,290px)}
+.gr-wrap .rc-disc i{background:radial-gradient(circle,#0b0b0e 0 2px,#4da3ff 2.5px 100%)}
+.gr-wrap .rc-bar u{background:linear-gradient(90deg,#2f7dff,#7ff3ff)}
+.gr-hint{position:absolute;left:0;right:0;top:46%;text-align:center;font:600 12.5px Inter,sans-serif;letter-spacing:.04em;color:#e6ebf7;text-shadow:0 1px 3px #000;opacity:0;transition:opacity .5s}
+.gr-hint.on{opacity:.9}
+.gr-ld{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:6px 14px;border-radius:999px;background:rgba(8,11,28,.74);border:1px solid rgba(120,170,255,.35);font:600 11px Inter,sans-serif;letter-spacing:.08em;color:#e6ebf7;white-space:nowrap;pointer-events:none;transition:opacity .6s ease}
+.gr-ld.done{opacity:0}
+.gr-fbc{display:none}
+.gr-wrap.gr-fb .gr-hint{display:none}
+.gr-wrap.gr-fb .gr-fbc{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;pointer-events:none}
+.gr-fbc div{transform:skewX(-10deg);text-align:center;padding:18px 26px;border:2px solid rgba(120,170,255,.5);background:linear-gradient(180deg,rgba(20,34,72,.75),rgba(6,10,24,.85));box-shadow:0 0 40px rgba(40,110,255,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.gr-fbc b{display:block;font-size:clamp(30px,8vw,56px);font-style:italic;letter-spacing:.04em;line-height:1;text-shadow:0 3px 0 #000,0 0 24px rgba(70,150,255,.8)}
+.gr-fbc span{display:block;margin-top:6px;font:600 11px Inter,sans-serif;letter-spacing:.14em;color:#9fc3ff}
+.gr-wrap.gr-fb::before{content:"";position:absolute;left:8%;right:8%;bottom:28%;height:3px;border-radius:3px;background:#4da3ff;box-shadow:0 0 30px 10px rgba(40,120,255,.55)}
+@media (max-width:560px){.gr-top{left:10px;right:10px;top:10px}.gr-cr{font-size:8px}.gr-wx{font-size:9.5px;padding:4px 8px}
+ .gr-st{gap:8px;padding:22px 10px 10px}.gr-s span{font-size:12.5px;letter-spacing:.03em}.gr-s em{font-size:8.5px}.gr-bar{height:7px}
+ .gr-wrap .rc-np{right:8px;width:calc(100% - 16px);bottom:calc(var(--gst,64px) + 8px)}}
+@media (max-width:420px){.gr-ttl b{font-size:25px}.gr-top{flex-direction:column;gap:6px}.gr-wx{align-self:flex-start;margin-top:0}}
+@media (min-width:900px){.gr-top{left:22px;top:18px;right:22px}.gr-st{padding:34px 26px 18px;gap:28px}.gr-s span{font-size:18px}.gr-wrap .rc-np{right:18px}}
+.rc-gar{position:absolute;z-index:3;top:86px;right:calc(max(10px,env(safe-area-inset-right,0px)) + 52px);width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(10,12,24,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 3px 12px rgba(0,0,0,.45);transition:opacity .5s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.rc-gar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rc-gar:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+.rc-wrap.r3n .rc-gar{top:66px;right:60px}
+.rc-wrap.cine .rc-gar{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
 /* gym (workouts, rest timer, weights, body weight, reaction drill) */
 #gym{--gfig:#dfe2ea}
 .gy-seg{display:flex;gap:3px;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:3px}
@@ -884,13 +933,19 @@ body[data-tab=world] #tabbar{background:rgba(26,8,51,.94);border-top-color:rgba(
 body[data-tab=world] #tabs button[aria-selected=true]{color:#ff8ae0;background:rgba(255,110,199,.15)}
 body[data-tab=world] #tabbar::before{background:linear-gradient(to right,rgba(26,8,51,.98),rgba(26,8,51,.65) 40%,transparent)}
 body[data-tab=world] #tabbar::after{background:linear-gradient(to left,rgba(26,8,51,.98),rgba(26,8,51,.65) 40%,transparent)}
+body[data-tab=garage]{--bg:#03050b}
+body[data-tab=garage] #hd .ttl{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-style:italic;letter-spacing:.08em;text-transform:uppercase;color:#6fb6ff;text-shadow:0 0 14px rgba(60,140,255,.6)}
+body[data-tab=garage] #tabbar{background:rgba(4,7,16,.95);border-top-color:rgba(77,163,255,.28)}
+body[data-tab=garage] #tabs button[aria-selected=true]{color:#7cc0ff;background:rgba(77,163,255,.15)}
+body[data-tab=garage] #tabbar::before{background:linear-gradient(to right,rgba(4,7,16,.98),rgba(4,7,16,.65) 40%,transparent)}
+body[data-tab=garage] #tabbar::after{background:linear-gradient(to left,rgba(4,7,16,.98),rgba(4,7,16,.65) 40%,transparent)}
 body[data-tab=race]{--bg:#06060f}
 body[data-tab=race] #hd .ttl{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-style:italic;letter-spacing:.06em;text-transform:uppercase;color:#ff7a3d}
 body[data-tab=race] #tabbar{background:rgba(8,8,16,.95);border-top-color:rgba(255,122,61,.25)}
 body[data-tab=race] #tabs button[aria-selected=true]{color:#ff8a4d;background:rgba(255,122,61,.14)}
 body[data-tab=race] #tabbar::before{background:linear-gradient(to right,rgba(8,8,16,.98),rgba(8,8,16,.65) 40%,transparent)}
 body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,16,.98),rgba(8,8,16,.65) 40%,transparent)}
-@media (min-width:900px){body[data-tab=now] #tabbar,body[data-tab=world] #tabbar,body[data-tab=race] #tabbar{background:transparent}}
+@media (min-width:900px){body[data-tab=now] #tabbar,body[data-tab=world] #tabbar,body[data-tab=race] #tabbar,body[data-tab=garage] #tabbar{background:transparent}}
 
 /* ---------- Now · Your data / encrypted backups ---------- */
 #dataCard .bk-pill{font:700 10px var(--mono,ui-monospace,monospace);letter-spacing:.14em;padding:3px 8px;border-radius:999px;border:1px solid #33353b;color:#9a9ca2}
@@ -1092,7 +1147,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 </style></head>
 <body data-tab="now">
 <!--
-  MODERN DASHBOARD · per-tab themes (Now = airport departures board, World = 80s city-pop magazine, Redline = endless chase-cam street race) · 7 screens (Now, Tasks, Faith, Career, World, Redline, Gym), swipe sideways or use the tabs.
+  MODERN DASHBOARD · per-tab themes (Now = airport departures board, World = 80s city-pop magazine, Redline = endless chase-cam street race) · 8 screens (Now, Tasks, Faith, Career, World, Redline, Garage, Gym), swipe sideways or use the tabs.
   Quran progress, Selawat, tasks and other personal data live in this browser's localStorage only (see USER DATA KEYS). Never in the repo.
   Do not rename or clear those keys. No passcode or personal figures live in this file. Old 8-bit version: retro.html · older: classic.html
 -->
@@ -1233,6 +1288,8 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 </div></section>
 <!-- ============ REDLINE (endless chase-cam street race; rendered by RACE only while this tab is open; replaced Reef Jam, which replaced the Ship game) ============ -->
 <section class="screen" id="race" aria-label="Redline"></section>
+<!-- ============ GARAGE (NFSU-style showroom of the Redline Camaro; garage3d.js renders only while this tab is open; window shows real Singapore time + weather) ============ -->
+<section class="screen" id="garage" aria-label="Garage"></section>
 <!-- ============ GYM (workouts; data in localStorage only, rendered by GYM while this tab is open) ============ -->
 <section class="screen" id="gym" aria-label="Gym"></section>
 </main>
@@ -1245,7 +1302,8 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
  <button role="tab" data-i="3" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/></svg>Career</button>
  <button role="tab" data-i="4" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>World</button>
  <button role="tab" data-i="5" aria-selected="false" aria-label="Redline: endless street race"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="13" r="2.2"/><path d="M3.3 10.8C6 9.6 9 9 12 9s6 .6 8.7 1.8M10.4 14.6 7 20.2M13.6 14.6l3.4 5.6"/></svg>Redline</button>
- <button role="tab" data-i="6" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Gym</button>
+ <button role="tab" data-i="6" aria-selected="false" aria-label="Garage: your car in the showroom"><svg viewBox="0 0 24 24"><path d="M3 20.5V9.2L12 4l9 5.2v11.3"/><path d="M6.5 20.5v-8.5h11v8.5M6.5 14.6h11M6.5 17.4h11"/></svg>Garage</button>
+ <button role="tab" data-i="7" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Gym</button>
 </nav>
 </div>
 
@@ -1497,15 +1555,16 @@ function spark(vals,w,h,opt){opt=opt||{};if(!vals.length)return"";const mn=Math.
  return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="display:block;height:${h}px" aria-hidden="true"><path d="${d} L${w} ${h} L0 ${h}Z" fill="var(--ac2)"/><path d="${d}" fill="none" stroke="var(--ac)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
 
 /* ================= NAV / PAGER ================= */
-const pager=$("pager"),tabsEl=$("tabs"),tabbar=$("tabbar"),SCR=[...document.querySelectorAll(".screen")],TABS=[...document.querySelectorAll("#tabs button")],NAMES=["Now","Tasks","Faith","Career","World","Redline","Gym"];
+const pager=$("pager"),tabsEl=$("tabs"),tabbar=$("tabbar"),SCR=[...document.querySelectorAll(".screen")],TABS=[...document.querySelectorAll("#tabs button")],NAMES=["Now","Tasks","Faith","Career","World","Redline","Garage","Gym"];
 let cur=0;const inited=new Set();
 function updateTabFades(){if(!tabbar||!tabsEl)return;const max=tabsEl.scrollWidth-tabsEl.clientWidth;tabbar.classList.toggle("fade-l",tabsEl.scrollLeft>4);tabbar.classList.toggle("fade-r",max>4&&tabsEl.scrollLeft<max-4)}
 function revealTab(i){const t=TABS[i];if(t)t.scrollIntoView({inline:"center",block:"nearest",behavior:RM?"auto":"smooth"});updateTabFades()}
 function go(i,instant){i=Math.max(0,Math.min(SCR.length-1,i));pager.scrollTo({left:i*pager.clientWidth,behavior:instant||RM?"auto":"smooth"});setCur(i)}
-const THEMEC={now:"#050506",world:"#1a0833",race:"#06060f"};
+const THEMEC={now:"#050506",world:"#1a0833",race:"#06060f",garage:"#03050b"};
 function setTheme(id){document.body.dataset.tab=id;const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",THEMEC[id]||"#0b0c10")}
 function setCur(i){if(i===cur&&inited.has(i))return;cur=i;TABS.forEach((t,k)=>t.setAttribute("aria-selected",k===i?"true":"false"));$("hdT").textContent=NAMES[i];setTheme(SCR[i].id);
- history.replaceState(null,"","#"+SCR[i].id);RACE.active(i===5);GYM.active(i===6);initScreen(i);if(i===4)MAG.touch();revealTab(i)}
+ history.replaceState(null,"","#"+SCR[i].id);/* one WebGL scene at a time (iOS memory): opening Redline frees the Garage renderer and vice versa */
+ if(i===5)GARAGE.release();if(i===6)RACE.release();RACE.active(i===5);GARAGE.active(i===6);GYM.active(i===7);initScreen(i);if(i===4)MAG.touch();revealTab(i)}
 TABS.forEach(t=>t.onclick=()=>go(+t.dataset.i));
 /* Tab swipe helper: overflow-x:clip on .screen stops 2D list panning. A clearly horizontal swipe still drives #pager. Do not set touch-action:pan-y on .screen — that blocks tab swipes. */
 (function(){let st=null;const MIN=14,LOCK=1.15;
@@ -1772,7 +1831,7 @@ const MAG=(()=>{const KEY="jobswipe-mag-v1",R2J="https://api.rss2json.com/v1/api
 const RACE=(function(){
 const SEG=200,RW=2000,WX=1.5,SWK=1.16,MAXV=SEG*60,FL=12,FOG="#1b1233";
 const TRACKS=[["Redline Horizon","The Afterburners"],["Glass Overpass","Neon Wreckage"],["Takedown Season","Crash Theory"],["Midnight Exit 24","Static Kings of Ohm"],["Burnt Rubber Hymn","The Overdrives"],["Skid Row Sunrise","Velvet Pistons"],["Steel Hearts, Paper Lanterns","Kerbside Riot"],["No Brakes in Heaven","The Slipstream Saints"],["Chrome on Fire","Ignition Social Club"],["Throttle Prayer","Sixth Gear Choir"],["Asphalt Satellites","Low Orbit Mutiny"],["Boost Me Back to Life","The Nitrous Kids"],["Shatterproof Summer","Hazard Light Parade"],["Last Exit Lullaby","Gridlock Gospel"],["Red Mist Radio","The Torque Theory"],["City of Sparks","Overpass Ghosts"],["Drift Like You Mean It","Tailwhip Union"],["Sirens in Reverse","The Rearview Mirrors"],["Heatwave Highway","Octane Saints"],["Ten Tenths","Smoke Signal Syndicate"],["Wreckless Abandon","Brake Fade"],["Ghost in the Gearbox","The Redline Heretics"]];
-let G3=null,try3=false,built=false,on=false,raf=0,cv,cx,W=0,H=0,DPR=1,lastT=0,K=1,HOR=0,CAMH=1000,DEPTH=.84,PZ=0,CARW=900,CW=.45,DD=150,slow=0,u=4,hintT=6;
+let G3=null,try3=false,g3gen=0,built=false,on=false,raf=0,cv,cx,W=0,H=0,DPR=1,lastT=0,K=1,HOR=0,CAMH=1000,DEPTH=.84,PZ=0,CARW=900,CW=.45,DD=150,slow=0,u=4,hintT=6;
 let segs=[],base=0,GS=null,gy=0,blk=[null,null],sinceBr=0,lastSk=-1;
 const P={z:0,x:0,lv:0,v:MAXV*.7,lane:1,yaw:0,roll:0,drift:0,dPts:0,bT:0,meter:.3,score:0,km:0,t:0,laneT:3,camX:0,chain:0,chainT:0,brake:0,sx:0,sy:0,sw:0};
 let cars=[],smoke=[],pops=[],lines=[],skyC=null,sky1=null,sky2=null,carSp=[],signSp=[],glowSp=null,puffSp=null,skyOff=0,PAL=null;
@@ -1962,7 +2021,7 @@ function npTick(dt){NP.el+=dt;if(NP.el>=NP.dur)nextTrack();else{const s=Math.flo
 /* 3D upgrade: race3d.js (Three.js r170, self-hosted in vendor/) replaces this 2D canvas when WebGL works; the 2D scene stays as the fallback */
 function glOK(){try{const c=document.createElement("canvas");return!!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){return false}}
 function lost3d(){if(G3){try{G3.destroy()}catch(e){}G3=null}if(cv)cv.style.display="";W=0;if(on)size()}
-function load3d(){if(try3)return;try3=true;if(!glOK())return;import("./race3d.js?v=46").then(m=>{if(G3)return;const g=m.create({wrap:$("rcWrap"),RM,np:npEl,onLost:lost3d});if(!g)return;G3=g;cv.style.display="none";W=0;if(on)size()}).catch(e=>{console.warn("redline 3D off:",e&&e.message)})}
+function load3d(){if(try3)return;try3=true;if(!glOK())return;const gen=++g3gen;import("./race3d.js?v=47").then(m=>{if(G3||gen!==g3gen)return;if(!on){try3=false;return}const g=m.create({wrap:$("rcWrap"),RM,np:npEl,onLost:lost3d});if(!g)return;G3=g;cv.style.display="none";W=0;if(on)size()}).catch(e=>{console.warn("redline 3D off:",e&&e.message)})}
 function frame(ts){raf=0;if(!on||document.visibilityState!=="visible")return;raf=requestAnimationFrame(frame);const dt=lastT?Math.min(.05,(ts-lastT)/1000):1/60;lastT=ts;
  if(G3){npTick(dt);try{G3.frame(dt)}catch(e){console.warn("redline 3D error:",e&&e.message,e&&e.stack);lost3d()}return}
  if(dt>1/38)slow++;else slow=Math.max(0,slow-1);if(slow>90){slow=0;if(DD>90)DD-=20;else if(DPR>1.25){DPR=1.25;W=0;size()}}
@@ -1973,15 +2032,58 @@ function size(){const wr=$("rcWrap");if(!wr)return;const w=Math.round(wr.clientW
  const carPx=cl(Math.min(W<H?W*.3:W*.21,K*1.05),90,280),roadPx=W<H?W*1.35:W*.95;CAMH=2*RW*K/roadPx;DEPTH=.84;PZ=CAMH*DEPTH;CARW=carPx*CAMH/K;CW=CARW/RW;
  if(W<600&&DD>130)DD=130;mkSky();if(!segs.length){ensure();cars=[];for(let i=0;i<10;i++)spawn(P.z+PZ+SEG*20,P.z+PZ+DD*SEG*.9)}else ensure()}
 function build(){const el=$("race");el.innerHTML=`<div class="rc-wrap" id="rcWrap"><canvas id="rcCv" role="img" aria-label="Endless night-time street race seen from behind the car. The car drives itself, changing lanes, drifting through corners and boosting past traffic. Tap to boost."></canvas>
- <div class="rc-np" id="rcNp" role="status" aria-live="polite"><div class="rc-disc" aria-hidden="true"><i></i></div><div class="rc-npt"><small><span>Now playing</span><span class="rc-eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span class="rc-fm">FM 88.8 · REDLINE</span></small><b id="rcSong"></b><span id="rcBand"></span><div class="rc-pr"><div class="rc-bar"><u id="rcProg"></u></div><span id="rcTm" class="num"></span></div></div></div></div>`;
- cv=$("rcCv");cx=cv.getContext("2d");npEl=$("rcNp");cv.addEventListener("click",()=>{hintT=0;if(P.bT<=0&&P.meter>=.25){P.bT=3.6*P.meter;pop("BOOST","","#3ee6ff","b")}});
+ <div class="rc-np" id="rcNp" role="status" aria-live="polite"><div class="rc-disc" aria-hidden="true"><i></i></div><div class="rc-npt"><small><span>Now playing</span><span class="rc-eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span class="rc-fm">FM 88.8 · REDLINE</span></small><b id="rcSong"></b><span id="rcBand"></span><div class="rc-pr"><div class="rc-bar"><u id="rcProg"></u></div><span id="rcTm" class="num"></span></div></div></div><button type="button" class="rc-gar" id="rcGar" aria-label="Open the Garage" title="Garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5V9.2L12 4l9 5.2v11.3"/><path d="M6.5 20.5v-8.5h11v8.5M6.5 14.6h11M6.5 17.4h11"/></svg></button></div>`;
+ cv=$("rcCv");cx=cv.getContext("2d");npEl=$("rcNp");const gb=$("rcGar");["pointerdown","touchstart","touchmove","touchend","click","wheel"].forEach(ev=>gb.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));gb.addEventListener("click",()=>go(6));cv.addEventListener("click",()=>{hintT=0;if(P.bT<=0&&P.meter>=.25){P.bT=3.6*P.meter;pop("BOOST","","#3ee6ff","b")}});
  build2();if(window.ResizeObserver)new ResizeObserver(()=>{if(on)size()}).observe($("rcWrap"));else addEventListener("resize",()=>{if(on)size()});
  if(document.fonts&&document.fonts.load)document.fonts.load('700 20px "Barlow Condensed"').then(()=>{signSp=mkSigns()}).catch(()=>{});nextTrack();built=true}
 function enter(){if(!built)build();on=true;if(G3&&G3.wake)G3.wake();$("race").classList.add("act");size();load3d();lastT=0;if(!raf&&document.visibilityState==="visible")raf=requestAnimationFrame(frame)}
 function leave(){if(!on)return;on=false;$("race").classList.remove("act");if(raf){cancelAnimationFrame(raf);raf=0}}
 document.addEventListener("visibilitychange",()=>{if(!on)return;if(document.visibilityState==="visible"){lastT=0;if(!raf)raf=requestAnimationFrame(frame)}else if(raf){cancelAnimationFrame(raf);raf=0}});
-return{active:a=>a?enter():leave(),_dbg:{mode:()=>G3?"3d":"2d",g3:()=>G3&&G3.state(),g3seek:fn=>G3&&G3.seek(fn),g3boost:()=>G3&&G3.boost(),g3ci:()=>G3&&G3.camInfo(),g3env:o=>G3&&G3.env(o),g3cam:m=>G3&&G3.cam(m),g3hqd:k=>G3&&G3.hqDbg&&G3.hqDbg(k),state:()=>({z:P.z,x:P.x,v:P.v,drift:P.drift,yaw:P.yaw,bT:P.bT,meter:P.meter,score:P.score,cars:cars.length,segs:segs.length,DD,DPR,W,H,raf:!!raf,on,track:TRACKS[NP.i],curve:(segAt(P.z+PZ)||{}).c}),boost:()=>{P.meter=1},
+/* free the WebGL renderer (Garage opening); enter() rebuilds it from the cached model */
+function release(){g3gen++;if(G3){try{G3.destroy()}catch(e){}G3=null}try3=false;if(cv)cv.style.display="";W=0}
+return{active:a=>a?enter():leave(),release,_dbg:{mode:()=>G3?"3d":"2d",g3:()=>G3&&G3.state(),g3seek:fn=>G3&&G3.seek(fn),g3boost:()=>G3&&G3.boost(),g3ci:()=>G3&&G3.camInfo(),g3env:o=>G3&&G3.env(o),g3cam:m=>G3&&G3.cam(m),g3hqd:k=>G3&&G3.hqDbg&&G3.hqDbg(k),state:()=>({z:P.z,x:P.x,v:P.v,drift:P.drift,yaw:P.yaw,bT:P.bT,meter:P.meter,score:P.score,cars:cars.length,segs:segs.length,DD,DPR,W,H,raf:!!raf,on,track:TRACKS[NP.i],curve:(segAt(P.z+PZ)||{}).c}),boost:()=>{P.meter=1},
  seek:fn=>{/* advance sim quickly until fn(state) true; for tests */for(let i=0;i<4000;i++){update(1/60);if(fn(P,segAt(P.z+PZ)))return true}return false},draw:()=>draw(),nextTrack:()=>nextTrack()}};
+})();
+
+/* ================= GARAGE (NFSU-style showroom: garage3d.js WebGL scene, real Singapore time + live weather through the window; "now playing" is invented, no audio) ================= */
+const GARAGE=(function(){
+const TRACKS=[["Sodium Lights","Kerbside Static"],["Underglow Hymn","Midnight Torque Club"],["Idle at Nine Hundred","The Night Shift Mechanics"],["Rain on Corrugated Steel","Lowtide Radio"],["Concrete & Chrome","Velvet Exhaust"],["Blue Hour Bay","Neon Socket"],["After the Last Train","Tiong Bahru Tapes"],["Wax On, Lights Off","Garage Saints"],["Torque Lullaby","Slow Burn Society"],["Coolant Dreams","Paper Spark Plugs"],["Halogen Heart","The Late Checkouts"],["Night Market Exit","Kallang Drift Ensemble"],["Ceramic Brakes, Soft Hands","Lo-Fi Lugnuts"],["Shutter Half Open","Graveyard Shift FM"],["Supercharger Whine (Slowed)","Quiet Riot Act"],["Puddles Under Neon","The Monsoon Mods"]];
+const STATS=[["ACCELERATION",88,"0–100 IN 3.5 S"],["TOP SPEED",84,"319 KM/H"],["HANDLING",79,"1.02 G GRIP"]];
+let built=false,on=false,G=null,tryG=false,ggen=0,raf=0,lastT=0,W=0,H=0,wrap=null,np=null,lblT=0,hintT=0;const NP={deck:[],i:-1,el:0,dur:200,sec:-1};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+function glOK(){try{const c=document.createElement("canvas");return!!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){return false}}
+function shuffle(){const a=TRACKS.map((t,i)=>i);for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}if(NP.i>=0&&a[0]===NP.i)a.push(a.shift());return a}
+function nextTrack(){if(!NP.deck.length)NP.deck=shuffle();NP.i=NP.deck.shift();NP.el=0;NP.dur=ri(170,260);npUI(true)}
+function npUI(swap){const[t,b]=TRACKS[NP.i];if(swap){np.classList.remove("swap");void np.offsetWidth;np.classList.add("swap");$("grSong").textContent=t;$("grBand").textContent=b;np.setAttribute("aria-label",`Now playing (imaginary): ${t} by ${b}`)}
+ $("grTm").textContent=mmss(NP.el)+" / "+mmss(NP.dur);$("grProg").style.width=(NP.el/NP.dur*100).toFixed(1)+"%"}
+function npTick(dt){NP.el+=dt;if(NP.el>=NP.dur)nextTrack();else{const s=Math.floor(NP.el);if(s!==NP.sec){NP.sec=s;npUI(false)}}}
+function stopEv(el){["pointerdown","touchstart","touchmove","touchend","wheel"].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
+function build(){const el=$("garage");el.innerHTML=`<div class="gr-wrap" id="grWrap">
+ <div class="gr-fbc" aria-hidden="true"><div><b>CAMARO ZL1</b><span>SHOWROOM VIEW UNAVAILABLE ON THIS DEVICE</span></div></div>
+ <div class="gr-ui" id="grUI">
+  <div class="gr-top"><div class="gr-ttl"><small>My garage · Bay 01</small><b>Chevrolet<br>Camaro ZL1</b><span>6.2L SUPERCHARGED V8 · 650 HP</span><div class="gr-cr">Model: <a href="https://sketchfab.com/3d-models/2017-chevrolet-camaro-zl1-c57c5b0ff3e347c5aa40795a23e22187" target="_blank" rel="noopener">“2017 Chevrolet Camaro ZL1”</a> by <a href="https://sketchfab.com/ddiaz-design" target="_blank" rel="noopener">Ddiaz Design</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div></div><div class="gr-wx" id="grWx" role="status" aria-live="off"></div></div>
+  <div class="gr-hint" id="grHint">Drag to look around · pinch or scroll to zoom</div>
+  <div class="rc-np" id="grNp" role="status" aria-live="polite"><div class="rc-disc" aria-hidden="true"><i></i></div><div class="rc-npt"><small><span>Now playing</span><span class="rc-eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span class="rc-fm">FM 92.4 · GARAGE NIGHTS</span></small><b id="grSong"></b><span id="grBand"></span><div class="rc-pr"><div class="rc-bar"><u id="grProg"></u></div><span id="grTm" class="num"></span></div></div></div>
+  <div class="gr-st" id="grSt">${STATS.map(([n,v,d])=>`<div class="gr-s"><span>${n}</span><div class="gr-bar" role="meter" aria-label="${n.toLowerCase()}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><u data-w="${v}"></u></div><em>${d}</em></div>`).join("")}</div>
+ </div></div>`;
+ wrap=$("grWrap");np=$("grNp");wrap.querySelectorAll(".gr-cr,.gr-st,.rc-np").forEach(stopEv);
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(on)size()}).observe(wrap);else addEventListener("resize",()=>{if(on)size()});nextTrack();built=true}
+function bars(){wrap.querySelectorAll(".gr-bar u").forEach(u=>{u.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>u.style.width=u.dataset.w+"%"))})}
+function fb(){if(wrap)wrap.classList.add("gr-fb");$("grWx").textContent=""}
+function fail(){if(G){try{G.destroy()}catch(e){}G=null}fb()}
+function setUI(a){if(!wrap)return;wrap.classList.toggle("orb",!a);if(!a){hintT=0;$("grHint").classList.remove("on")}}
+function load(){if(tryG)return;tryG=true;if(!glOK()){fb();return}const gen=++ggen;
+ const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all(['400 40px Righteous','400 40px Pacifico','400 40px Monoton','italic 700 40px "Barlow Condensed"'].map(f=>document.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,1500))]):Promise.resolve();
+ Promise.all([import("./garage3d.js?v=47"),fonts]).then(([m])=>{if(G||gen!==ggen)return;if(!on){tryG=false;return}const g=m.create({wrap,RM,onUI:setUI,onFail:fail});if(!g){fb();return}G=g;W=0;if(on)size();lblT=0}).catch(e=>{console.warn("garage 3D off:",e&&e.message);fb()})}
+function frame(ts){raf=0;if(!on||document.visibilityState!=="visible")return;raf=requestAnimationFrame(frame);const dt=lastT?Math.min(.05,(ts-lastT)/1000):1/60;lastT=ts;npTick(dt);
+ if(hintT>0){hintT-=dt;if(hintT<=0)$("grHint").classList.remove("on")}
+ if(G){try{G.frame(dt)}catch(e){console.warn("garage 3D error:",e&&e.message);fail();return}lblT-=dt;if(lblT<=0){lblT=1;$("grWx").textContent=G.label()}}}
+function size(){if(!wrap)return;const w=Math.round(wrap.clientWidth),h=Math.round(wrap.clientHeight);const st=$("grSt");if(st)wrap.style.setProperty("--gst",st.offsetHeight+"px");if(!w||!h||(w===W&&h===H))return;W=w;H=h;if(G)G.resize(w,h)}
+function enter(){if(!built)build();on=true;$("garage").classList.add("act");load();W=0;size();bars();hintT=4;$("grHint").classList.add("on");lastT=0;if(!raf&&document.visibilityState==="visible")raf=requestAnimationFrame(frame)}
+function leave(){if(!on)return;on=false;$("garage").classList.remove("act");if(raf){cancelAnimationFrame(raf);raf=0}if(wrap)wrap.classList.remove("orb")}
+function release(){ggen++;if(G){try{G.destroy()}catch(e){}G=null}tryG=false;if(wrap)wrap.classList.remove("gr-fb","orb")}
+document.addEventListener("visibilitychange",()=>{if(!on)return;if(document.visibilityState==="visible"){lastT=0;if(!raf)raf=requestAnimationFrame(frame)}else if(raf){cancelAnimationFrame(raf);raf=0}});
+return{active:a=>a?enter():leave(),release,_dbg:{mode:()=>G?"3d":(wrap&&wrap.classList.contains("gr-fb")?"fallback":"loading"),g:()=>G&&G.state(),cam:o=>G&&G.cam(o),env:o=>G&&G.env(o),flash:()=>G&&G.flash(),track:()=>TRACKS[NP.i]}};
 })();
 
 /* ================= GYM (workouts, rest timer, weights, body weight, reaction drill; localStorage only) ================= */
@@ -3510,7 +3612,7 @@ return{render,add,get T(){return T}};
 
 
 /* ================= START ================= */
-(function(){const alias={today:0,plannerS:0,todoS:0,todo:0,calS:0,cal:0,calendar:0,schedule:0,restS:0,now:0,money:0,finS:0,tasks:1,tasksS:1,taskS:1,task:1,tasklist:1,faith:2,fastS:2,quranS:2,dhikrS:2,verseS:2,namesS:2,scholarS:2,watchS:2,career:3,bondS:3,jobsS:3,world:4,worldS:4,newsS:4,race:5,redline:5,racing:5,drive:5,car:5,reef:5,reefjam:5,traffic:5,bikini:5,ship:5,shipS:5,frigate:5,game:5,gym:6,gymS:6,workout:6,fitness:6,ippt:6},i=alias[location.hash.slice(1)]??0;
+(function(){const alias={today:0,plannerS:0,todoS:0,todo:0,calS:0,cal:0,calendar:0,schedule:0,restS:0,now:0,money:0,finS:0,tasks:1,tasksS:1,taskS:1,task:1,tasklist:1,faith:2,fastS:2,quranS:2,dhikrS:2,verseS:2,namesS:2,scholarS:2,watchS:2,career:3,bondS:3,jobsS:3,world:4,worldS:4,newsS:4,race:5,redline:5,racing:5,drive:5,car:5,reef:5,reefjam:5,traffic:5,bikini:5,ship:5,shipS:5,frigate:5,game:5,garage:6,showroom:6,gym:7,gymS:7,workout:7,fitness:7,ippt:7},i=alias[location.hash.slice(1)]??0;
  cur=-1;requestAnimationFrame(()=>{go(i,true);requestAnimationFrame(()=>revealTab(i))})})();
 tick();setInterval(tick,1000);
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
