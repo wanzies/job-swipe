@@ -1,0 +1,23 @@
+Flights tab 3D aircraft (assets/flights/*.glb)
+
+Source: Flightradar24 "fr24-3d-models" (https://github.com/Flightradar24/fr24-3d-models),
+which credits the FlightGear project and the FGMEMBERS aircraft repositories (https://github.com/FGMEMBERS):
+  a380.glb  Airbus A380        (FGMEMBERS/A380-omega)
+  a359.glb  Airbus A350-900    (FGMEMBERS/A350XWB)
+  a346.glb  Airbus A340-600    (FGMEMBERS/A340-600HGW)
+  a333.glb  Airbus A330-300    (FGMEMBERS/A330-300)
+  a320.glb  Airbus A320        (FGMEMBERS/A320-family)
+  b744.glb  Boeing 747-400     (FGMEMBERS/747-400)
+  b748.glb  Boeing 747-8i      (FGMEMBERS/747-8i)
+  b773.glb  Boeing 777-300     (FGMEMBERS/777)
+  b772.glb  Boeing 777-200     (FGMEMBERS/777)
+  b789.glb  Boeing 787-9       (FGMEMBERS/787-9)
+  b788.glb  Boeing 787-8       (FGMEMBERS/787-8)
+  b738.glb  Boeing 737-800     (FGMEMBERS/737-800)
+License: GNU General Public License v2 (see LICENSE-GPL-2.0.txt). The original source files (.blend/.zip)
+are available in the fr24-3d-models repository under source/.
+Changes made here (December 2026): converted from glTF 1.0 to glTF 2.0, materials converted to PBR,
+re-oriented (nose -Z, Y up, metres) and re-centred, meshes merged, textures re-encoded as WebP (max 2048 px),
+geometry quantised. Landing gear, lights and contrails are drawn in-engine (flights3d.js).
+House liveries show Airbus/Boeing names and logos, which are trademarks of their owners.
+Types without their own model use the closest model and say so on screen.

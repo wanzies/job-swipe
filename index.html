@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://api.open-meteo.com https://api.alquran.cloud https://api.rss2json.com https://www.channelnewsasia.com https://www.straitstimes.com; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://proxy.cors.dev https://api.adsbdb.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://api.open-meteo.com https://api.alquran.cloud https://api.rss2json.com https://www.channelnewsasia.com https://www.straitstimes.com; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0c10"><meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1147,7 +1147,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 </style></head>
 <body data-tab="now">
 <!--
-  MODERN DASHBOARD · per-tab themes (Now = airport departures board, World = 80s city-pop magazine, Redline = endless chase-cam street race) · 8 screens (Now, Tasks, Faith, Career, World, Redline, Garage, Gym), swipe sideways or use the tabs.
+  MODERN DASHBOARD · per-tab themes (Now = airport departures board, World = 80s city-pop magazine, Redline = endless chase-cam street race, Flights = live flights in 3D) · 9 screens (Now, Tasks, Faith, Career, World, Redline, Garage, Flights, Gym), swipe sideways or use the tabs.
   Quran progress, Selawat, tasks and other personal data live in this browser's localStorage only (see USER DATA KEYS). Never in the repo.
   Do not rename or clear those keys. No passcode or personal figures live in this file. Old 8-bit version: retro.html · older: classic.html
 -->
@@ -1290,6 +1290,8 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 <section class="screen" id="race" aria-label="Redline"></section>
 <!-- ============ GARAGE (NFSU-style showroom of the Redline Camaro; garage3d.js renders only while this tab is open; window shows real Singapore time + weather) ============ -->
 <section class="screen" id="garage" aria-label="Garage"></section>
+<!-- ============ FLIGHTS (3 live flights picked daily; flights.js + flights3d.js load only when this tab opens; one WebGL renderer at a time) ============ -->
+<section class="screen" id="flights" aria-label="Flights"></section>
 <!-- ============ GYM (workouts; data in localStorage only, rendered by GYM while this tab is open) ============ -->
 <section class="screen" id="gym" aria-label="Gym"></section>
 </main>
@@ -1303,7 +1305,8 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
  <button role="tab" data-i="4" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>World</button>
  <button role="tab" data-i="5" aria-selected="false" aria-label="Redline: endless street race"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="13" r="2.2"/><path d="M3.3 10.8C6 9.6 9 9 12 9s6 .6 8.7 1.8M10.4 14.6 7 20.2M13.6 14.6l3.4 5.6"/></svg>Redline</button>
  <button role="tab" data-i="6" aria-selected="false" aria-label="Garage: your car in the showroom"><svg viewBox="0 0 24 24"><path d="M3 20.5V9.2L12 4l9 5.2v11.3"/><path d="M6.5 20.5v-8.5h11v8.5M6.5 14.6h11M6.5 17.4h11"/></svg>Garage</button>
- <button role="tab" data-i="7" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Gym</button>
+ <button role="tab" data-i="7" aria-selected="false" aria-label="Flights: live flights in 3D"><svg viewBox="0 0 24 24"><path d="M21 15.5v-1.8l-7.6-4.6V4.3a1.4 1.4 0 0 0-2.8 0v4.8L3 13.7v1.8l7.6-2.3v4.9l-2 1.5v1.4l3.4-.9 3.4.9v-1.4l-2-1.5v-4.9z"/></svg>Flights</button>
+ <button role="tab" data-i="8" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Gym</button>
 </nav>
 </div>
 
@@ -1555,16 +1558,16 @@ function spark(vals,w,h,opt){opt=opt||{};if(!vals.length)return"";const mn=Math.
  return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="display:block;height:${h}px" aria-hidden="true"><path d="${d} L${w} ${h} L0 ${h}Z" fill="var(--ac2)"/><path d="${d}" fill="none" stroke="var(--ac)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
 
 /* ================= NAV / PAGER ================= */
-const pager=$("pager"),tabsEl=$("tabs"),tabbar=$("tabbar"),SCR=[...document.querySelectorAll(".screen")],TABS=[...document.querySelectorAll("#tabs button")],NAMES=["Now","Tasks","Faith","Career","World","Redline","Garage","Gym"];
+const pager=$("pager"),tabsEl=$("tabs"),tabbar=$("tabbar"),SCR=[...document.querySelectorAll(".screen")],TABS=[...document.querySelectorAll("#tabs button")],NAMES=["Now","Tasks","Faith","Career","World","Redline","Garage","Flights","Gym"];
 let cur=0;const inited=new Set();
 function updateTabFades(){if(!tabbar||!tabsEl)return;const max=tabsEl.scrollWidth-tabsEl.clientWidth;tabbar.classList.toggle("fade-l",tabsEl.scrollLeft>4);tabbar.classList.toggle("fade-r",max>4&&tabsEl.scrollLeft<max-4)}
 function revealTab(i){const t=TABS[i];if(t)t.scrollIntoView({inline:"center",block:"nearest",behavior:RM?"auto":"smooth"});updateTabFades()}
 function go(i,instant){i=Math.max(0,Math.min(SCR.length-1,i));pager.scrollTo({left:i*pager.clientWidth,behavior:instant||RM?"auto":"smooth"});setCur(i)}
-const THEMEC={now:"#050506",world:"#1a0833",race:"#06060f",garage:"#03050b"};
+const THEMEC={now:"#050506",world:"#1a0833",race:"#06060f",garage:"#03050b",flights:"#040a14"};
 function setTheme(id){document.body.dataset.tab=id;const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",THEMEC[id]||"#0b0c10")}
 function setCur(i){if(i===cur&&inited.has(i))return;cur=i;TABS.forEach((t,k)=>t.setAttribute("aria-selected",k===i?"true":"false"));$("hdT").textContent=NAMES[i];setTheme(SCR[i].id);
- history.replaceState(null,"","#"+SCR[i].id);/* one WebGL scene at a time (iOS memory): opening Redline frees the Garage renderer and vice versa */
- if(i===5)GARAGE.release();if(i===6)RACE.release();RACE.active(i===5);GARAGE.active(i===6);GYM.active(i===7);initScreen(i);if(i===4)MAG.touch();revealTab(i)}
+ history.replaceState(null,"","#"+SCR[i].id);/* one WebGL scene at a time (iOS memory): opening Redline frees the Garage renderer and vice versa; Flights frees both, and leaving Flights disposes its own */
+ if(i===5)GARAGE.release();if(i===6)RACE.release();if(i===7){RACE.release();GARAGE.release()}RACE.active(i===5);GARAGE.active(i===6);FLIGHTS.active(i===7);GYM.active(i===8);initScreen(i);if(i===4)MAG.touch();revealTab(i)}
 TABS.forEach(t=>t.onclick=()=>go(+t.dataset.i));
 /* Tab swipe helper: overflow-x:clip on .screen stops 2D list panning. A clearly horizontal swipe still drives #pager. Do not set touch-action:pan-y on .screen — that blocks tab swipes. */
 (function(){let st=null;const MIN=14,LOCK=1.15;
@@ -2085,6 +2088,11 @@ function release(){ggen++;if(G){try{G.destroy()}catch(e){}G=null}tryG=false;if(w
 document.addEventListener("visibilitychange",()=>{if(!on)return;if(document.visibilityState==="visible"){lastT=0;if(!raf)raf=requestAnimationFrame(frame)}else if(raf){cancelAnimationFrame(raf);raf=0}});
 return{active:a=>a?enter():leave(),release,_dbg:{mode:()=>G?"3d":(wrap&&wrap.classList.contains("gr-fb")?"fallback":"loading"),g:()=>G&&G.state(),cam:o=>G&&G.cam(o),env:o=>G&&G.env(o),flash:()=>G&&G.flash(),track:()=>TRACKS[NP.i]}};
 })();
+/* ================= FLIGHTS (3 live flights picked once a day; flights.js builds the list, flights3d.js the WebGL view; storage: "dash-flights-v1" only) ================= */
+const FLIGHTS=(()=>{let c=null,on=false,p=null;
+function enter(){on=true;if(c){c.enter();return}if(p)return;p=import("./flights.js?v=48").then(m=>{c=m.mount($("flights"),{RM});if(on)c.enter()}).catch(e=>{p=null;console.warn("flights off:",e&&e.message);$("flights").innerHTML='<p class="mu" style="padding:28px 16px;text-align:center">Flights couldn\'t load. Check your connection, then open the tab again.</p>'})}
+function leave(){on=false;if(c)c.leave()}
+return{active:a=>a?enter():leave(),_dbg:()=>c}})();
 
 /* ================= GYM (workouts, rest timer, weights, body weight, reaction drill; localStorage only) ================= */
 const GYM=(function(){
@@ -3612,7 +3620,7 @@ return{render,add,get T(){return T}};
 
 
 /* ================= START ================= */
-(function(){const alias={today:0,plannerS:0,todoS:0,todo:0,calS:0,cal:0,calendar:0,schedule:0,restS:0,now:0,money:0,finS:0,tasks:1,tasksS:1,taskS:1,task:1,tasklist:1,faith:2,fastS:2,quranS:2,dhikrS:2,verseS:2,namesS:2,scholarS:2,watchS:2,career:3,bondS:3,jobsS:3,world:4,worldS:4,newsS:4,race:5,redline:5,racing:5,drive:5,car:5,reef:5,reefjam:5,traffic:5,bikini:5,ship:5,shipS:5,frigate:5,game:5,garage:6,showroom:6,gym:7,gymS:7,workout:7,fitness:7,ippt:7},i=alias[location.hash.slice(1)]??0;
+(function(){const alias={today:0,plannerS:0,todoS:0,todo:0,calS:0,cal:0,calendar:0,schedule:0,restS:0,now:0,money:0,finS:0,tasks:1,tasksS:1,taskS:1,task:1,tasklist:1,faith:2,fastS:2,quranS:2,dhikrS:2,verseS:2,namesS:2,scholarS:2,watchS:2,career:3,bondS:3,jobsS:3,world:4,worldS:4,newsS:4,race:5,redline:5,racing:5,drive:5,car:5,reef:5,reefjam:5,traffic:5,bikini:5,ship:5,shipS:5,frigate:5,game:5,garage:6,showroom:6,flights:7,flight:7,planes:7,plane:7,gym:8,gymS:8,workout:8,fitness:8,ippt:8},i=alias[location.hash.slice(1)]??0;
  cur=-1;requestAnimationFrame(()=>{go(i,true);requestAnimationFrame(()=>revealTab(i))})})();
 tick();setInterval(tick,1000);
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
