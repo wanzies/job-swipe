@@ -1,0 +1,15 @@
+Redline 3D assets
+
+camaro_zl1.glb
+  This work is based on "2017 Chevrolet Camaro ZL1"
+  (https://sketchfab.com/3d-models/2017-chevrolet-camaro-zl1-c57c5b0ff3e347c5aa40795a23e22187)
+  by Ddiaz Design (https://sketchfab.com/ddiaz-design),
+  licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+  Changes: engine bay removed, interior/body simplified, geometry quantised, textures resized
+  and converted to WebP, wheels re-pivoted for animation; paint, stripes and lamp glow are applied in-engine.
+  Chevrolet, Camaro and ZL1 are trademarks of General Motors; used here only to depict the car.
+
+peds.glb
+  Characters by Quaternius (https://quaternius.com), CC0 1.0, downloaded from poly.pizza:
+  Business Man, Casual Character, Hoodie Character, Worker, Animated Woman (x2), Beach Character.
+  Merged into one file, Walk/Idle clips kept, materials baked to vertex colours.
