@@ -419,8 +419,13 @@ export function create(opt){
   if(Math.abs(P.x)>1&&Math.sign(P.x)!==sideT)sideT=Math.sign(P.x);/* camera sits on the road-centre side of the car; flips only once the car has changed lanes */
   sideV+=(sideT-sideV)*(snap?1:Math.min(1,dt*3.2));fk+=((P.bT>0&&!RM?9:0)-fk)*Math.min(1,dt*3);
   desired(CAMM,dt);let px=dP.x,py=dP.y,pz=dP.z,lx=dL.x,ly=dL.y,lz=dL.z,fv=dFov,nr=dNear;
-  if(camTr<1){camTr=Math.min(1,camTr+dt/.6);const k=eio(camTr);fP.copy(camFrom.p);PL.g.localToWorld(fP);fL.copy(camFrom.l);PL.g.localToWorld(fL);
-   px=lerp(fP.x,px,k);py=lerp(fP.y,py,k);pz=lerp(fP.z,pz,k);lx=lerp(fL.x,lx,k);ly=lerp(fL.y,ly,k);lz=lerp(fL.z,lz,k);fv=lerp(camFrom.fov,fv,k);nr=camTr<1?Math.min(nr,.1):nr;if(CAMM==="chase")nr=camTr<1?.1:.3}
+  if(camTr<1){camTr=Math.min(1,camTr+dt/.6);const k=eio(camTr);
+   /* position blends along an arc around the car (cylindrical, car-local) so the lens never cuts through the bodywork */
+   const f0=camFrom.p;fP.set(px,py,pz);PL.g.worldToLocal(fP);const r0=Math.hypot(f0.x,f0.z),t0=Math.atan2(f0.x,f0.z),r1=Math.hypot(fP.x,fP.z),t1=Math.atan2(fP.x,fP.z);
+   let dl=angd(t1,t0);if(Math.abs(dl)>2.4){const sd=Math.abs(fP.x)>.3?Math.sign(fP.x):(f0.x>=0?1:-1),alt=dl-Math.sign(dl||1)*Math.PI*2;dl=Math.sin(t0+dl/2)*sd>0?dl:alt}
+   const th=t0+dl*k,yy=lerp(f0.y,fP.y,k);let rr0=lerp(r0,r1,k);if(yy<1.4){const w=Math.sin(Math.PI*k);rr0=Math.max(rr0,w*1.08/Math.hypot(Math.sin(th)/1.55,Math.cos(th)/3.0))}
+   fP.set(rr0*Math.sin(th),yy,rr0*Math.cos(th));PL.g.localToWorld(fP);fL.copy(camFrom.l);PL.g.localToWorld(fL);
+   px=fP.x;py=fP.y;pz=fP.z;lx=lerp(fL.x,lx,k);ly=lerp(fL.y,ly,k);lz=lerp(fL.z,lz,k);fv=lerp(camFrom.fov,fv,k);nr=camTr<1?Math.min(nr,.1):nr;if(CAMM==="chase")nr=camTr<1?.1:.3}
   cam.position.set(px,Math.max(.26,py),pz);lkCur.set(lx,ly,lz);cam.lookAt(lkCur);
   if(Math.abs(cam.fov-fv)>.05||cam.near!==nr){cam.fov=fv;cam.near=nr;cam.updateProjectionMatrix()}
   /* traffic that would overlap the lens is hidden for that moment, so the camera never sits inside another car */
@@ -462,7 +467,7 @@ export function create(opt){
   update(dt);place();recenter();fx(dt);pedsTick(dt);camera(dt);hudTick(dt);idleTick();ren.render(scene,cam)}
  /* initial world */
  chunksTick(P.d,true);for(let i=0;i<nWant;i++)spawn(P.d+40,P.d+(mobile?300:380));place();envTick(0,true);pedsTick(0);camera(0,true);
- return{frame,resize,boost:()=>{P.meter=1},
+ syncCine();return{frame,resize,wake:wakeUI,boost:()=>{P.meter=1},cams:()=>CAMLIST.map(c=>c[0]),setCam:m=>{setCam(m);return CAMM},camInfo:()=>({m:CAMM,p:cam.position.toArray().map(v=>+v.toFixed(2)),car:PL.g.position.toArray().map(v=>+v.toFixed(2)),x:+P.x.toFixed(2),sideV:+sideV.toFixed(2),sideT,d:+P.d.toFixed(0),hid:cars.filter(c=>c.m.g.visible===false).length}),
   state:()=>({d:P.d,x:P.x,v:P.v,mph:Math.round(P.v*2.237),drift:P.drift,slip:P.slip,bT:P.bT,meter:P.meter,score:P.score,nm:P.nm,cars:cars.length,chunks:chunks.size,pr,AHEAD,k:pt(Math.floor(P.d/SEG)).k,cov:P.cov,calls:ren.info.render.calls,tris:ren.info.render.triangles,
    env:{el:+E.el.toFixed(1),day:+E.day.toFixed(2),night:+E.night.toFixed(2),cloud:+E.cloud.toFixed(2),rain:+E.rain.toFixed(2),wet:+E.wet.toFixed(2),code:E.code,live:WX.ok,ovr:OVR,label:wxLabel()},peds:pedActive,waiting:peds.filter(p=>p.mode==="wait"&&p.i<pedActive).length}),
   env:o=>{OVR={};if(o&&o.hour!=null)OVR.hour=+o.hour;if(o&&o.wx&&SIMW[o.wx])OVR.wx=o.wx;envTick(0,true);pedsTick(0);wxT=0;return wxLabel()},cam:m=>{setCam(m||"chase",true);syncCine();camera(0,true);return CAMM},
