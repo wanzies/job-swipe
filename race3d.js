@@ -145,6 +145,7 @@ function mkTraffic(type,color,TX,shared){const g=new T.Group(),mat=new T.MeshSta
  const wr=type==="truck"?.5:.36,wz=type==="truck"?[2.6,-1.6,-2.9]:[L/2-1,-(L/2-1)];wz.forEach(z=>[-1,1].forEach(sd=>{const w=new T.Mesh(shared["wh"+wr]||(shared["wh"+wr]=new T.CylinderGeometry(wr,wr,.3,14)),shared.tire);w.rotation.z=Math.PI/2;w.position.set(sd*(W/2-.12),wr,z);g.add(w)}));
  g.add(shadowMesh(TX.shadow,W+.9,L+1.2));return{g,L,W}}
 /* ---------------- main ---------------- */
+const CAMLIST=[["chase","Chase"],["front","Front ¾"],["hood","Hood"],["side","Side"],["drone","Drone"],["wheel","Low wheel"]],SESS={cam:"chase"};/* chosen angle lives only in memory for this page session */
 export function create(opt){
  const wrap=opt.wrap,RM=!!opt.RM,mobile=Math.min(innerWidth,innerHeight)<700||/iPhone|iPad|Android/.test(navigator.userAgent);
  const cv=document.createElement("canvas");cv.className="rc3-cv";cv.setAttribute("role","img");cv.setAttribute("aria-label","3D street race seen from behind a dark sports coupe with white racing stripes, driving itself through Singapore-time day or night and live weather, past traffic and pedestrians. Tap to boost.");
@@ -381,34 +382,89 @@ export function create(opt){
   const bo=P.bT>0&&!RM,op=streaks.material.opacity+((bo?.55:0)-streaks.material.opacity)*Math.min(1,dt*6);streaks.material.opacity=op;
   if(op>.01){for(let i=0;i<STN;i++){const q=st[i];q.z+=dt*60;if(q.z>-.5){q.z=-rr(10,16);q.a=R()*Math.PI*2;q.r=rr(.9,2.4)}const x=Math.cos(q.a)*q.r,y=Math.sin(q.a)*q.r*.65,o=i*6;stP[o]=x;stP[o+1]=y;stP[o+2]=q.z;stP[o+3]=x*1.04;stP[o+4]=y*1.04;stP[o+5]=q.z-2.2}stG.attributes.position.needsUpdate=true}
   const cov=pt(Math.floor((P.d+2)/SEG)).cov?1:0;P.cov+=(cov-P.cov)*Math.min(1,dt*3);envTick(dt)}
- let CAMM="chase";const camOff={rear3q:[2.7,1.25,-4.9],front3q:[3.1,1.15,4.6],side:[4.9,1.4,.25],low:[1.6,.55,-4.2]};
- function camera(dt,snap){if(CAMM!=="chase"){at(P.d,P.x,tmp2);const h=tmp2.h-P.slip,cs=Math.cos(h),sn=Math.sin(h);
-   if(CAMM==="ped"){const pd=peds.filter(p=>p.i<pedActive&&p.d>P.d+6&&p.d<P.d+60).sort((a,b)=>a.d-b.d)[0]||peds[0];at(pd.d-5.5,pd.x*.62,tmp2);cam.position.set(tmp2.x,1.75,tmp2.z);at(pd.d+1,pd.x,tmp2);cam.lookAt(tmp2.x,1.05,tmp2.z)}
-   else{const o=camOff[CAMM]||camOff.rear3q,cx=PL.g.position.x,cz=PL.g.position.z,f=W_<H_?Math.min(2.3,1.15*H_/W_):1;cam.position.set(cx+o[0]*cs*f+o[2]*sn*f,o[1]*(f>1?1.25:1),cz-o[0]*sn*f+o[2]*cs*f);cam.lookAt(cx,.62,cz)}
-   if(cam.fov!==40){cam.fov=40;cam.updateProjectionMatrix()}P.fov=40;sky.position.copy(cam.position);ring.position.set(cam.position.x,40,cam.position.z);return}
+ /* ---------- camera presets: chase (default), front 3/4 close-up, hood, side, drone, low rear wheel ---------- */
+ let CAMM=SESS.cam,camTr=1,camNear=.3,fk=0,hc=0,hcInit=false,sideT=1,sideV=1;const camFrom={p:new T.Vector3(),l:new T.Vector3(),fov:60},lkCur=new T.Vector3(),chP=new T.Vector3(),dP=new T.Vector3(),dL=new T.Vector3(),fP=new T.Vector3(),fL=new T.Vector3();let dFov=60,dNear=.3,droneY=10,hidC=false;
+ const camOff={rear3q:[2.7,1.25,-4.9],front3q:[3.1,1.15,4.6],side:[4.9,1.4,.25],low:[1.6,.55,-4.2]};
+ const angd=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+ const covAt=d=>pt(Math.floor(d/SEG)).cov;
+ function setCam(m,instant){if(!CAMLIST.some(c=>c[0]===m)&&!camOff[m]&&m!=="ped")m="chase";if(m===CAMM)return;
+  PL.g.updateMatrixWorld(true);camFrom.p.copy(cam.position);PL.g.worldToLocal(camFrom.p);camFrom.l.copy(lkCur);PL.g.worldToLocal(camFrom.l);camFrom.fov=cam.fov;
+  CAMM=m;SESS.cam=m;camTr=instant?1:0;syncCine()}
+ function desired(mode,dt){/* fills dP (position), dL (look-at), dFov, dNear for a preset; world space, tracks the car (not the lane) */
+  const cx=PL.g.position.x,cz=PL.g.position.z,cs=Math.cos(hc),sn=Math.sin(hc),por=W_<H_,pf=por?Math.min(1.85,1.12*H_/W_):1,sv=sideV,sw=1-Math.abs(sv),S=(lx,ly,lz,o)=>o.set(cx+lx*cs+lz*sn,ly,cz-lx*sn+lz*cs);
+  dNear=.1;dFov=60;
+  if(mode==="chase"){dP.copy(chP);dL.copy(cl0);dFov=P.fov;dNear=.3;return}
+  if(mode==="front"){const az=RM?0:Math.sin(P.t*.35)*.1,r=1+sw*.5,lx0=2.55*sv*r,lz0=4.5,c=Math.cos(az),s2=Math.sin(az),tx=-.05*sv,tz=1.1,ox=lx0-tx,oz=lz0-tz;
+   const k=por?1.25:1;S(tx+(ox*c+oz*s2)*k,.62+(por?.35:0),tz+(-ox*s2+oz*c)*k,dP);S(tx,.52,tz,dL);dFov=por?66:46;return}
+  if(mode==="hood"){S(0,1.08,1.5,dP);S(0,.95,30,dL);dFov=(por?78:68)+fk;return}
+  if(mode==="side"){S(5.9*sv*(1+sw*.4)*(por?1.2:1),1.25+(por?.25:0),.7+sw*3,dP);S(0,.6,.0,dL);dFov=por?72:44;return}
+  if(mode==="drone"){let cv=false;for(let k=-1;k<=8;k++)if(covAt(P.d-12+k*4)){cv=true;break}
+   const ty=cv?5.6:10.2;droneY+=(ty-droneY)*Math.min(1,dt*(ty<droneY?7:2.5));S(1.4*sv,droneY,-12.5-(por?3:0),dP);S(0,.5,3.2,dL);dFov=por?66:54;dNear=.3;return}
+  if(mode==="wheel"){S(1.5*sv*(1+sw*.4),.45,-3.1-sw*1.6,dP);S(-.35*sv,.8,9,dL);dFov=(por?80:66)+fk;return}
+  /* legacy debug presets */
+  const h=hc,o=camOff[mode]||camOff.rear3q,f=por?Math.min(2.3,1.15*H_/W_):1,c2=Math.cos(h),s3=Math.sin(h);
+  if(mode==="ped"){const pd=peds.filter(p=>p.i<pedActive&&p.d>P.d+6&&p.d<P.d+60).sort((a,b)=>a.d-b.d)[0]||peds[0];at(pd.d-5.5,pd.x*.62,tmp2);dP.set(tmp2.x,1.75,tmp2.z);at(pd.d+1,pd.x,tmp2);dL.set(tmp2.x,1.05,tmp2.z)}
+  else{dP.set(cx+o[0]*c2*f+o[2]*s3*f,o[1]*(f>1?1.25:1),cz-o[0]*s3*f+o[2]*c2*f);dL.set(cx,.62,cz)}dFov=40;dNear=.3}
+ function camera(dt,snap){
+  /* chase state: same smoothing as always, kept separate from the live camera so other presets can blend to/from it */
   const back=W_<H_?6.6:6.3,up=W_<H_?2.5:2.0;at(P.d-back,P.x*.8,tmp2);const tx=tmp2.x,tz=tmp2.z;at(P.d+9,P.x*.85,tmp2);
   cpos.set(tx,up+(RM?0:Math.sin(P.t*40)*.02*(P.bT>0?1:0)),tz);clook.set(tmp2.x,W_<H_?1.15:1.05,tmp2.z);
-  if(snap||!camInit.v){cam.position.copy(cpos);cl0.copy(clook);camInit.v=true}else{const f=Math.min(1,dt*7);cam.position.lerp(cpos,f);cl0.lerp(clook,Math.min(1,dt*9))}cam.lookAt(cl0);
-  const base=W_<H_?70:52;P.fov+=((base+(P.bT>0&&!RM?11:0)+P.v*.04)-P.fov)*Math.min(1,dt*3);if(Math.abs(cam.fov-P.fov)>.05){cam.fov=P.fov;cam.updateProjectionMatrix()}
+  if(snap||!camInit.v){chP.copy(cpos);cl0.copy(clook);camInit.v=true}else{const f=Math.min(1,dt*7);chP.lerp(cpos,f);cl0.lerp(clook,Math.min(1,dt*9))}
+  const base=W_<H_?70:52;P.fov+=((base+(P.bT>0&&!RM?11:0)+P.v*.04)-P.fov)*Math.min(1,dt*3);
+  if(CAMM==="chase"&&camTr>=1){cam.position.copy(chP);lkCur.copy(cl0);cam.lookAt(cl0);if(Math.abs(cam.fov-P.fov)>.05||cam.near!==.3){cam.fov=P.fov;cam.near=.3;cam.updateProjectionMatrix()}
+   if(hidC){for(const c of cars)c.m.g.visible=true;hidC=false}
+   sky.position.copy(cam.position);ring.position.set(cam.position.x,40,cam.position.z);return}
+  /* other presets: follow the car's (lightly smoothed) heading and position */
+  PL.g.updateMatrixWorld(true);const carH=PL.g.rotation.y;if(!hcInit||snap){hc=carH;hcInit=true;sideV=sideT}else hc+=angd(carH,hc)*Math.min(1,dt*(CAMM==="hood"?14:6));
+  if(Math.abs(P.x)>1&&Math.sign(P.x)!==sideT)sideT=Math.sign(P.x);/* camera sits on the road-centre side of the car; flips only once the car has changed lanes */
+  sideV+=(sideT-sideV)*(snap?1:Math.min(1,dt*3.2));fk+=((P.bT>0&&!RM?9:0)-fk)*Math.min(1,dt*3);
+  desired(CAMM,dt);let px=dP.x,py=dP.y,pz=dP.z,lx=dL.x,ly=dL.y,lz=dL.z,fv=dFov,nr=dNear;
+  if(camTr<1){camTr=Math.min(1,camTr+dt/.6);const k=eio(camTr);fP.copy(camFrom.p);PL.g.localToWorld(fP);fL.copy(camFrom.l);PL.g.localToWorld(fL);
+   px=lerp(fP.x,px,k);py=lerp(fP.y,py,k);pz=lerp(fP.z,pz,k);lx=lerp(fL.x,lx,k);ly=lerp(fL.y,ly,k);lz=lerp(fL.z,lz,k);fv=lerp(camFrom.fov,fv,k);nr=camTr<1?Math.min(nr,.1):nr;if(CAMM==="chase")nr=camTr<1?.1:.3}
+  cam.position.set(px,Math.max(.26,py),pz);lkCur.set(lx,ly,lz);cam.lookAt(lkCur);
+  if(Math.abs(cam.fov-fv)>.05||cam.near!==nr){cam.fov=fv;cam.near=nr;cam.updateProjectionMatrix()}
+  /* traffic that would overlap the lens is hidden for that moment, so the camera never sits inside another car */
+  hidC=true;for(const c of cars){const g=c.m.g,r=c.m.L/2+1.7;g.visible=!(py<3&&Math.hypot(g.position.x-px,g.position.z-pz)<r)}
   sky.position.copy(cam.position);ring.position.set(cam.position.x,40,cam.position.z)}
  function recenter(){const px=PL.g.position.x,pz=PL.g.position.z;if(Math.hypot(px,pz)<1500)return;OX+=px;OZ+=pz;chunks.forEach(g=>g.position.set(g.userData.ox-OX,0,g.userData.oz-OZ));
-  for(let i=0;i<skP.length;i+=3){skP[i]-=px;skP[i+2]-=pz}skG.attributes.position.needsUpdate=true;skLast.forEach(l=>{if(l){l[0]-=px;l[1]-=pz}});smk.forEach(s=>{s.s.position.x-=px;s.s.position.z-=pz});cam.position.x-=px;cam.position.z-=pz;cl0.x-=px;cl0.z-=pz}
+  for(let i=0;i<skP.length;i+=3){skP[i]-=px;skP[i+2]-=pz}skG.attributes.position.needsUpdate=true;skLast.forEach(l=>{if(l){l[0]-=px;l[1]-=pz}});smk.forEach(s=>{s.s.position.x-=px;s.s.position.z-=pz});cam.position.x-=px;cam.position.z-=pz;cl0.x-=px;cl0.z-=pz;chP.x-=px;chP.z-=pz;lkCur.x-=px;lkCur.z-=pz;PL.g.position.x-=px;PL.g.position.z-=pz;for(const c of cars){c.m.g.position.x-=px;c.m.g.position.z-=pz}}
  function hudTick(dt){setT("nm",String(P.nm));setT("sc",fmt(P.score));const tm=Math.floor(P.t);setT("tm",Math.floor(tm/60)+":"+String(tm%60).padStart(2,"0"));setT("mph",String(Math.round(P.v*2.237)));wxT-=dt;if(wxT<=0){wxT=1;setT("wx",wxLabel())}
   H.dr.classList.toggle("on",P.drift>.5);H.ms.classList.toggle("on",msT>0);H.bf.style.transform=`scaleX(${P.meter.toFixed(3)})`;H.bo.classList.toggle("on",P.bT>0);H.bo.classList.toggle("full",P.meter>=1);setT("bl",P.bT>0?"BOOSTING":P.meter>=1?"BOOST READY":"BOOST");
   if(popT>0){popT-=dt;if(popT<=0)H.pop.classList.remove("on")}H.hint.style.opacity=hintT>0?Math.min(1,hintT/1.5)*.9:0;
   const np=opt.np;hud.style.setProperty("--np",(np?np.offsetHeight:0)+"px")}
+ /* ---------- camera control + cinematic mode (any angle but Chase fades the whole HUD, now-playing card, tab bar and header) ---------- */
+ const kLb=document.createElement("div");kLb.className="r3-lb";kLb.setAttribute("aria-hidden","true");kLb.innerHTML="<i></i><i></i>";wrap.appendChild(kLb);
+ const kCtl=document.createElement("div");kCtl.className="r3-cam";
+ kCtl.innerHTML=`<button type="button" class="r3-cb" aria-haspopup="true" aria-expanded="false" aria-label="Camera angle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.2-2h5.6L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><em></em></button><div class="r3-cm" role="group" aria-label="Camera angles">${CAMLIST.map((c,i)=>`<button type="button" data-c="${c[0]}" aria-pressed="false"><kbd>${i+1}</kbd>${c[1]}</button>`).join("")}</div>`;
+ wrap.appendChild(kCtl);const kB=kCtl.querySelector(".r3-cb"),kBadge=kB.querySelector("em"),kBtns=[...kCtl.querySelectorAll(".r3-cm button")];
+ let lastAct=performance.now(),kOpen=false,kIdle=false;
+ const isCineM=()=>CAMM!=="chase";
+ function setMenu(o){kOpen=!!o;kCtl.classList.toggle("open",kOpen);kB.setAttribute("aria-expanded",String(kOpen))}
+ function syncCine(){const c=isCineM();wrap.classList.toggle("cine",c);document.body.classList.toggle("r-cine",c);kBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===CAMM)));
+  const i=CAMLIST.findIndex(x=>x[0]===CAMM);kBadge.textContent=i>0?String(i+1):"";kB.setAttribute("aria-label","Camera angle: "+(i>=0?CAMLIST[i][1]:CAMM));wakeUI();if(!c)setMenu(false)}
+ function wakeUI(){lastAct=performance.now();if(kIdle){kIdle=false;kCtl.classList.remove("ghost");document.body.classList.remove("r-cine-idle")}}
+ function idleTick(){const id=isCineM()&&!kOpen&&performance.now()-lastAct>2500;if(id!==kIdle){kIdle=id;kCtl.classList.toggle("ghost",id);document.body.classList.toggle("r-cine-idle",id)}if(kOpen&&isCineM()&&performance.now()-lastAct>4500)setMenu(false)}
+ function pickCam(id){setCam(id);setMenu(false)}
+ function cycleCam(d){const i=CAMLIST.findIndex(x=>x[0]===CAMM);pickCam(CAMLIST[(Math.max(0,i)+d+CAMLIST.length)%CAMLIST.length][0])}
+ kB.addEventListener("click",()=>{wakeUI();setMenu(!kOpen)});
+ kBtns.forEach(b=>b.addEventListener("click",()=>{pickCam(b.dataset.c);kB.focus({preventScroll:true})}));
+ ["pointerdown","touchstart","touchmove","touchend","click","wheel"].forEach(ev=>kCtl.addEventListener(ev,e=>{e.stopPropagation();wakeUI()},{passive:true}));/* keeps the tab pager and the tap-to-boost from reacting to the control */
+ ["pointerdown","pointermove","touchstart"].forEach(ev=>wrap.addEventListener(ev,e=>{wakeUI();if(ev==="pointerdown"&&kOpen&&!kCtl.contains(e.target))setMenu(false)},{passive:true}));
+ function onCamKey(e){if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable]"))return;if(!wrap.closest("#race.act")||document.querySelector(".ov.on,.shm.on,.cbt.on"))return;
+  const k=e.key;if(k==="c"||k==="C"){e.preventDefault();cycleCam(e.shiftKey?-1:1)}else if(k.length===1&&k>="1"&&k<="6"){e.preventDefault();pickCam(CAMLIST[+k-1][0])}else return;wakeUI()}
+ document.addEventListener("keydown",onCamKey);
  let W_=1,H_=1;
- function resize(w,h){W_=w;H_=h;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();hud.classList.toggle("narrow",w<620)}
+ function resize(w,h){W_=w;H_=h;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();hud.classList.toggle("narrow",w<620);wrap.classList.toggle("r3n",w<620)}
  function frame(dt){if(dt>1/40){slowT+=dt;fastT=0}else{fastT+=dt;slowT=Math.max(0,slowT-dt*.5)}
   if(slowT>1.5&&pr>.6){pr=Math.max(.6,pr*.82);ren.setPixelRatio(pr);ren.setSize(W_,H_,false);slowT=0;if(pr<.9&&AHEAD>2)AHEAD--}
   if(fastT>6&&pr<prMax){pr=Math.min(prMax,pr*1.1);ren.setPixelRatio(pr);ren.setSize(W_,H_,false);fastT=0}
   if(!OVR.wx&&performance.now()-WX.t>6e5)fetchWx();
-  update(dt);place();recenter();fx(dt);pedsTick(dt);camera(dt);hudTick(dt);ren.render(scene,cam)}
+  update(dt);place();recenter();fx(dt);pedsTick(dt);camera(dt);hudTick(dt);idleTick();ren.render(scene,cam)}
  /* initial world */
  chunksTick(P.d,true);for(let i=0;i<nWant;i++)spawn(P.d+40,P.d+(mobile?300:380));place();envTick(0,true);pedsTick(0);camera(0,true);
  return{frame,resize,boost:()=>{P.meter=1},
   state:()=>({d:P.d,x:P.x,v:P.v,mph:Math.round(P.v*2.237),drift:P.drift,slip:P.slip,bT:P.bT,meter:P.meter,score:P.score,nm:P.nm,cars:cars.length,chunks:chunks.size,pr,AHEAD,k:pt(Math.floor(P.d/SEG)).k,cov:P.cov,calls:ren.info.render.calls,tris:ren.info.render.triangles,
    env:{el:+E.el.toFixed(1),day:+E.day.toFixed(2),night:+E.night.toFixed(2),cloud:+E.cloud.toFixed(2),rain:+E.rain.toFixed(2),wet:+E.wet.toFixed(2),code:E.code,live:WX.ok,ovr:OVR,label:wxLabel()},peds:pedActive,waiting:peds.filter(p=>p.mode==="wait"&&p.i<pedActive).length}),
-  env:o=>{OVR={};if(o&&o.hour!=null)OVR.hour=+o.hour;if(o&&o.wx&&SIMW[o.wx])OVR.wx=o.wx;envTick(0,true);pedsTick(0);wxT=0;return wxLabel()},cam:m=>{CAMM=m||"chase";camera(0,true);return CAMM},
+  env:o=>{OVR={};if(o&&o.hour!=null)OVR.hour=+o.hour;if(o&&o.wx&&SIMW[o.wx])OVR.wx=o.wx;envTick(0,true);pedsTick(0);wxT=0;return wxLabel()},cam:m=>{setCam(m||"chase",true);syncCine();camera(0,true);return CAMM},
   seek:fn=>{let ok=false;for(let i=0;i<3000;i++){update(1/60);place();fx(1/60);recenter();pedsTick(1/60);if(fn(P,pt(Math.floor(P.d/SEG)))){ok=true;break}}chunksTick(P.d,true);camera(1/60,true);return ok},
-  destroy:()=>{try{ren.dispose()}catch(e){}cv.remove();hud.remove()}}}
+  destroy:()=>{try{ren.dispose()}catch(e){}document.removeEventListener("keydown",onCamKey);document.body.classList.remove("r-cine","r-cine-idle");cv.remove();hud.remove();kCtl.remove();kLb.remove();wrap.classList.remove("cine")}}}

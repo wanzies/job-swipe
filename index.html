@@ -193,6 +193,29 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 .r3-hud.narrow .r3-pop em{font-size:17px}.r3-hud.narrow .r3-pop strong{font-size:30px}.r3-hud.narrow .r3-pop b{font-size:21px}
 .r3-hud.narrow .r3-bl{left:10px;bottom:calc(var(--np) + 18px)}.r3-hud.narrow .r3-tag{font-size:15px}.r3-hud.narrow .r3-boost{width:min(150px,40vw);height:14px}.r3-hud.narrow .r3-boost span{font-size:10px}
 .r3-hud.narrow .r3-spd{right:10px;bottom:calc(var(--np) + 18px);padding:0 12px 1px}.r3-hud.narrow .r3-spd span{font-size:15px}.r3-hud.narrow .r3-spd b{font-size:38px}
+/* redline camera control, cinematic mode (any angle but Chase fades every overlay; the control ghosts after 2.5s idle) */
+.r3-hud,.rc-np{transition:opacity .5s ease}
+.rc-wrap.cine .r3-hud,.rc-wrap.cine .rc-np{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.r3-lb i{position:absolute;left:0;right:0;height:0;background:#000;pointer-events:none;transition:height .5s ease;z-index:1}.r3-lb i:first-child{top:0}.r3-lb i:last-child{bottom:0}
+.rc-wrap.cine .r3-lb i{height:clamp(10px,4.5%,40px)}
+.r3-cam{position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right,0px));top:86px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:Inter,system-ui,sans-serif;transition:opacity .5s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.rc-wrap.r3n .r3-cam{top:66px;right:8px}
+.r3-cam.ghost{opacity:.2}
+.r3-cb{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(10,12,24,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.r3-cb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.r3-cb em{position:absolute;right:-3px;top:-3px;min-width:17px;height:17px;border-radius:9px;background:#ff7a3d;color:#111;font:700 11px/17px "JetBrains Mono",ui-monospace,monospace;text-align:center;font-style:normal;padding:0 4px;box-sizing:border-box}
+.r3-cb em:empty{display:none}
+.r3-cam.open .r3-cb{background:#ff7a3d;color:#111;border-color:#ff7a3d}
+.r3-cb:focus-visible,.r3-cm button:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+.r3-cm{display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+.r3-cam.open .r3-cm{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease}
+.r3-cm button{min-height:44px;min-width:128px;display:flex;align-items:center;gap:10px;padding:0 14px 0 10px;border-radius:22px;border:1.5px solid rgba(255,255,255,.22);background:rgba(10,12,24,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#e9eefc;font:600 14px Inter,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.r3-cm kbd{font:600 11px "JetBrains Mono",ui-monospace,monospace;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#c9d3ee}
+.r3-cm button[aria-pressed=true]{background:rgba(255,122,61,.92);border-color:#ff7a3d;color:#111}.r3-cm button[aria-pressed=true] kbd{background:rgba(0,0,0,.2);color:#111}
+@media (hover:none){.r3-cm kbd{display:none}.r3-cm button{padding-left:16px}}
+body[data-tab=race] #hd,body[data-tab=race] #tabbar{transition:opacity .5s ease,background-color .35s,border-color .35s}
+body[data-tab=race].r-cine.r-cine-idle #hd,body[data-tab=race].r-cine.r-cine-idle #tabbar{opacity:.2}
+body[data-tab=race].r-cine.r-cine-idle #hd:hover,body[data-tab=race].r-cine.r-cine-idle #tabbar:hover,body[data-tab=race].r-cine.r-cine-idle #tabbar:focus-within,body[data-tab=race].r-cine.r-cine-idle #hd:focus-within{opacity:1}
 /* gym (workouts, rest timer, weights, body weight, reaction drill) */
 #gym{--gfig:#dfe2ea}
 .gy-seg{display:flex;gap:3px;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:3px}
@@ -1933,7 +1956,7 @@ function npTick(dt){NP.el+=dt;if(NP.el>=NP.dur)nextTrack();else{const s=Math.flo
 /* 3D upgrade: race3d.js (Three.js r170, self-hosted in vendor/) replaces this 2D canvas when WebGL works; the 2D scene stays as the fallback */
 function glOK(){try{const c=document.createElement("canvas");return!!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){return false}}
 function lost3d(){if(G3){try{G3.destroy()}catch(e){}G3=null}if(cv)cv.style.display="";W=0;if(on)size()}
-function load3d(){if(try3)return;try3=true;if(!glOK())return;import("./race3d.js?v=44").then(m=>{if(G3)return;const g=m.create({wrap:$("rcWrap"),RM,np:npEl,onLost:lost3d});if(!g)return;G3=g;cv.style.display="none";W=0;if(on)size()}).catch(e=>{console.warn("redline 3D off:",e&&e.message)})}
+function load3d(){if(try3)return;try3=true;if(!glOK())return;import("./race3d.js?v=45").then(m=>{if(G3)return;const g=m.create({wrap:$("rcWrap"),RM,np:npEl,onLost:lost3d});if(!g)return;G3=g;cv.style.display="none";W=0;if(on)size()}).catch(e=>{console.warn("redline 3D off:",e&&e.message)})}
 function frame(ts){raf=0;if(!on||document.visibilityState!=="visible")return;raf=requestAnimationFrame(frame);const dt=lastT?Math.min(.05,(ts-lastT)/1000):1/60;lastT=ts;
  if(G3){npTick(dt);try{G3.frame(dt)}catch(e){console.warn("redline 3D error:",e&&e.message,e&&e.stack);lost3d()}return}
  if(dt>1/38)slow++;else slow=Math.max(0,slow-1);if(slow>90){slow=0;if(DD>90)DD-=20;else if(DPR>1.25){DPR=1.25;W=0;size()}}
@@ -1948,7 +1971,7 @@ function build(){const el=$("race");el.innerHTML=`<div class="rc-wrap" id="rcWra
  cv=$("rcCv");cx=cv.getContext("2d");npEl=$("rcNp");cv.addEventListener("click",()=>{hintT=0;if(P.bT<=0&&P.meter>=.25){P.bT=3.6*P.meter;pop("BOOST","","#3ee6ff","b")}});
  build2();if(window.ResizeObserver)new ResizeObserver(()=>{if(on)size()}).observe($("rcWrap"));else addEventListener("resize",()=>{if(on)size()});
  if(document.fonts&&document.fonts.load)document.fonts.load('700 20px "Barlow Condensed"').then(()=>{signSp=mkSigns()}).catch(()=>{});nextTrack();built=true}
-function enter(){if(!built)build();on=true;$("race").classList.add("act");size();load3d();lastT=0;if(!raf&&document.visibilityState==="visible")raf=requestAnimationFrame(frame)}
+function enter(){if(!built)build();on=true;if(G3&&G3.wake)G3.wake();$("race").classList.add("act");size();load3d();lastT=0;if(!raf&&document.visibilityState==="visible")raf=requestAnimationFrame(frame)}
 function leave(){if(!on)return;on=false;$("race").classList.remove("act");if(raf){cancelAnimationFrame(raf);raf=0}}
 document.addEventListener("visibilitychange",()=>{if(!on)return;if(document.visibilityState==="visible"){lastT=0;if(!raf)raf=requestAnimationFrame(frame)}else if(raf){cancelAnimationFrame(raf);raf=0}});
 return{active:a=>a?enter():leave(),_dbg:{mode:()=>G3?"3d":"2d",g3:()=>G3&&G3.state(),g3seek:fn=>G3&&G3.seek(fn),g3boost:()=>G3&&G3.boost(),g3env:o=>G3&&G3.env(o),g3cam:m=>G3&&G3.cam(m),state:()=>({z:P.z,x:P.x,v:P.v,drift:P.drift,yaw:P.yaw,bT:P.bT,meter:P.meter,score:P.score,cars:cars.length,segs:segs.length,DD,DPR,W,H,raf:!!raf,on,track:TRACKS[NP.i],curve:(segAt(P.z+PZ)||{}).c}),boost:()=>{P.meter=1},
