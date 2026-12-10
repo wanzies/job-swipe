@@ -65,7 +65,10 @@ export function create(wrap,api){
   for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const fx=(x+i/N)/n,fy=(y+j/N)/n,k=j*(N+1)+i;enu(latOf(fy),fx*360-180,o);pos[k*3]=o[0];pos[k*3+1]=0;pos[k*3+2]=o[1];uv[k*2]=i/N;uv[k*2+1]=1-j/N}
   if(g){g.attributes.position.needsUpdate=true;g.computeBoundingSphere();return g}
   const G=new T.BufferGeometry(),idx=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+1,c=a+N+1,d=c+1;idx.push(a,c,b,b,c,d)}G.setIndex(idx);G.setAttribute("position",new T.BufferAttribute(pos,3));G.setAttribute("uv",new T.BufferAttribute(uv,2));const nr=new Float32Array(pos.length);for(let i=1;i<nr.length;i+=3)nr[i]=1;G.setAttribute("normal",new T.BufferAttribute(nr,3));G.computeBoundingSphere();return G}
- function nightTex(z,x,y){const dz=Math.max(0,z-8),pz=z-dz,px=x>>dz,py=y>>dz,t=tl.load(TILE_NIGHT(pz,px,py));t.colorSpace=T.SRGBColorSpace;if(dz){const r=1/2**dz;t.repeat.set(r,r);t.offset.set((x-(px<<dz))*r,1-(y-(py<<dz)+1)*r)}return t}
+ const nImg=new Map(),il=new T.ImageLoader();il.setCrossOrigin("anonymous");
+ /* one request per Black Marble image (many fine tiles share a z8 parent); a failed image is retried once after 20 s, otherwise that tile just has no city lights */
+ function nightImg(u,cb,tries=1){let e=nImg.get(u);if(!e){e={img:null,cbs:[],fail:0};nImg.set(u,e);const go=()=>il.load(u,im=>{e.img=im;e.cbs.splice(0).forEach(f=>f(im))},undefined,()=>{if(tries-->0&&!dead)setTimeout(go,2e4);else e.fail=1});go()}if(e.img)cb(e.img);else if(!e.fail)e.cbs.push(cb)}
+ function nightTex(z,x,y){const dz=Math.max(0,z-8),pz=z-dz,px=x>>dz,py=y>>dz,t=new T.Texture();nightImg(TILE_NIGHT(pz,px,py),im=>{t.image=im;t.needsUpdate=true});t.colorSpace=T.SRGBColorSpace;if(dz){const r=1/2**dz;t.repeat.set(r,r);t.offset.set((x-(px<<dz))*r,1-(y-(py<<dz)+1)*r)}return t}
   function updTiles(lat,lon,agl){const want=new Set();LV.forEach((L,li)=>{if(li===2&&agl>6000)return;if(li===1&&agl>30000)return;const cs=Math.cos(lat*D2R);let z=Math.round(Math.log2(40075016*cs*1.2/(L.R)));z=cl(z,2,L.max);const n=2**z;
    const dLat=L.R/111320,dLon=Math.min(179,dLat/Math.max(.05,cs)),x0=Math.floor((lon-dLon+180)/360*n),x1=Math.floor((lon+dLon+180)/360*n),y0=Math.floor(mercY(Math.min(85,lat+dLat))*n),y1=Math.floor(mercY(Math.max(-85,lat-dLat))*n);
    for(let x=x0;x<=x1;x++)for(let y=Math.max(0,y0);y<=Math.min(n-1,y1);y++){const xx=((x%n)+n)%n,k=li+":"+z+"/"+xx+"/"+y;want.add(k);if(!tiles.has(k))addTile(k,li,z,xx,y)}});
@@ -288,7 +291,7 @@ export function create(wrap,api){
  function frame(t){if(dead)return;raf=requestAnimationFrame(frame);if(document.visibilityState!=="visible")return;step(t)}
  raf=requestAnimationFrame(frame);syncCine();
  return{wake(){if(!raf&&!dead)raf=requestAnimationFrame(frame)},
-  destroy(){dead=true;cancelAnimationFrame(raf);raf=0;ro.disconnect();document.removeEventListener("keydown",onKey);document.body.classList.remove("f-cine","f-cine-idle");
+  destroy(){dead=true;nImg.clear();cancelAnimationFrame(raf);raf=0;ro.disconnect();document.removeEventListener("keydown",onKey);document.body.classList.remove("f-cine","f-cine-idle");
    for(const[k,t]of[...tiles])dropTile(k,t);scene.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m){(Array.isArray(m)?m:[m]).forEach(m=>{for(const k in m){const v=m[k];if(v&&v.isTexture)v.dispose()}m.dispose()})}});
    try{envRT&&envRT.dispose();pmrem.dispose();comp&&comp.dispose&&comp.dispose();ren.dispose();ren.forceContextLoss()}catch(e){}cv.remove();ui.remove();backB.remove();kCtl.remove();kLb.remove();loadPill.remove();wrap.classList.remove("cine")},
   _dbg:{S,G,WX,cam:c=>c?setCam(c):CAM,tiles:()=>tiles.size,loadQ:()=>loadQ,ren}}}

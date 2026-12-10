@@ -140,11 +140,11 @@ export function mount(root,opt={}){const RM=!!opt.RM;let resumeHex=null,on=false
   const wrap=$("#flWrap",viewEl);["touchstart","touchmove","touchend","pointerdown","pointermove","pointerup","wheel"].forEach(ev=>wrap.addEventListener(ev,e=>e.stopPropagation(),{passive:ev!=="wheel"}));
   const api={get:()=>{const f=fx[hex];return f?predict(f,Date.now()):null},raw:()=>fx[hex],pick:p,track:()=>trk[hex]||[],stage,typeName,airline:airlineOf(p.cs,p.route),sunPos,geo,back:close,RM,sim:!!SIM,feedState:()=>({err:feedErr,last:lastFeed})};
   const want3d=Q.get("f3d")!=="0"&&glOK();
-  (want3d?import("./flights3d.js?v=48").then(m=>m.create(wrap,api)).catch(e=>{console.warn("flights 3D off:",e&&e.message);return null}):Promise.resolve(null)).then(g=>{if(!view||view.hex!==hex){g&&g.destroy();return}
+  (want3d?import("./flights3d.js?v=48d").then(m=>m.create(wrap,api)).catch(e=>{console.warn("flights 3D off:",e&&e.message);return null}):Promise.resolve(null)).then(g=>{if(!view||view.hex!==hex){g&&g.destroy();return}
    if(!g){g=fallback2d(wrap,api)}g3=g;const l=$("#flLoad",viewEl);l&&l.remove()});
   clearInterval(pollT);pollT=setInterval(poll,15e3);poll()}
  function close(){if(g3){g3.destroy();g3=null}view=null;viewEl.innerHTML="";viewEl.hidden=true;listEl.hidden=false;root.classList.remove("fl-watch");clearInterval(pollT);if(on){pollT=setInterval(poll,60e3);render();poll()}}
- function glOK(){try{const c=document.createElement("canvas");return!!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){return false}}
+ let glRes=null;function glOK(){if(glRes!==null)return glRes;try{const c=document.createElement("canvas"),g=window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl"));glRes=!!g;const x=g&&g.getExtension("WEBGL_lose_context");if(x)x.loseContext()}catch(e){glRes=false}return glRes}
  function onKey(e){if(e.key==="Escape"&&view&&!e.defaultPrevented)close()}
  return{enter(){if(on)return;on=true;root.classList.add("act");ensurePicks(false).then(()=>{if(on&&resumeHex&&!view&&st&&st.picks.some(p=>p.hex===resumeHex))open(resumeHex);resumeHex=null;if(!view&&st&&Date.now()-(st.at||0)<1e4)render();else poll()});clearInterval(pollT);pollT=setInterval(poll,view?15e3:60e3);tickT=setInterval(()=>{if(SIM){const now=Date.now(),dt=simT?(now-simT)/1e3:0;simT=now;for(const h in fx){simStep(fx[h],dt);fx[h].t=now;const tr=trk[h],l=tr[tr.length-1];if(!l||geo.dist(l[0],l[1],fx[h].lat,fx[h].lon)>200)tr.push([fx[h].lat,fx[h].lon,fx[h].alt||0])}}if(!view)render();if(st&&!SIM&&st.day!==sgtDay()&&!busy)ensurePicks(true)},1e3);
    if(g3&&g3.wake)g3.wake();document.addEventListener("keydown",onKey)},
