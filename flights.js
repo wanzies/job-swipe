@@ -140,7 +140,7 @@ export function mount(root,opt={}){const RM=!!opt.RM;let resumeHex=null,on=false
   const wrap=$("#flWrap",viewEl);["touchstart","touchmove","touchend","pointerdown","pointermove","pointerup","wheel"].forEach(ev=>wrap.addEventListener(ev,e=>e.stopPropagation(),{passive:ev!=="wheel"}));
   const api={get:()=>{const f=fx[hex];return f?predict(f,Date.now()):null},raw:()=>fx[hex],pick:p,track:()=>trk[hex]||[],stage,typeName,airline:airlineOf(p.cs,p.route),sunPos,geo,back:close,RM,sim:!!SIM,feedState:()=>({err:feedErr,last:lastFeed})};
   const want3d=Q.get("f3d")!=="0"&&glOK();
-  (want3d?import("./flights3d.js?v=48d").then(m=>m.create(wrap,api)).catch(e=>{console.warn("flights 3D off:",e&&e.message);return null}):Promise.resolve(null)).then(g=>{if(!view||view.hex!==hex){g&&g.destroy();return}
+  (want3d?import("./flights3d.js?v=48e").then(m=>m.create(wrap,api)).catch(e=>{console.warn("flights 3D off:",e&&e.message);return null}):Promise.resolve(null)).then(g=>{if(!view||view.hex!==hex){g&&g.destroy();return}
    if(!g){g=fallback2d(wrap,api)}g3=g;const l=$("#flLoad",viewEl);l&&l.remove()});
   clearInterval(pollT);pollT=setInterval(poll,15e3);poll()}
  function close(){if(g3){g3.destroy();g3=null}view=null;viewEl.innerHTML="";viewEl.hidden=true;listEl.hidden=false;root.classList.remove("fl-watch");clearInterval(pollT);if(on){pollT=setInterval(poll,60e3);render();poll()}}

@@ -112,8 +112,8 @@ export function create(wrap,api){
    const sc=pick.type&&LEN[pick.type]&&!mdl.exact?1:1;body.add(o);measure(o);if(!mdl.exact&&LEN[pick.type]){const s=LEN[pick.type]/G.len;o.scale.setScalar(s);measure(o)}buildGear();buildLights();loadPill.remove();G.ok=true},undefined,e=>{loadPill.textContent="Couldn't load the 3D aircraft";console.warn(e)})}).catch(e=>{loadPill.textContent="Couldn't load 3D add-ons"});
  let ADD=null,comp=null,bloom=null;
  function setupPost(){if(Q.get("fpost")!=="1"||!ADD)return;try{comp=new ADD.EffectComposer(ren);comp.addPass(new ADD.RenderPass(scene,cam));bloom=new ADD.UnrealBloomPass(new T.Vector2(256,256),.42,.5,.92);comp.addPass(bloom);comp.addPass(new ADD.OutputPass());size()}catch(e){comp=null}}
- function measure(o){o.updateMatrixWorld(true);const v=new T.Vector3();let nz=1e9,tz=-1e9,tx=0,ty=0,tzz=0,fy=-1e9,bel=1e9,top=-1e9,mx=-1e9,minx=1e9;
-  o.traverse(m=>{if(!m.isMesh)return;const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);if(v.z<nz)nz=v.z;if(v.z>tz)tz=v.z;if(v.x>tx){tx=v.x;ty=v.y;tzz=v.z}if(v.y>fy)fy=v.y;if(Math.abs(v.x)<1.2&&Math.abs(v.z)<10){if(v.y<bel)bel=v.y;if(v.y>top)top=v.y}}});
+ function measure(o){o.updateMatrixWorld(true);const v=new T.Vector3(),inv=new T.Matrix4().copy(o.parent.matrixWorld).invert(),mm=new T.Matrix4();let nz=1e9,tz=-1e9,tx=0,ty=0,tzz=0,fy=-1e9,bel=1e9,top=-1e9,mx=-1e9,minx=1e9;
+  o.traverse(m=>{if(!m.isMesh)return;mm.multiplyMatrices(inv,m.matrixWorld);const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(mm);if(v.z<nz)nz=v.z;if(v.z>tz)tz=v.z;if(v.x>tx){tx=v.x;ty=v.y;tzz=v.z}if(v.y>fy)fy=v.y;if(Math.abs(v.x)<1.2&&Math.abs(v.z)<10){if(v.y<bel)bel=v.y;if(v.y>top)top=v.y}}});
   G.noseZ=nz;G.tailZ=tz;G.len=tz-nz;G.tipX=tx;G.tipY=ty;G.tipZ=tzz;G.finY=fy;G.belly=bel<1e8?bel:-G.len*.05;G.top=top>-1e8?top:G.len*.05;G.span=tx*2}
  function buildGear(){gear.clear();const f=G.len/70;gearH=Math.max(1.5,G.len*.045);wheelR=Math.max(.36,G.len*.0095);const mt=new T.MeshStandardMaterial({color:0x9aa3ad,roughness:.45,metalness:.6}),mw=new T.MeshStandardMaterial({color:0x141414,roughness:.85});
   const leg=(x,z,nw,rows)=>{const g=new T.Group();g.position.set(x,G.belly+.2,z);const s=new T.Mesh(new T.CylinderGeometry(.14*f+.08,.14*f+.08,gearH,8),mt);s.position.y=-gearH/2;g.add(s);
@@ -294,7 +294,7 @@ export function create(wrap,api){
   destroy(){dead=true;nImg.clear();cancelAnimationFrame(raf);raf=0;ro.disconnect();document.removeEventListener("keydown",onKey);document.body.classList.remove("f-cine","f-cine-idle");
    for(const[k,t]of[...tiles])dropTile(k,t);scene.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m){(Array.isArray(m)?m:[m]).forEach(m=>{for(const k in m){const v=m[k];if(v&&v.isTexture)v.dispose()}m.dispose()})}});
    try{envRT&&envRT.dispose();pmrem.dispose();comp&&comp.dispose&&comp.dispose();ren.dispose();ren.forceContextLoss()}catch(e){}cv.remove();ui.remove();backB.remove();kCtl.remove();kLb.remove();loadPill.remove();wrap.classList.remove("cine")},
-  _dbg:{S,G,WX,cam:c=>c?setCam(c):CAM,tiles:()=>tiles.size,loadQ:()=>loadQ,ren}}}
+  _dbg:{S,G,WX,tm:tiles,nightK:()=>nightK,cam:c=>c?setCam(c):CAM,tiles:()=>tiles.size,loadQ:()=>loadQ,ren}}}
 function injectCSS(){if(document.getElementById("f3Css"))return;const s=document.createElement("style");s.id="f3Css";s.textContent=`
 .f3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .f3-ui{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 150px);font-family:Inter,system-ui,sans-serif;color:#e8f2fc;transition:opacity .6s ease}
