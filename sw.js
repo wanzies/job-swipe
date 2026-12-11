@@ -1,5 +1,5 @@
 /* Offline cache for the dashboard: network first, cached copy when offline. Same-origin GET only. */
-const C="daily-v48";
+const C="daily-v49";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./","index.html","fonts/index.css","fonts/inter-latin.woff2"]).catch(()=>{})))});
 /* Activate only drops old caches. Never clear localStorage or IndexedDB — Quran, Selawat and tasks live there. */
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

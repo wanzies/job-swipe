@@ -3,7 +3,7 @@
    - Live positions: adsb.lol API (ODbL 1.0, https://www.adsb.lol). adsb.lol sends no CORS header, so the browser reaches it through FEED (see below).
    - Routes: adsbdb.com (CORS *). Weather / ground elevation / local time zone: Open-Meteo (CORS *).
    Storage: one NEW key "dash-flights-v1" = {v,day,picks:[...],at}. Nothing else is read or written. Live API responses are never cached.
-   Debug: ?fsim=takeoff|climb|cruise|descent|landing|taxi|night (synthetic flights, labelled SIMULATED), ?rq=lite|full (3D tier), ?f3d=0 (force 2D fallback). */
+   Debug: ?fsim=takeoff|climb|cruise|descent|landing|taxi|night|gate|gatenight|pushback (synthetic flights, labelled SIMULATED), ?rq=lite|full (3D tier), ?f3d=0 (force 2D fallback). */
 const KEY="dash-flights-v1",Q=new URLSearchParams(location.search),SIM=Q.get("fsim");
 /* FEED: base URL that serves adsb.lol's /v2/* JSON with CORS. Swap this line for a relay you control. ?ffeed= is accepted only for localhost (dev). */
 const FEED_DEFAULT="https://proxy.cors.dev/https://api.adsb.lol";
@@ -40,14 +40,17 @@ export function norm(a,now){const g=a.alt_baro==="ground";let lat=a.lat,lon=a.lo
   trk:a.track??a.true_heading??a.mag_heading??0,trkRate:a.track_rate??null,roll:a.roll??null,hdg:a.true_heading??null,vs:a.baro_rate??a.geom_rate??0,wd:a.wd??null,ws:a.ws??null,oat:a.oat??null,qnh:a.nav_qnh??null,mcp:a.nav_altitude_mcp??null,
   lat,lon,t:now-(age||0)*1e3,cat:a.category||"",sq:a.squawk||"",emerg:a.emergency&&a.emergency!=="none"?a.emergency:""}}
 /* dead reckoning: fix -> predicted fix at time t (ms). est=true once the newest real position is older than 45 s */
-export function predict(f,t){let dt=(t-f.t)/1e3;if(dt<0)dt=0;dt=Math.min(dt,1800);const o={...f,est:dt>45,age:dt};if(f.ground&&f.gs<3)return o;
+export function predict(f,t){let dt=(t-f.t)/1e3;if(dt<0)dt=0;dt=Math.min(dt,1800);const o={...f,est:dt>45,age:dt};if(f.ground&&f.gs<3)return o;if(f.ground)dt=Math.min(dt,60);else if(f.alt!=null&&f.alt<5000)dt=Math.min(dt,180);/* a low, silent aircraft has most likely landed *//* never dead-reckon a taxiing aircraft across the field */
  const rate=f.trkRate||0,turnT=Math.min(dt,25),trk=f.trk+rate*turnT,m=f.gs*KT;let lat=f.lat,lon=f.lon;
  if(Math.abs(rate)>.05&&turnT>0){const n=Math.ceil(turnT/2),h=turnT/n;for(let i=0;i<n;i++){[lat,lon]=geo.dest(lat,lon,f.trk+rate*(i+.5)*h,m*h)}if(dt>turnT)[lat,lon]=geo.dest(lat,lon,trk,m*(dt-turnT))}else[lat,lon]=geo.dest(lat,lon,trk,m*dt);
  o.lat=lat;o.lon=lon;o.trk=(trk+360)%360;if(f.alt!=null){const vt=Math.min(dt,90);let a=f.alt+f.vs*vt/60;if(f.mcp!=null&&Math.abs(f.vs)>200&&((f.vs>0&&a>f.mcp&&f.alt<=f.mcp+50)||(f.vs<0&&a<f.mcp&&f.alt>=f.mcp-50)))a=f.mcp;o.alt=Math.max(-1000,a);if(dt>90)o.vs=f.vs*.0}return o}
 /* flight stage from live data + route */
 export function stage(f,r){if(!f)return{k:"unknown",t:"No signal"};const toD=r&&r.d?geo.dist(f.lat,f.lon,r.d.lat,r.d.lon):null,frO=r&&r.o?geo.dist(f.lat,f.lon,r.o.lat,r.o.lon):null;
- if(f.ground){if(toD!=null&&toD<15e3&&(frO==null||frO>15e3))return f.gs>45?{k:"landing",t:"Landing roll"}:f.gs>3?{k:"taxi",t:"Taxiing to gate"}:{k:"landed",t:"Landed"};
-  return f.gs>45?{k:"takeoff",t:"Taking off"}:f.gs>3?{k:"taxi",t:"Taxiing"}:{k:"gate",t:"Boarding at gate"}}
+ /* no fix for 10+ min after landing (or last seen low near the destination): the flight is over, it's at the gate */
+ if((f.age||0)>600&&(f.ground||((f.alt||0)<5000&&toD!=null&&toD<40e3)))return{k:"landed",t:"At gate",done:1};
+ if(f.ground){const push=f.gs>.5&&f.gs<7&&f.hdg!=null&&Math.abs(((f.trk-f.hdg+540)%360)-180)>120;if(push)return{k:"taxi",t:"Pushback"};
+  if(toD!=null&&toD<15e3&&(frO==null||frO>15e3))return f.gs>45?{k:"landing",t:"Landing roll"}:f.gs>3?{k:"taxi",t:"Taxiing to gate"}:{k:"landed",t:"At gate"};
+  return f.gs>45?{k:"takeoff",t:"Taking off"}:f.gs>3?{k:"taxi",t:"Taxiing"}:{k:"gate",t:"At gate · boarding"}}
  const a=f.alt||0,vs=f.vs||0;
  if(toD!=null&&toD<90e3&&a<9000&&vs<=200){const min=Math.max(1,Math.round(toD/(Math.max(120,f.gs)*KT)/60));return{k:"landing",t:"Landing in "+min+" min",min}}
  if(a<2500&&vs>300&&(frO==null||frO<25e3))return{k:"takeoff",t:"Taking off"};
@@ -89,8 +92,13 @@ function simFlights(kind){const now=Date.now(),WSSS={iata:"SIN",icao:"WSSS",name
   cruise:mk("cr","SIA24","A359","9V-SGB",WSSS,JFK,{lat:24.5,lon:121.5,alt:39000,gs:520,vs:0,trk:38,ias:255,tas:492,mach:.85,oat:-56,wd:280,ws:62},"cruising over Taiwan"),
   descent:mk("de","UAE448","A388","A6-EUA",{iata:"DXB",icao:"OMDB",name:"Dubai International Airport",city:"Dubai",cc:"AE",lat:25.2528,lon:55.3644,elev:19},{iata:"AKL",icao:"NZAA",name:"Auckland International Airport",city:"Auckland",cc:"NZ",lat:-37.008,lon:174.792,elev:7},{lat:-36.2,lon:173.6,alt:21000,gs:400,vs:-1800,trk:135},"descending into Auckland"),
   landing:mk("ld","QFA2","A388","VH-OQB",LHR,WSSS,null,"final approach into Changi"),
-  taxi:mk("tx","SIA21","A359","9V-SGA",{iata:"EWR",icao:"KEWR",name:"Newark Liberty International Airport",city:"Newark",cc:"US",lat:40.6925,lon:-74.1687,elev:5},WSSS,{lat:1.3605,lon:103.9895,ground:true,alt:null,gs:14,vs:0,trk:200},"taxiing at Changi"),
+  taxi:mk("tx","SIA21","A359","9V-SGA",{iata:"EWR",icao:"KEWR",name:"Newark Liberty International Airport",city:"Newark",cc:"US",lat:40.6925,lon:-74.1687,elev:5},WSSS,{lat:WSSS.lat,lon:WSSS.lon,ground:true,alt:null,gs:14,vs:0,trk:200,simtaxi:1},"taxiing to the gate at Changi"),
+  gate:mk("gt","SIA317","A359","9V-SMF",LHR,WSSS,{lat:WSSS.lat,lon:WSSS.lon,ground:true,alt:null,gs:0,vs:0,trk:200},"parked at the gate in Singapore"),
+  pushback:mk("pb","SIA22","A359","9V-SGE",WSSS,{iata:"EWR",icao:"KEWR",name:"Newark Liberty International Airport",city:"Newark",cc:"US",lat:40.6925,lon:-74.1687,elev:5},{lat:WSSS.lat,lon:WSSS.lon,ground:true,alt:null,gs:0,vs:0,trk:20,push:1},"pushback at Changi"),
   night:mk("nt","QTR920","A35K","A7-ANA",{iata:"DOH",icao:"OTHH",name:"Hamad International Airport",city:"Doha",cc:"QA",lat:25.2731,lon:51.6081,elev:4},{iata:"AKL",icao:"NZAA",name:"Auckland International Airport",city:"Auckland",cc:"NZ",lat:-37.008,lon:174.792,elev:7},{lat:-8,lon:nightLon,alt:37000,gs:505,vs:0,trk:120,mach:.85,oat:-52,ias:262,tas:485,wd:250,ws:40},"night cruise")};
+ /* night at the gate: whichever of these airports is darkest right now */
+ {const L=[JFK,LHR,SYD,{iata:"LAX",icao:"KLAX",name:"Los Angeles International Airport",city:"Los Angeles",cc:"US",lat:33.9425,lon:-118.408,elev:38},{iata:"HND",icao:"RJTT",name:"Tokyo Haneda Airport",city:"Tokyo",cc:"JP",lat:35.5523,lon:139.78,elev:11},{iata:"DXB",icao:"OMDB",name:"Dubai International Airport",city:"Dubai",cc:"AE",lat:25.2528,lon:55.3644,elev:19},WSSS];
+  const ap=L.map(a=>[sunPos(now,a.lat,a.lon).alt,a]).sort((x,y)=>x[0]-y[0])[0][1];S.gatenight=mk("gn","SIA36","A359","9V-SGF",ap===WSSS?JFK:WSSS,ap,{lat:ap.lat,lon:ap.lon,ground:true,alt:null,gs:0,vs:0,trk:0},"night at the gate in "+ap.city)}
  /* landing: 3° glide onto Changi 02C from the south-west, 14 km out */
  {const d=14e3,[la,lo]=geo.dest(rw[0],rw[1],200,d);S.landing.f={...S.landing.f,lat:la,lon:lo,alt:Math.round(d*Math.tan(3*D2R)/FT)+22,gs:150,vs:-790,trk:20,ias:145,tas:150}}
  const ks=kind==="all"||!S[kind]?["takeoff","cruise","landing"]:[kind,...["cruise","landing","takeoff"].filter(x=>x!==kind)].slice(0,3);return ks.map(k=>S[k])}
@@ -114,8 +122,8 @@ export function mount(root,opt={}){const RM=!!opt.RM;let resumeHex=null,on=false
   try{const j=await feed("/v2/hex/"+hexes.join(",")),now=j&&j.now||Date.now();feedErr="";lastFeed=Date.now();for(const a of j.ac||[]){const f=norm(a,now);if(!f)continue;const old=fx[f.hex];if(!old||f.t>=old.t){fx[f.hex]=f;const tr=trk[f.hex]||(trk[f.hex]=[]),l=tr[tr.length-1];if(!l||geo.dist(l[0],l[1],f.lat,f.lon)>300)tr.push([f.lat,f.lon,f.ground?0:(f.alt||0)]);if(tr.length>1500)tr.splice(0,tr.length-1500)}
    const p=st.picks.find(p=>p.hex===f.hex);if(p){if(f.ground&&f.gs<3){p.gateAt=p.gateAt||Date.now()}else p.gateAt=0;p.seenAt=Date.now()}}
    replaceStale()}catch(e){feedErr=e.rate?"busy":"offline"}render()}
- /* a flight that has been parked (or out of coverage after landing) for 30+ min hands its slot to a new live pick; the day's set refreshes at 00:00 SGT */
- let replacing=false;async function replaceStale(){if(replacing||SIM)return;const now=Date.now();const i=st.picks.findIndex(p=>{const f=fx[p.hex];if(p.hex===(view&&view.hex))return false;if(p.gateAt&&now-p.gateAt>30*6e4)return true;if(f&&now-f.t>45*6e4&&(f.ground||(f.alt||0)<3000))return true;return f&&now-f.t>4*36e5});
+ /* a flight that has been parked (or out of coverage after landing) for 2+ h (viewable "At gate" until then) hands its slot to a new live pick; the day's set refreshes at 00:00 SGT */
+ let replacing=false;async function replaceStale(){if(replacing||SIM)return;const now=Date.now();const i=st.picks.findIndex(p=>{const f=fx[p.hex];if(p.hex===(view&&view.hex))return false;if(p.gateAt&&now-p.gateAt>120*6e4)return true;if(f&&now-f.t>120*6e4&&(f.ground||(f.alt||0)<3000))return true;return f&&now-f.t>4*36e5});
   if(i<0)return;replacing=true;try{const r=await pickFlights(st.picks.map(p=>p.hex),1);if(r.picks[0]){r.picks[0].why="New pick · "+r.picks[0].why;st.picks[i]=r.picks[0];Object.assign(fx,r.fixes);save(st)}}catch(e){}replacing=false}
  function curFix(h){const f=fx[h];return f?predict(f,Date.now()):null}
  function render(){if(!on&&!view)return;if(view)return;
@@ -123,7 +131,7 @@ export function mount(root,opt={}){const RM=!!opt.RM;let resumeHex=null,on=false
   if(!st||!st.picks.length){cardsEl.innerHTML=`<div class="fl-empty">${esc(err||"No flights yet.")}<br><button class="fl-rf" type="button" id="flRetry">Try again</button></div>`;const b=$("#flRetry",root);if(b)b.onclick=()=>ensurePicks(true);return}
   cardsEl.innerHTML=st.picks.map((p,i)=>card(p,i)).join("");cardsEl.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>open(b.dataset.open));
   const age=lastFeed?Math.round((Date.now()-lastFeed)/1e3):null;
-  footEl.innerHTML=`<div>${feedErr==="busy"?"Live feed busy, positions are estimated for now. ":feedErr==="offline"?"Live feed unreachable, showing last known positions. ":""}${SIM?"<b>SIMULATED flights (debug mode).</b> ":""}Positions refresh every minute here and every 15 s while you watch a flight${age!=null?` · updated ${age}s ago`:""}. New picks every day at 00:00 SGT.</div><div class="fl-cred">Live positions: <a href="https://www.adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL) · routes: <a href="https://www.adsbdb.com" target="_blank" rel="noopener">adsbdb</a> · weather: Open-Meteo · imagery: Sentinel-2 cloudless by EOX, NASA Black Marble · aircraft models: Flightradar24/FlightGear (GPL-2.0)</div>`}
+  footEl.innerHTML=`<div>${feedErr==="busy"?"Live feed busy, positions are estimated for now. ":feedErr==="offline"?"Live feed unreachable, showing last known positions. ":""}${SIM?"<b>SIMULATED flights (debug mode).</b> ":""}Positions refresh every minute here and every 15 s while you watch a flight${age!=null?` · updated ${age}s ago`:""}. New picks every day at 00:00 SGT.</div><div class="fl-cred">Live positions: <a href="https://www.adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL) · routes: <a href="https://www.adsbdb.com" target="_blank" rel="noopener">adsbdb</a> · weather: Open-Meteo · imagery: Sentinel-2 cloudless by EOX, NASA Black Marble · aircraft models: Flightradar24/FlightGear (GPL-2.0) · airports: OurAirports (public domain)</div>`}
  function card(p,i){const f=curFix(p.hex),r=p.route,sg=stage(f,r&&!r.bad?r:null),al=airlineOf(p.cs,r),o=r&&r.o,d=r&&r.d;
   let prog=null;if(f&&o&&d&&!r.bad){const a=geo.dist(o.lat,o.lon,f.lat,f.lon),b=geo.dist(f.lat,f.lon,d.lat,d.lon);prog=cl(a/(a+b),0,1)}
   const sp=f?sunPos(Date.now(),f.lat,f.lon).alt/D2R:0,dn=f?(sp>-6?(sp>0?"Daylight":"Twilight"):"Night"):"";
@@ -140,7 +148,7 @@ export function mount(root,opt={}){const RM=!!opt.RM;let resumeHex=null,on=false
   const wrap=$("#flWrap",viewEl);["touchstart","touchmove","touchend","pointerdown","pointermove","pointerup","wheel"].forEach(ev=>wrap.addEventListener(ev,e=>e.stopPropagation(),{passive:ev!=="wheel"}));
   const api={get:()=>{const f=fx[hex];return f?predict(f,Date.now()):null},raw:()=>fx[hex],pick:p,track:()=>trk[hex]||[],stage,typeName,airline:airlineOf(p.cs,p.route),sunPos,geo,back:close,RM,sim:!!SIM,feedState:()=>({err:feedErr,last:lastFeed})};
   const want3d=Q.get("f3d")!=="0"&&glOK();
-  (want3d?import("./flights3d.js?v=48e").then(m=>m.create(wrap,api)).catch(e=>{console.warn("flights 3D off:",e&&e.message);return null}):Promise.resolve(null)).then(g=>{if(!view||view.hex!==hex){g&&g.destroy();return}
+  (want3d?import("./flights3d.js?v=49a").then(m=>m.create(wrap,api)).catch(e=>{console.warn("flights 3D off:",e&&e.message);return null}):Promise.resolve(null)).then(g=>{if(!view||view.hex!==hex){g&&g.destroy();return}
    if(!g){g=fallback2d(wrap,api)}g3=g;const l=$("#flLoad",viewEl);l&&l.remove()});
   clearInterval(pollT);pollT=setInterval(poll,15e3);poll()}
  function close(){if(g3){g3.destroy();g3=null}view=null;viewEl.innerHTML="";viewEl.hidden=true;listEl.hidden=false;root.classList.remove("fl-watch");clearInterval(pollT);if(on){pollT=setInterval(poll,60e3);render();poll()}}
