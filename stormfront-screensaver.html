@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<title>Stormfront · storm-city screensaver</title>
+<link rel="stylesheet" href="fonts/index.css">
+<style>html,body{margin:0;height:100%;background:#05070b;overflow:hidden;font-family:Inter,system-ui,sans-serif}#sf{position:fixed;inset:0}</style>
+</head><body>
+<!-- Standalone Stormfront screensaver. API: createStormScreensaver(canvas) -> {start, stop, strike(n), destroy}.
+     Strike 0 = Gravemaw (3D, procedural, self-hosted Three.js r170). Strikes 1-5 = atmospheric storm-city events.
+     Debug: ?sf=gravemaw or ?sfstrike=N (deterministic with &sfseed=N), ?sfauto=0 turns the auto storm cycle off. -->
+<div id="sf"></div>
+<script type="module">
+import{mount}from"./stormfront.js?v=1";
+const m=mount(document.getElementById("sf"),{RM:matchMedia("(prefers-reduced-motion: reduce)").matches});m.enter();window.STORM=m;
+<\/script>
+</body></html>

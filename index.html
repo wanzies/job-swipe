@@ -226,6 +226,17 @@ body[data-tab=race].r-cine.r-cine-idle #hd:hover,body[data-tab=race].r-cine.r-ci
 #garage{--ac:#4da3ff;--ac2:rgba(77,163,255,.14);padding:4px 10px 10px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px));overflow:hidden}
 @media (min-width:900px){#garage{padding:6px 24px 20px}}
 #garage:not(.act) *{animation-play-state:paused!important}
+/* stormfront (storm-city screensaver; layout and controls live in stormfront.js) */
+#stormfront{padding:0;overflow:hidden;position:relative;background:#05070b}
+#stormfront:not(.act) *{animation-play-state:paused!important}
+body[data-tab=stormfront]{--bg:#05070b}
+body[data-tab=stormfront] #hd .ttl{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-style:italic;letter-spacing:.1em;text-transform:uppercase;color:#8fe9df;text-shadow:0 0 14px rgba(60,220,200,.45)}
+body[data-tab=stormfront] #tabbar{background:rgba(5,8,12,.95);border-top-color:rgba(110,230,215,.22)}
+body[data-tab=stormfront] #tabs button[aria-selected=true]{color:#8fe9df;background:rgba(110,230,215,.12)}
+body[data-tab=stormfront] #tabbar::before{background:linear-gradient(to right,rgba(5,8,12,.98),rgba(5,8,12,.65) 40%,transparent)}
+body[data-tab=stormfront] #tabbar::after{background:linear-gradient(to left,rgba(5,8,12,.98),rgba(5,8,12,.65) 40%,transparent)}
+body[data-tab=stormfront] #hd,body[data-tab=stormfront] #tabbar{transition:opacity .6s ease,background-color .35s,border-color .35s}
+body.sf-cine[data-tab=stormfront] #hd,body.sf-cine[data-tab=stormfront] #tabbar{opacity:0;pointer-events:none}
 .gr-wrap{position:relative;height:100%;min-height:300px;max-width:1240px;margin:0 auto;border-radius:16px;overflow:hidden;background:radial-gradient(120% 80% at 50% 100%,#0d1b3a 0%,#050812 55%,#020306 100%);border:1px solid rgba(120,170,255,.14);box-shadow:0 10px 40px rgba(0,0,0,.45);font-family:"Barlow Condensed",Inter,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
 .gr-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
 .gr-wrap.orb .gr-cv{cursor:grabbing}
@@ -1294,6 +1305,8 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 <section class="screen" id="flights" aria-label="Flights"></section>
 <!-- ============ GYM (workouts; data in localStorage only, rendered by GYM while this tab is open) ============ -->
 <section class="screen" id="gym" aria-label="Gym"></section>
+<!-- ============ STORMFRONT (storm-city screensaver: stormfront.js; 2D storm layers + Gravemaw on its own WebGL layer during strike event 0 only; WebGL is freed when the tab closes) ============ -->
+<section class="screen" id="stormfront" aria-label="Stormfront"></section>
 </main>
 
 <div id="tabbar">
@@ -1307,6 +1320,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
  <button role="tab" data-i="6" aria-selected="false" aria-label="Garage: your car in the showroom"><svg viewBox="0 0 24 24"><path d="M3 20.5V9.2L12 4l9 5.2v11.3"/><path d="M6.5 20.5v-8.5h11v8.5M6.5 14.6h11M6.5 17.4h11"/></svg>Garage</button>
  <button role="tab" data-i="7" aria-selected="false" aria-label="Flights: live flights in 3D"><svg viewBox="0 0 24 24"><path d="M21 15.5v-1.8l-7.6-4.6V4.3a1.4 1.4 0 0 0-2.8 0v4.8L3 13.7v1.8l7.6-2.3v4.9l-2 1.5v1.4l3.4-.9 3.4.9v-1.4l-2-1.5v-4.9z"/></svg>Flights</button>
  <button role="tab" data-i="8" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Gym</button>
+ <button role="tab" data-i="9" aria-selected="false" aria-label="Stormfront: storm-city screensaver"><svg viewBox="0 0 24 24"><path d="M7.5 15.5H7a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 7.1a4.2 4.2 0 0 1 .3 8.4"/><path d="M13 11.5l-2.6 4.2h3.2L11.4 20"/></svg>Stormfront</button>
 </nav>
 </div>
 
@@ -1558,16 +1572,16 @@ function spark(vals,w,h,opt){opt=opt||{};if(!vals.length)return"";const mn=Math.
  return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="display:block;height:${h}px" aria-hidden="true"><path d="${d} L${w} ${h} L0 ${h}Z" fill="var(--ac2)"/><path d="${d}" fill="none" stroke="var(--ac)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
 
 /* ================= NAV / PAGER ================= */
-const pager=$("pager"),tabsEl=$("tabs"),tabbar=$("tabbar"),SCR=[...document.querySelectorAll(".screen")],TABS=[...document.querySelectorAll("#tabs button")],NAMES=["Now","Tasks","Faith","Career","World","Redline","Garage","Flights","Gym"];
+const pager=$("pager"),tabsEl=$("tabs"),tabbar=$("tabbar"),SCR=[...document.querySelectorAll(".screen")],TABS=[...document.querySelectorAll("#tabs button")],NAMES=["Now","Tasks","Faith","Career","World","Redline","Garage","Flights","Gym","Stormfront"];
 let cur=0;const inited=new Set();
 function updateTabFades(){if(!tabbar||!tabsEl)return;const max=tabsEl.scrollWidth-tabsEl.clientWidth;tabbar.classList.toggle("fade-l",tabsEl.scrollLeft>4);tabbar.classList.toggle("fade-r",max>4&&tabsEl.scrollLeft<max-4)}
 function revealTab(i){const t=TABS[i];if(t)t.scrollIntoView({inline:"center",block:"nearest",behavior:RM?"auto":"smooth"});updateTabFades()}
 function go(i,instant){i=Math.max(0,Math.min(SCR.length-1,i));pager.scrollTo({left:i*pager.clientWidth,behavior:instant||RM?"auto":"smooth"});setCur(i)}
-const THEMEC={now:"#050506",world:"#1a0833",race:"#06060f",garage:"#03050b",flights:"#040a14"};
+const THEMEC={now:"#050506",world:"#1a0833",race:"#06060f",garage:"#03050b",flights:"#040a14",stormfront:"#05070b"};
 function setTheme(id){document.body.dataset.tab=id;const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",THEMEC[id]||"#0b0c10")}
 function setCur(i){if(i===cur&&inited.has(i))return;cur=i;TABS.forEach((t,k)=>t.setAttribute("aria-selected",k===i?"true":"false"));$("hdT").textContent=NAMES[i];setTheme(SCR[i].id);
  history.replaceState(null,"","#"+SCR[i].id);/* one WebGL scene at a time (iOS memory): opening Redline frees the Garage renderer and vice versa; Flights frees both, and leaving Flights disposes its own */
- if(i===5)GARAGE.release();if(i===6)RACE.release();if(i===7){RACE.release();GARAGE.release()}RACE.active(i===5);GARAGE.active(i===6);FLIGHTS.active(i===7);GYM.active(i===8);initScreen(i);if(i===4)MAG.touch();revealTab(i)}
+ if(i===5)GARAGE.release();if(i===6)RACE.release();if(i===7||i===9){RACE.release();GARAGE.release()}RACE.active(i===5);GARAGE.active(i===6);FLIGHTS.active(i===7);GYM.active(i===8);STORM.active(i===9);initScreen(i);if(i===4)MAG.touch();revealTab(i)}
 TABS.forEach(t=>t.onclick=()=>go(+t.dataset.i));
 /* Tab swipe helper: overflow-x:clip on .screen stops 2D list panning. A clearly horizontal swipe still drives #pager. Do not set touch-action:pan-y on .screen — that blocks tab swipes. */
 (function(){let st=null;const MIN=14,LOCK=1.15;
@@ -2093,6 +2107,11 @@ const FLIGHTS=(()=>{let c=null,on=false,p=null;
 function enter(){on=true;if(c){c.enter();return}if(p)return;p=import("./flights.js?v=50a").then(m=>{c=m.mount($("flights"),{RM});if(on)c.enter()}).catch(e=>{p=null;console.warn("flights off:",e&&e.message);$("flights").innerHTML='<p class="mu" style="padding:28px 16px;text-align:center">Flights couldn\'t load. Check your connection, then open the tab again.</p>'})}
 function leave(){on=false;if(c)c.leave()}
 return{active:a=>a?enter():leave(),_dbg:()=>c}})();
+/* ================= STORMFRONT (storm-city screensaver; stormfront.js draws 2D layers, Gravemaw gets a WebGL layer only during strike event 0; leaving the tab frees it) ================= */
+const STORM=(()=>{let c=null,on=false,p=null;
+function enter(){on=true;$("stormfront").classList.add("act");if(c){c.enter();return}if(p)return;p=import("./stormfront.js?v=1").then(m=>{c=m.mount($("stormfront"),{RM});if(on)c.enter()}).catch(e=>{p=null;console.warn("stormfront off:",e&&e.message);$("stormfront").innerHTML='<p class="mu" style="padding:28px 16px;text-align:center">Stormfront couldn\'t load. Check your connection, then open the tab again.</p>'})}
+function leave(){on=false;$("stormfront").classList.remove("act");if(c)c.leave()}
+return{active:a=>a?enter():leave(),_dbg:()=>c&&c.dbg(),_ss:()=>c&&c.ss}})();
 
 /* ================= GYM (workouts, rest timer, weights, body weight, reaction drill; localStorage only) ================= */
 const GYM=(function(){
@@ -3620,7 +3639,7 @@ return{render,add,get T(){return T}};
 
 
 /* ================= START ================= */
-(function(){const alias={today:0,plannerS:0,todoS:0,todo:0,calS:0,cal:0,calendar:0,schedule:0,restS:0,now:0,money:0,finS:0,tasks:1,tasksS:1,taskS:1,task:1,tasklist:1,faith:2,fastS:2,quranS:2,dhikrS:2,verseS:2,namesS:2,scholarS:2,watchS:2,career:3,bondS:3,jobsS:3,world:4,worldS:4,newsS:4,race:5,redline:5,racing:5,drive:5,car:5,reef:5,reefjam:5,traffic:5,bikini:5,ship:5,shipS:5,frigate:5,game:5,garage:6,showroom:6,flights:7,flight:7,planes:7,plane:7,gym:8,gymS:8,workout:8,fitness:8,ippt:8},i=alias[location.hash.slice(1)]??0;
+(function(){const alias={today:0,plannerS:0,todoS:0,todo:0,calS:0,cal:0,calendar:0,schedule:0,restS:0,now:0,money:0,finS:0,tasks:1,tasksS:1,taskS:1,task:1,tasklist:1,faith:2,fastS:2,quranS:2,dhikrS:2,verseS:2,namesS:2,scholarS:2,watchS:2,career:3,bondS:3,jobsS:3,world:4,worldS:4,newsS:4,race:5,redline:5,racing:5,drive:5,car:5,reef:5,reefjam:5,traffic:5,bikini:5,ship:5,shipS:5,frigate:5,game:5,garage:6,showroom:6,flights:7,flight:7,planes:7,plane:7,gym:8,gymS:8,workout:8,fitness:8,ippt:8,stormfront:9,storm:9,kaiju:9,gravemaw:9,screensaver:9},i=alias[location.hash.slice(1)]??0;
  cur=-1;requestAnimationFrame(()=>{go(i,true);requestAnimationFrame(()=>revealTab(i))})})();
 tick();setInterval(tick,1000);
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
