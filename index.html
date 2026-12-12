@@ -2090,7 +2090,7 @@ return{active:a=>a?enter():leave(),release,_dbg:{mode:()=>G?"3d":(wrap&&wrap.cla
 })();
 /* ================= FLIGHTS (3 live flights picked once a day; flights.js builds the list, flights3d.js the WebGL view; storage: "dash-flights-v1" only) ================= */
 const FLIGHTS=(()=>{let c=null,on=false,p=null;
-function enter(){on=true;if(c){c.enter();return}if(p)return;p=import("./flights.js?v=49a").then(m=>{c=m.mount($("flights"),{RM});if(on)c.enter()}).catch(e=>{p=null;console.warn("flights off:",e&&e.message);$("flights").innerHTML='<p class="mu" style="padding:28px 16px;text-align:center">Flights couldn\'t load. Check your connection, then open the tab again.</p>'})}
+function enter(){on=true;if(c){c.enter();return}if(p)return;p=import("./flights.js?v=50a").then(m=>{c=m.mount($("flights"),{RM});if(on)c.enter()}).catch(e=>{p=null;console.warn("flights off:",e&&e.message);$("flights").innerHTML='<p class="mu" style="padding:28px 16px;text-align:center">Flights couldn\'t load. Check your connection, then open the tab again.</p>'})}
 function leave(){on=false;if(c)c.leave()}
 return{active:a=>a?enter():leave(),_dbg:()=>c}})();
 

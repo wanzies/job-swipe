@@ -13,7 +13,7 @@ export function buildAirport(T,ap,o){
  const LITE=!!o.LITE,R=rng(ap.icao||ap.iata||"apt"),lat0=ap.lat,lon0=ap.lon,kx=RE*D2R*Math.cos(lat0*D2R),kz=RE*D2R;
  const P=(la,lo)=>[(lo-lon0)*kx,-(la-lat0)*kz];
  const root=new T.Group();root.name="airport";
- const disp=[],upd=[];const keep=x=>(disp.push(x),x);
+ const disp=[],upd=[],spin=[];let asrB=null;const keep=x=>(disp.push(x),x);
  const nightU={value:0},timeU={value:0},prU={value:1},wetU={value:0},visU={value:1};
  function curve(m,key,fade){m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace("#include <project_vertex>",CURVE_V);
    if(fade){s.uniforms.fadeR=fade;s.vertexShader="varying vec3 vApW;\n"+s.vertexShader.replace("#include <worldpos_vertex>","#include <worldpos_vertex>\nvApW=(modelMatrix*vec4(transformed,1.)).xyz;");
@@ -64,6 +64,12 @@ export function buildAirport(T,ap,o){
    g.save();g.scale(.62,1);g.fillText(num,0,0);g.restore();if(let_){g.save();g.translate(0,-22);g.scale(.62,1);g.fillText(let_,0,0);g.restore()}};
   dz(r.le,0,1);dz(r.he,L,-1);g.restore();return tex(c)}
  function taxiTex(){const c=cvs(64,256),g=c.getContext("2d");g.fillStyle="#3c3e41";g.fillRect(0,0,64,256);speckle(g,64,256,1400,.2);g.fillStyle="#e8b921";g.fillRect(31,0,2,256);g.fillStyle="#d9ad20";g.fillRect(2,0,1,256);g.fillRect(4,0,1,256);g.fillRect(59,0,1,256);g.fillRect(61,0,1,256);return tex(c,1)}
+ function concTex(){const N=LITE?256:512,c=cvs(N,N),g=c.getContext("2d"),k=N/4;
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){const v=126+R()*24|0;g.fillStyle=`rgb(${v+6},${v+5},${v})`;g.fillRect(i*k,j*k,k,k);const gr=g.createLinearGradient(i*k,j*k,i*k+k,j*k+k);gr.addColorStop(0,`rgba(255,255,255,${R()*.06})`);gr.addColorStop(1,`rgba(0,0,0,${R()*.07})`);g.fillStyle=gr;g.fillRect(i*k,j*k,k,k)}
+  speckle(g,N,N,LITE?5000:16000,.16);
+  for(let i=0;i<(LITE?8:18);i++){g.fillStyle=`rgba(25,22,18,${.04+R()*.08})`;g.beginPath();g.ellipse(R()*N,R()*N,4+R()*26,3+R()*14,R()*3,0,7);g.fill()}
+  g.strokeStyle="rgba(30,30,30,.32)";g.lineWidth=1;for(let i=0;i<(LITE?3:7);i++){let x=R()*N,y=R()*N;g.beginPath();g.moveTo(x,y);for(let q=0;q<8;q++){x+=(R()-.5)*22;y+=(R()-.5)*22;g.lineTo(x,y)}g.stroke()}
+  g.fillStyle="rgba(26,26,26,.55)";for(let i=0;i<=4;i++){g.fillRect(i*k-1,0,2,N);g.fillRect(0,i*k-1,N,2)}return tex(c,1)}
  function grassTex(){const c=cvs(256,256),g=c.getContext("2d");g.fillStyle="#5d7040";g.fillRect(0,0,256,256);for(let i=0;i<5000;i++){const v=R();g.fillStyle=`rgba(${v<.5?40:120},${v<.5?60:130},${v<.5?20:60},${.08+R()*.2})`;g.fillRect(R()*256,R()*256,2+R()*6,1+R()*3)}
   for(let i=0;i<14;i++){g.fillStyle=`rgba(${R()<.5?70:110},${R()<.5?80:100},40,.12)`;g.beginPath();g.ellipse(R()*256,R()*256,10+R()*40,6+R()*30,R()*3,0,7);g.fill()}return tex(c,1)}
  /* ---------- ground layers: drawn without depth writes in a fixed order over the satellite tiles ---------- */
@@ -82,42 +88,59 @@ export function buildAirport(T,ap,o){
  seg(MP(-M.len/2+30,TW),MP(M.len/2-30,TW));for(const f of[-.5,-.2,.12,.38,.5]){const al=f*M.len+(f===-.5?30:f===.5?-30:0);seg(MP(al,0),MP(al,TW))}
  const conA=[-TL/2-60,TL/2+60];for(const al of conA)seg(TP(al,0),TP(al,outT));
  for(const r of rws.slice(1)){const n=[-r.u[1],r.u[0]],s=Math.sign((TC[0]-r.c[0])*n[0]+(TC[1]-r.c[1])*n[1])||1,Q=(al,k)=>[r.c[0]+r.u[0]*al+n[0]*s*k,r.c[1]+r.u[1]*al+n[1]*s*k];if(!LITE){seg(Q(-r.len/2+30,TW),Q(r.len/2-30,TW));for(const f of[-.5,0,.5])seg(Q(f*r.len-Math.sign(f)*30,0),Q(f*r.len-Math.sign(f)*30,TW))}}
+ /* hold-short markings where the connectors meet the main runway (signs and stop bars are added further down) */
+ const holdT=(()=>{const c=cvs(64,64),g=c.getContext("2d");g.fillStyle="#e8b921";g.fillRect(6,0,5,64);g.fillRect(17,0,5,64);for(let y=0;y<64;y+=32){g.fillRect(40,y,5,18);g.fillRect(51,y,5,18)}return tex(c,1)})();
+ const holdM=gmat("hold",{map:holdT,roughness:.7,wet:1,opacity:1}),holds=[];
+ [-.5,-.2,.12,.38,.5].forEach((f,i)=>{const al=f*M.len+(f===-.5?30:f===.5?-30:0),hn=M.W/2+62,p=MP(al,hn);flat(quad(p[0],p[1],3.4,23,yawOf(M.hdg),0,[1,23/7]),holdM);holds.push({al,p,hn,i})});
  /* apron */
- const AL=TL+260,AD=outT-14;let apronTex;{const s=LITE?1:2,cw=Math.min(4096,Math.round(AL*s)),ch=Math.min(1024,Math.round(AD*s)),c=cvs(cw,ch),g=c.getContext("2d"),px=cw/AL,pz=ch/AD;
-  g.fillStyle="#8d8d88";g.fillRect(0,0,cw,ch);speckle(g,cw,ch,LITE?6000:20000,.12);g.strokeStyle="rgba(40,40,40,.25)";g.lineWidth=1;for(let x=0;x<AL;x+=7.5){g.beginPath();g.moveTo(x*px,0);g.lineTo(x*px,ch);g.stroke()}for(let z=0;z<AD;z+=7.5){g.beginPath();g.moveTo(0,z*pz);g.lineTo(cw,z*pz);g.stroke()}
+ const AL=TL+260,AD=outT-14;let apronTex;{const s=LITE?2:3,cw=Math.min(4096,Math.round(AL*s)),ch=Math.min(1024,Math.round(AD*s)),c=cvs(cw,ch),g=c.getContext("2d"),px=cw/AL,pz=ch/AD;
+  
   for(let i=0;i<60;i++){g.fillStyle=`rgba(30,30,28,${.05+R()*.08})`;g.beginPath();g.ellipse(R()*cw,R()*ch,(4+R()*12)*px,(3+R()*9)*pz,R()*3,0,7);g.fill()}
   const X=al=>(al+AL/2)*px,Z=ou=>ch-ou*pz;/* canvas row 0 = far (runway) side */
   g.fillStyle="#e7c234";g.fillRect(0,Z(AD*.72)-pz*.25,cw,pz*.5);/* apron taxi lane */
   g.fillStyle="rgba(240,240,235,.85)";for(let x=0;x<AL;x+=8)g.fillRect(x*px,Z(3)-pz*.15,4*px,pz*.3);g.fillRect(0,Z(9)-pz*.15,cw,pz*.3);/* service road */
   for(let i=0;i<nG;i++){const gx=-TL/2+GAP/2+20+i*GAP;g.fillStyle="#e7c234";g.fillRect(X(gx)-px*.25,Z(AD*.72),px*.5,(AD*.72-10)*pz);
-   for(let k=0;k<6;k++)g.fillRect(X(gx)-px*1.6,Z(12+k*4)-pz*.2,px*3.2,pz*.4);g.strokeStyle="rgba(200,40,40,.9)";g.lineWidth=Math.max(1,px*.3);g.strokeRect(X(gx-GAP/2+3),Z(AD*.72-6),(GAP-6)*px,(AD*.72-16)*pz);
+   for(let k=0;k<6;k++)g.fillRect(X(gx)-px*1.6,Z(12+k*4)-pz*.2,px*3.2,pz*.4);g.fillStyle="rgba(240,240,235,.85)";g.fillRect(X(gx-GAP/2+6),Z(5)-pz*.15,(GAP-12)*px,pz*.3);g.fillStyle="#e7c234";for(let k=0;k<5;k++)g.fillRect(X(gx+4+k*1.4),Z(18+k*4)-pz*.18,px*1,pz*.36);g.strokeStyle="rgba(200,40,40,.9)";g.lineWidth=Math.max(1,px*.3);g.strokeRect(X(gx-GAP/2+3),Z(AD*.72-6),(GAP-6)*px,(AD*.72-16)*pz);
    g.fillStyle="rgba(240,240,235,.9)";g.font=`700 ${Math.round(5*pz)}px 'Barlow Condensed',Arial`;g.textAlign="center";g.save();g.translate(X(gx),Z(AD*.62));g.fillText(String(i+1).padStart(2,"0"),0,0);g.restore()}
   apronTex=tex(c)}
- {const am=gmat("apron",{map:apronTex,roughness:.8,wet:1,opacity:1});const cx=TP(0,AD/2);flat(quad(cx[0],cx[1],AL,AD,faceYaw+Math.PI,0),am)}
+ {const cx=TP(0,AD/2),bm=gmat("apronB",{map:concTex(),roughness:.84,wet:1,opacity:1});flat(quad(cx[0],cx[1],AL,AD,faceYaw+Math.PI,0,[AL/30,AD/30]),bm);const am=gmat("apron",{map:apronTex,roughness:.7,wet:1,opacity:1});flat(quad(cx[0],cx[1],AL,AD,faceYaw+Math.PI),am)}
  /* runways on top */
  for(const r of rws){const m=gmat("rwy",{map:runwayTex(r),roughness:.78,wet:1,opacity:1});flat(quad(r.c[0],r.c[1],r.W,r.len,yawOf(r.hdg)),m);r.mat=m}
  /* light pools under the apron flood lights (night) */
  const poolT=(()=>{const c=cvs(128,128),g=c.getContext("2d"),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(255,226,170,.9)");gr.addColorStop(.5,"rgba(255,210,150,.35)");gr.addColorStop(1,"rgba(255,200,140,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);return tex(c)})();
  const poolM=curve(new T.MeshBasicMaterial({map:poolT,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0,toneMapped:false,fog:false}),"pool");
+ const poolC=keep(poolM.clone());poolC.color.set(0xbcd4ff);
  /* ---------- 3D: shared materials ---------- */
  const std=(key,p)=>curve(new T.MeshStandardMaterial({roughness:.7,metalness:0,...p}),key);
  const mConc=std("conc",{color:0xc9c6bd,roughness:.85}),mRoof=std("roof",{color:0xb7bcc2,roughness:.45,metalness:.55}),mDark=std("dark",{color:0x2a2e33,roughness:.6}),mBridge=std("brg",{color:0xd7d8d6,roughness:.5,metalness:.35}),mGlassB=std("brgG",{color:0x22303c,roughness:.2,metalness:.6});
  const facadeT=(()=>{const c=cvs(512,128),g=c.getContext("2d");g.fillStyle="#1c2a36";g.fillRect(0,0,512,128);for(let x=0;x<512;x+=16){for(let y=6;y<124;y+=20){const lit=R();g.fillStyle=lit<.75?`rgba(255,${200+R()*40|0},${130+R()*60|0},${.55+R()*.4})`:"rgba(30,40,50,1)";g.fillRect(x+1,y,14,18)}}g.fillStyle="#8e979f";for(let x=0;x<512;x+=16)g.fillRect(x,0,1.5,128);for(let y=4;y<128;y+=20)g.fillRect(0,y,512,1.5);return tex(c,1)})();
  const mGlass=std("glass",{color:0x6f8ba0,roughness:.08,metalness:.9,emissive:0xffe2b0,emissiveIntensity:0,emissiveMap:facadeT,map:facadeT});
  const glassBase=new T.Color(0x6f8ba0);
+ const lowT=(()=>{const c=cvs(512,64),g=c.getContext("2d"),e=cvs(512,64),h=e.getContext("2d");g.fillStyle="#6c7075";g.fillRect(0,0,512,64);speckle(g,512,64,1500,.15);h.fillStyle="#000";h.fillRect(0,0,512,64);
+  for(let x=8;x<512;x+=64){const d=R()<.5;g.fillStyle=d?"#3d4247":"#22303c";g.fillRect(x,d?14:20,d?40:30,d?50:22);g.fillStyle="#9aa1a6";g.fillRect(x-2,d?12:18,d?44:34,2);if(!d||R()<.4){h.fillStyle=`rgba(255,${200+R()*40|0},140,.9)`;h.fillRect(x+2,d?16:22,d?36:26,d?6:18)}g.fillStyle="#f2c230";g.fillRect(x+48,40,4,24)}
+  return[tex(c,1),tex(e,1)]})();
+ const mLow=std("low",{map:lowT[0],emissiveMap:lowT[1],emissive:0xffffff,emissiveIntensity:0,roughness:.75});
+ const roofT=(()=>{const c=cvs(64,64),g=c.getContext("2d");g.fillStyle="#b9bec4";g.fillRect(0,0,64,64);for(let x=0;x<64;x+=8){g.fillStyle="rgba(255,255,255,.35)";g.fillRect(x,0,2,64);g.fillStyle="rgba(0,0,0,.18)";g.fillRect(x+2,0,1,64)}speckle(g,64,64,200,.1);return tex(c,1)})();
+ const mRoofC=std("roofc",{map:roofT,color:0xffffff,roughness:.38,metalness:.6,side:T.DoubleSide});
+ /* jet bridge skin: ribbed panels; the glass strip glows at night */
+ {const c=cvs(64,64),g=c.getContext("2d");g.fillStyle="#d9dad8";g.fillRect(0,0,64,64);g.fillStyle="rgba(0,0,0,.16)";for(let i=0;i<64;i+=4){g.fillRect(i,0,1,64);g.fillRect(0,i,64,1)}g.fillStyle="rgba(255,255,255,.4)";for(let i=2;i<64;i+=4){g.fillRect(i,0,1,64);g.fillRect(0,i,64,1)}mBridge.map=tex(c,1);mBridge.color.set(0xffffff);mGlassB.emissive.set(0xffd9a0);mGlassB.emissiveIntensity=0}
  /* ---------- terminal ---------- */
  const TH=21,TD=80,yawF=faceYaw;
  function box(w,h,d,mat,x,y,z,yaw=yawF,cast=true){const g=new T.BoxGeometry(w,h,d);const me=new T.Mesh(keep(g),mat);me.position.set(x,y,z);me.rotation.y=yaw;me.castShadow=cast&&!LITE;me.receiveShadow=!LITE;root.add(me);return me}
  {const c=TP(0,-TD/2);box(TL,TH,TD,mConc,c[0],TH/2,c[1]);
-  const gl=TP(0,.3);const fg=new T.PlaneGeometry(TL-4,TH-3);const uv=fg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*TL/60,uv.getY(i)*1.6);
-  const fm=new T.Mesh(keep(fg),mGlass);fm.position.set(gl[0],TH/2-.5,gl[1]);fm.rotation.y=yawF+Math.PI;root.add(fm);
-  const rf=TP(0,-TD/2+6);box(TL+14,1.6,TD+20,mRoof,rf[0],TH+.8,rf[1]);
-  /* roof ribs */for(let i=0;i<(LITE?6:14);i++){const p=TP(-TL/2+TL*(i+.5)/(LITE?6:14),-TD/2);box(3,1.6,TD+8,mDark,p[0],TH+2.2,p[1],yawF,false)}
+  const gl=TP(0,.3),GH=TH-8.5;const fg=new T.PlaneGeometry(TL-4,GH);const uv=fg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*TL/60,uv.getY(i)*1.1);
+  const fm=new T.Mesh(keep(fg),mGlass);fm.position.set(gl[0],7+GH/2,gl[1]);fm.rotation.y=yawF;root.add(fm);
+  /* apron level: service doors and offices, lit at night */
+  const lg0=new T.PlaneGeometry(TL-4,7);const uv2=lg0.attributes.uv;for(let i=0;i<uv2.count;i++)uv2.setX(i,uv2.getX(i)*TL/64);const lm=new T.Mesh(keep(lg0),mLow);lm.position.set(gl[0],3.5,gl[1]);lm.rotation.y=yawF;root.add(lm);
+  /* floor slab line between the levels */box(TL-2,.9,1.6,mDark,...TP(0,.6).flatMap((v,i)=>i?[7.2,v]:[v]),yawF,false);
+  /* curved (wave) roof over the concourse */{const c0=TD+22,rs=7.5,Rr=(c0*c0/4+rs*rs)/(2*rs),th=2*Math.asin(c0/2/Rr);const rg=new T.CylinderGeometry(Rr,Rr,TL+16,LITE?18:40,1,true,Math.PI/2-th/2,th).rotateZ(Math.PI/2);const ru=rg.attributes.uv;for(let i=0;i<ru.count;i++)ru.setXY(i,ru.getX(i)*8,ru.getY(i)*TL/14);
+   const rm=new T.Mesh(keep(rg),mRoofC);const rf=TP(0,-TD/2+4);rm.position.set(rf[0],TH+1.2-Rr*Math.cos(th/2),rf[1]);rm.rotation.y=yawF;rm.castShadow=!LITE;rm.receiveShadow=!LITE;root.add(rm);
+   const ea=TP(0,7);box(TL+16,1,1.4,mDark,ea[0],TH+.9,ea[1],yawF,false)}
   /* landside block + car park */const lb=TP(0,-TD-70);box(TL*.7,12,90,mConc,lb[0],6,lb[1]);
   /* sign */const nm=String(ap.name||ap.iata||ap.icao||"").replace(/ International| Airport|\(.*\)/g,"").trim().toUpperCase().slice(0,28);if(nm){const c2=cvs(1024,96),g=c2.getContext("2d");g.font="700 64px 'Barlow Condensed',Arial";g.textAlign="center";g.textBaseline="middle";g.fillStyle="#fff";g.fillText(nm,512,52);
-   const st=tex(c2),sm=curve(new T.MeshBasicMaterial({map:st,transparent:true,depthWrite:false,toneMapped:false,color:0xdfe8f2}),"sign");const sw=Math.min(TL*.6,nm.length*9),sg=new T.Mesh(keep(new T.PlaneGeometry(sw,sw*96/1024)),sm);const sp=TP(0,2.2);sg.position.set(sp[0],TH+4.5,sp[1]);sg.rotation.y=yawF+Math.PI;root.add(sg);upd.push(k=>{sm.color.setScalar(.75+k*.6)})}}
+   const st=tex(c2),sm=curve(new T.MeshBasicMaterial({map:st,transparent:true,depthWrite:false,toneMapped:false,color:0xdfe8f2}),"sign");const sw=Math.min(TL*.6,nm.length*9),sg=new T.Mesh(keep(new T.PlaneGeometry(sw,sw*96/1024)),sm);const sp=TP(0,2.2);sg.position.set(sp[0],TH+4.5,sp[1]);sg.rotation.y=yawF;root.add(sg);upd.push(k=>{sm.color.setScalar(.75+k*.6)})}}
  /* gates + jet bridges */
- const gates=[];const brG=new T.BoxGeometry(1,1,1).translate(0,0,-.5);keep(brG);const rotG=keep(new T.CylinderGeometry(2.4,2.4,4.6,LITE?10:16));const legG=keep(new T.CylinderGeometry(.35,.35,1,8).translate(0,.5,0));const cabG=keep(new T.BoxGeometry(4,3.6,4));const wheelG=keep(new T.CylinderGeometry(.55,.55,.5,10).rotateZ(Math.PI/2));
+ const gateL="ABCDEFG"[R()*4|0];const gates=[];const brG=new T.BoxGeometry(1,1,1).translate(0,0,-.5);keep(brG);const rotG=keep(new T.CylinderGeometry(2.4,2.4,4.6,LITE?10:16));const legG=keep(new T.CylinderGeometry(.35,.35,1,8).translate(0,.5,0));const cabG=keep(new T.BoxGeometry(4,3.6,4));const wheelG=keep(new T.CylinderGeometry(.55,.55,.5,10).rotateZ(Math.PI/2));
  function bridge(gx){const g=new T.Group();root.add(g);const BY=5.4;
   const rp=TP(gx-16,10);const rot=new T.Mesh(rotG,mBridge);rot.position.set(rp[0],BY,rp[1]);g.add(rot);const rl=new T.Mesh(legG,mDark);rl.position.set(rp[0],0,rp[1]);rl.scale.set(2.2,BY-2.3,2.2);g.add(rl);
   const t1=new T.Mesh(brG,mBridge);const t1a=TP(gx-16,0);const dx=rp[0]-t1a[0],dz=rp[1]-t1a[1],l1=Math.hypot(dx,dz);t1.position.set(rp[0],BY,rp[1]);t1.scale.set(3.4,3.2,l1);t1.rotation.y=Math.atan2(-dx,-dz)+Math.PI;g.add(t1);
@@ -132,11 +155,36 @@ export function buildAirport(T,ap,o){
    const lx=rp[0]+dx/Math.hypot(dx,dz)*l*.72,lz=rp[1]+dz/Math.hypot(dx,dz)*l*.72,ly=BY+(ey-BY)*.72-1.6;leg.position.set(lx,0,lz);leg.scale.set(1.2,Math.max(.5,ly),1.2);wl.position.set(lx-1*Math.cos(ya),.55,lz+1*Math.sin(ya));wr.position.set(lx+1*Math.cos(ya),.55,lz-1*Math.sin(ya));wl.rotation.y=wr.rotation.y=ya}
   const park=()=>{const p=TP(gx-6,26);aim(p[0],BY-.6,p[1],null)};park();return{g,aim,park,rp}}
  for(let i=0;i<nG;i++){const gx=-TL/2+GAP/2+20+i*GAP;gates.push({i,gx,b:bridge(gx),nose:TP(gx,12),yaw:faceYaw,hdg:hdgOf(-out[0],-out[1])})}
+ /* gate numbers on the facade, lit at night */
+ const plates=[];for(const gt of gates){const c=cvs(128,64),g=c.getContext("2d");g.fillStyle="#0d1a2a";g.fillRect(0,0,128,64);g.fillStyle="#ffd23a";g.font="700 46px 'Barlow Condensed',Arial";g.textAlign="center";g.textBaseline="middle";g.fillText(gateL+(gt.i+1),64,36);const t=tex(c);
+  const m=std("plate",{map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:0,roughness:.5});plates.push(m);const me=new T.Mesh(keep(new T.PlaneGeometry(5,2.5)),m);const p=TP(gt.gx-16,.6);me.position.set(p[0],TH-2.6,p[1]);me.rotation.y=yawF;root.add(me);gt.label=gateL+(gt.i+1)}
+ /* taxiway signs: red mandatory runway signs at each hold line, yellow/black location and direction signs at the junctions */
+ const signs=[],legG2=keep(new T.CylinderGeometry(.07,.07,1,6).translate(0,.5,0));
+ function sign(parts,x,z,yaw){const pw=p=>p.t.length*.5+.6,W=parts.reduce((a,p)=>a+pw(p),0),H=1.1,c=cvs(Math.round(W*64),70),g=c.getContext("2d");let u=0;g.fillStyle="#0c0c0c";g.fillRect(0,0,c.width,70);
+  for(const p of parts){const w=pw(p)*64;g.fillStyle=p.bg;g.fillRect(u+3,3,w-6,64);g.fillStyle=p.fg;g.font="700 50px 'Barlow Condensed',Arial";g.textAlign="center";g.textBaseline="middle";g.fillText(p.t,u+w/2,38);if(p.bd){g.strokeStyle=p.fg;g.lineWidth=3;g.strokeRect(u+8,8,w-16,54)}u+=w}
+  const t=tex(c),m=std("sign",{map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:0,roughness:.6});signs.push(m);
+  const grp=new T.Group(),fr=new T.Mesh(keep(new T.BoxGeometry(W+.16,H+.16,.3)),mDark),fa=new T.Mesh(keep(new T.PlaneGeometry(W,H)),m),fb=new T.Mesh(fa.geometry,m);fa.position.z=.16;fb.position.z=-.16;fb.rotation.y=Math.PI;grp.add(fr,fa,fb);
+  for(const sx of[-1,1]){const l=new T.Mesh(legG2,mDark);l.position.set(sx*W*.36,-1.15,0);l.scale.y=.6;grp.add(l)}grp.position.set(x,1.2,z);grp.rotation.y=yaw;root.add(grp)}
+ {const d=[nrm[0]*side,nrm[1]*side],yawS=Math.atan2(d[0],d[1]),rwy=M.le+"-"+M.he;for(const h of holds){if(LITE&&h.i%2)continue;const p=MP(h.al+17,h.hn-1);sign([{t:rwy,bg:"#c8102e",fg:"#fff"},{t:"A"+(h.i+1),bg:"#111",fg:"#f2c230",bd:1}],p[0],p[1],yawS);
+   const q=MP(h.al-19,TW+17);sign([{t:"A",bg:"#111",fg:"#f2c230",bd:1},{t:"A"+(h.i+1)+" ↑",bg:"#f2c230",fg:"#111"}],q[0],q[1],yawS+Math.PI)}}
+ /* blast fences at both ends of the apron */
+ {const c=cvs(256,64),g=c.getContext("2d");g.fillStyle="#9aa1a6";g.fillRect(0,0,256,64);for(let x=0;x<256;x+=8){g.fillStyle="rgba(255,255,255,.35)";g.fillRect(x,0,3,64);g.fillStyle="rgba(0,0,0,.25)";g.fillRect(x+4,0,2,64)}for(let x=0;x<256;x+=32){g.fillStyle=(x/32)%2?"#d12b2b":"#f2f2f2";g.fillRect(x,0,32,9)}
+  const fm=std("fence",{map:tex(c,1),roughness:.5,metalness:.5,side:T.DoubleSide});for(const sg of[-1,1]){const len=AD*.62,p=TP(sg*(AL/2+12),AD*.5),gq=new T.PlaneGeometry(len,5.5),uv=gq.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*len/16);
+   const me=new T.Mesh(keep(gq),fm);me.position.set(p[0],2.5,p[1]);me.rotation.set(0,Math.atan2(-out[1],out[0]),0);me.rotateX(sg*.38);me.castShadow=!LITE;root.add(me)}}
  /* ---------- control tower ---------- */
  const tw=TP(TL/2+140,-60),TWH=LITE?62:74;{const sh=new T.Mesh(keep(new T.CylinderGeometry(4.2,6.5,TWH,LITE?10:18)),mConc);sh.position.set(tw[0],TWH/2,tw[1]);sh.castShadow=!LITE;root.add(sh);
-  const cab=new T.Mesh(keep(new T.CylinderGeometry(11,8,7,LITE?8:12)),std("twg",{color:0x2c4a5c,roughness:.1,metalness:.8,emissive:0x7fe0c0,emissiveIntensity:0}));cab.position.set(tw[0],TWH+3.5,tw[1]);root.add(cab);
+  const cabT=(()=>{const c=cvs(512,64),g=c.getContext("2d"),e=cvs(512,64),h=e.getContext("2d");const gr=g.createLinearGradient(0,0,0,64);gr.addColorStop(0,"#3c6178");gr.addColorStop(1,"#1a2c3a");g.fillStyle=gr;g.fillRect(0,0,512,64);h.fillStyle="#000";h.fillRect(0,0,512,64);
+   for(let x=0;x<512;x+=32){g.fillStyle="#9aa6ae";g.fillRect(x,0,3,64);for(let k=0;k<3;k++){h.fillStyle=R()<.5?"rgba(90,255,170,.9)":"rgba(255,190,90,.9)";h.fillRect(x+6+k*8,46+R()*6,6,4)}}h.fillStyle="rgba(255,236,200,.55)";h.fillRect(0,2,512,5);g.fillStyle="#9aa6ae";g.fillRect(0,0,512,4);g.fillRect(0,60,512,4);return[tex(c,1),tex(e,1)]})();
+  const cabM=std("twg",{map:cabT[0],emissiveMap:cabT[1],emissive:0xffffff,emissiveIntensity:.1,roughness:.08,metalness:.7});const cab=new T.Mesh(keep(new T.CylinderGeometry(11,8,7,LITE?10:20)),cabM);cab.position.set(tw[0],TWH+3.5,tw[1]);root.add(cab);
+  const walk=new T.Mesh(keep(new T.TorusGeometry(9.6,.22,5,LITE?14:28).rotateX(Math.PI/2)),mDark);walk.position.set(tw[0],TWH+.4,tw[1]);root.add(walk);
+  const sh2=new T.Mesh(keep(new T.CylinderGeometry(8.4,4.2,3.2,LITE?10:18)),mConc);sh2.position.set(tw[0],TWH-1.4,tw[1]);root.add(sh2);
+  /* rotating radar on the cab roof */const rad=new T.Group();rad.position.set(tw[0],TWH+9.6,tw[1]);const ms=new T.Mesh(keep(new T.CylinderGeometry(.5,.7,2.2,8).translate(0,1.1,0)),mDark);const bar=new T.Mesh(keep(new T.BoxGeometry(7.5,1.1,.45)),mRoof);bar.position.set(0,2.6,.3);const fd=new T.Mesh(keep(new T.BoxGeometry(.4,.4,2)),mDark);fd.position.set(0,2.2,-.8);rad.add(bar,fd);root.add(ms);ms.position.copy(rad.position);root.add(rad);spin.push([rad,1.4]);
   const top=new T.Mesh(keep(new T.CylinderGeometry(12,12,1.4,LITE?8:12)),mRoof);top.position.set(tw[0],TWH+7.6,tw[1]);root.add(top);const ant=new T.Mesh(keep(new T.CylinderGeometry(.25,.25,12,6)),mDark);ant.position.set(tw[0],TWH+14,tw[1]);root.add(ant);
-  const base=new T.Mesh(keep(new T.CylinderGeometry(14,16,9,LITE?8:14)),mConc);base.position.set(tw[0],4.5,tw[1]);root.add(base);upd.push(k=>{cab.material.emissiveIntensity=k*.55})}
+  const base=new T.Mesh(keep(new T.CylinderGeometry(14,16,9,LITE?8:14)),mConc);base.position.set(tw[0],4.5,tw[1]);root.add(base);upd.push(k=>{cabM.emissiveIntensity=.12+k*1.25})}
+ /* surveillance radar on a lattice mast beside the cargo sheds */
+ {const p=TP(TL/2+330,-250),mast=new T.Mesh(keep(new T.CylinderGeometry(1.1,3.2,26,4,6,true)),keep(new T.MeshBasicMaterial({color:0x5a6066,wireframe:true})));mast.position.set(p[0],13,p[1]);root.add(mast);
+  const r=new T.Group();r.position.set(p[0],27,p[1]);const dish=new T.Mesh(keep(new T.CylinderGeometry(7,7,4.5,16,1,true,-.7,1.4).rotateZ(Math.PI/2)),std("asr",{color:0xd8dadc,roughness:.4,metalness:.5,side:T.DoubleSide}));dish.position.z=-1;r.add(dish);root.add(r);spin.push([r,1.1]);
+  const b=new T.Sprite(new T.SpriteMaterial({map:o.glow,color:new T.Color(4,.3,.15),transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,fog:false}));keep(b.material);b.scale.setScalar(5);b.position.set(p[0],31,p[1]);root.add(b);asrB=b}
  const towerPos=new T.Vector3(tw[0],TWH+3.5,tw[1]);
  /* hangars + cargo sheds */
  {const hg=[TP(-TL/2-260,-40),TP(-TL/2-420,-45),TP(TL/2+330,-30)];hg.forEach((p,i)=>{const w=i===2?140:110,h=i===2?16:30,d=i===2?70:90;box(w,h,d,i===2?mRoof:mConc,p[0],h/2,p[1]);if(i<2){const arc=new T.Mesh(keep(new T.CylinderGeometry(d/2,d/2,w,LITE?10:18,1,false,0,Math.PI).rotateZ(Math.PI/2)),mRoof);arc.scale.set(1,.28,1);arc.position.set(p[0],h,p[1]);arc.rotation.y=yawF+Math.PI/2;arc.rotation.order="YXZ";root.add(arc)}})}
@@ -171,8 +219,10 @@ export function buildAirport(T,ap,o){
   /* approach lights + sequenced flashers at each end */
   if(!LITE||r===M)for(const e of[0,1]){const sgn=e?1:-1,base=e?L:0;for(let d=30,i=0;d<=900;d+=30,i++){for(let k=-2;k<=2;k++){const p=at(base+sgn*d,k*1.2);light(p[0],p[1],0xfff6e8,.9,-1,0,.6+d*.004)}const p=at(base+sgn*d,0);light(p[0],p[1],0xffffff,1.8,1-i/30,0,1+d*.004)}
    for(let k=-7;k<=7;k++){const p=at(base+sgn*300,k*2);light(p[0],p[1],0xfff6e8,.9,-1,0,1.8)}
+   /* REIL strobes either side of the threshold */for(const sd of[-1,1]){const p=at(e?L+2:-2,sd*(W/2+12));light(p[0],p[1],0xffffff,2.4,.985,0,1.2)}
    /* PAPI, left side 400 m in */for(let k=0;k<4;k++){const p=at(e?L-400:400,(e?1:-1)*-(W/2+15+k*9));light(p[0],p[1],0xffffff,1.6,-1,(2.5+k*.333)*D2R*(e?1:1),1)}}}
  for(const[p,q]of taxiSegs){const dx=q[0]-p[0],dz=q[1]-p[1],l=Math.hypot(dx,dz),ux=dx/l,uz=dz/l;for(let s=0;s<=l;s+=45)for(const sd of[-1,1])light(p[0]+ux*s-uz*sd*12.5,p[1]+uz*s+ux*sd*12.5,0x3a6bff,.7);if(!LITE)for(let s=15;s<l;s+=30)light(p[0]+ux*s,p[1]+uz*s,0x2cff6a,.55)}
+ /* red stop bars at the hold lines */for(const h of holds)for(let s=-10.5;s<=10.5;s+=3){const p=MP(h.al+s,h.hn+2);light(p[0],p[1],0xff2412,.8,-1,0,.3)}
  const lg=new T.BufferGeometry();lg.setAttribute("position",new T.Float32BufferAttribute(LP,3));lg.setAttribute("color",new T.Float32BufferAttribute(LC,3));lg.setAttribute("sz",new T.Float32BufferAttribute(LS,1));lg.setAttribute("ph",new T.Float32BufferAttribute(LPh,1));lg.setAttribute("pa",new T.Float32BufferAttribute(LPa,1));keep(lg);
  const lightM=keep(new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,toneMapped:false,uniforms:{on:nightU,t:timeU,pr:prU,vis:visU},
   vertexShader:`attribute vec3 color;attribute float sz,ph,pa;uniform float on,t,pr,vis;varying vec3 vC;varying float vA;
@@ -186,8 +236,8 @@ export function buildAirport(T,ap,o){
  /* apron flood-light poles with light pools */
  const glow=o.glow,poles=[];{const pg=keep(new T.CylinderGeometry(.35,.5,1,6).translate(0,.5,0));const hm=std("pole",{color:0x777b80,roughness:.5,metalness:.6});
   const n=Math.max(3,Math.round(AL/120));for(let i=0;i<n;i++){const al=-AL/2+60+i*(AL-120)/(n-1),p=TP(al,AD-6);const me=new T.Mesh(pg,hm);me.scale.set(1,28,1);me.position.set(p[0],0,p[1]);root.add(me);
-   const head=box(6,1.4,1.4,mDark,p[0],28.5,p[1],yawF,false);const sp=new T.Sprite(new T.SpriteMaterial({map:glow,color:new T.Color(3,2.5,1.8),transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,fog:false}));keep(sp.material);sp.scale.setScalar(16);sp.position.set(p[0],27.6,p[1]);root.add(sp);
-   const pp=TP(al,AD-45);const pm=new T.Mesh(keep(quad(pp[0],pp[1],90,110,yawF,0)),poolM);pm.renderOrder=-9;root.add(pm);poles.push({sp,head})}}
+   const head=box(6,1.4,1.4,mDark,p[0],28.5,p[1],yawF,false);const sp=new T.Sprite(new T.SpriteMaterial({map:glow,color:i%2?new T.Color(2.3,2.7,3.3):new T.Color(3,2.5,1.8),transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,fog:false}));keep(sp.material);sp.scale.setScalar(16);sp.position.set(p[0],27.6,p[1]);root.add(sp);
+   const pp=TP(al,AD-45);const pm=new T.Mesh(keep(quad(pp[0],pp[1],90,110,yawF,0)),i%2?poolC:poolM);pm.renderOrder=-9;root.add(pm);poles.push({sp,head})}}
  /* red obstruction lights on the tower and terminal roof */
  const obs=[];for(const p of[[tw[0],TWH+20.5,tw[1]],[...(()=>{const q=TP(-TL/2,-2);return[q[0],TH+2,q[1]]})()],[...(()=>{const q=TP(TL/2,-2);return[q[0],TH+2,q[1]]})()]]){const sp=new T.Sprite(new T.SpriteMaterial({map:glow,color:new T.Color(4,.3,.15),transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,fog:false}));keep(sp.material);sp.scale.setScalar(6);sp.position.set(...p);root.add(sp);obs.push(sp)}
  /* vehicle headlights */
@@ -203,10 +253,11 @@ export function buildAirport(T,ap,o){
   return{L,at(s){s=cl(s,0,L);let i=1;while(i<cum.length-1&&cum[i]<s)i++;const t=(s-cum[i-1])/Math.max(1e-6,cum[i]-cum[i-1]),a=p[i-1],b=p[i];return{x:lerp(a[0],b[0],t),z:lerp(a[1],b[1],t),h:hdgOf(b[0]-a[0],b[1]-a[1])}}}}
  /* ---------- per-frame ---------- */
  function update(dt,env){const k=env.night;nightU.value=Math.max(k,env.lowVis?.7:0);timeU.value+=dt;prU.value=env.pr||1;visU.value=env.lowVis?0:1;wetU.value=lerp(wetU.value,env.wet?1:0,1-Math.exp(-dt/4));
-  mGlass.emissiveIntensity=k*1.15;mGlass.color.copy(glassBase).multiplyScalar(1-k*.6);poolM.opacity=k*.55;for(const p of poles){p.sp.visible=k>.05;p.sp.material.opacity=k}
+  mGlass.emissiveIntensity=k*1.15;mGlass.color.copy(glassBase).multiplyScalar(1-k*.6);poolM.opacity=k*.55;poolC.opacity=k*.5;mLow.emissiveIntensity=k*1.1;mGlassB.emissiveIntensity=k*.7;for(const m of signs)m.emissiveIntensity=.08+k*.95;for(const m of plates)m.emissiveIntensity=.15+k*.9;for(const[o2,v]of spin)o2.rotation.y+=v*dt;if(asrB)asrB.material.opacity=(timeU.value%1.6)<.8?Math.max(k,.3):.12;for(const p of poles){p.sp.visible=k>.05;p.sp.material.opacity=k}
   const blink=(timeU.value%1.6)<.8?1:.15;for(const s of obs){s.visible=k>.05||env.lowVis;s.material.opacity=blink*Math.max(k,.3)}
   for(const m of movers){m.s=(m.s+m.v*dt)%(TL*2+160);const s=m.s,fw=s<TL+80,al=fw?-TL/2-40+s:TL/2+40-(s-TL-80),p=TP(al,fw?m.lane:m.lane+3.5);m.me.position.set(p[0],0,p[1]);m.me.rotation.y=yawF+(fw?Math.PI/2:-Math.PI/2)+Math.PI}
   for(const h of hl){h.sp.visible=k>.1;if(h.sp.visible){const v=new T.Vector3(0,1.2,-2.8).applyEuler(h.me.rotation).add(h.me.position);h.sp.position.copy(v)}}
   upd.forEach(f=>f(k))}
  function dispose(){root.removeFromParent();disp.forEach(x=>x.dispose&&x.dispose())}
- return{root,gates,towerPos,update,dispose,routeFor,TP,out,u:M.u,faceYaw,rws,M,veh,vgeo:VG,vMat,elev:ap.elev||0}}
+ const ouOf=(x,z)=>(x-TC[0])*out[0]+(z-TC[1])*out[1];
+ return{root,gates,towerPos,update,dispose,routeFor,TP,out,u:M.u,faceYaw,rws,M,veh,vgeo:VG,vMat,elev:ap.elev||0,ouOf,TH,TD}}
