@@ -8,11 +8,11 @@
 <style>html,body{margin:0;height:100%;background:#05070b;overflow:hidden;font-family:Inter,system-ui,sans-serif}#sf{position:fixed;inset:0}</style>
 </head><body>
 <!-- Standalone Stormfront screensaver. API: createStormScreensaver(canvas) -> {start, stop, strike(n), destroy}.
-     Strike 0 = Gravemaw (3D, procedural, self-hosted Three.js r170). Strikes 1-5 = atmospheric storm-city events.
-     Debug: ?sf=gravemaw or ?sfstrike=N (deterministic with &sfseed=N), ?sfauto=0 turns the auto storm cycle off. -->
+     Strike 0 = Harbour Standoff: original kaiju vs. original harbour mech (3D, procedural, self-hosted Three.js r170). Strikes 1-5 = atmospheric storm-city events.
+     Debug: ?sf=standoff (aliases knifehead, gravemaw) or ?sfstrike=N (deterministic with &sfseed=N), ?sfauto=0 turns the auto storm cycle off. -->
 <div id="sf"></div>
 <script type="module">
-import{mount}from"./stormfront.js?v=1";
+import{mount}from"./stormfront.js?v=2";
 const m=mount(document.getElementById("sf"),{RM:matchMedia("(prefers-reduced-motion: reduce)").matches});m.enter();window.STORM=m;
 <\/script>
 </body></html>

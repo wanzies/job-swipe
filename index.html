@@ -1305,7 +1305,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 <section class="screen" id="flights" aria-label="Flights"></section>
 <!-- ============ GYM (workouts; data in localStorage only, rendered by GYM while this tab is open) ============ -->
 <section class="screen" id="gym" aria-label="Gym"></section>
-<!-- ============ STORMFRONT (storm-city screensaver: stormfront.js; 2D storm layers + Gravemaw on its own WebGL layer during strike event 0 only; WebGL is freed when the tab closes) ============ -->
+<!-- ============ STORMFRONT (storm-city screensaver: stormfront.js; 2D storm layers + the Harbour Standoff (kaiju + mech) on its own WebGL layer during strike event 0 only; WebGL is freed when the tab closes) ============ -->
 <section class="screen" id="stormfront" aria-label="Stormfront"></section>
 </main>
 
@@ -2107,9 +2107,9 @@ const FLIGHTS=(()=>{let c=null,on=false,p=null;
 function enter(){on=true;if(c){c.enter();return}if(p)return;p=import("./flights.js?v=50a").then(m=>{c=m.mount($("flights"),{RM});if(on)c.enter()}).catch(e=>{p=null;console.warn("flights off:",e&&e.message);$("flights").innerHTML='<p class="mu" style="padding:28px 16px;text-align:center">Flights couldn\'t load. Check your connection, then open the tab again.</p>'})}
 function leave(){on=false;if(c)c.leave()}
 return{active:a=>a?enter():leave(),_dbg:()=>c}})();
-/* ================= STORMFRONT (storm-city screensaver; stormfront.js draws 2D layers, Gravemaw gets a WebGL layer only during strike event 0; leaving the tab frees it) ================= */
+/* ================= STORMFRONT (storm-city screensaver; stormfront.js draws 2D layers, the Harbour Standoff gets a WebGL layer only during strike event 0; leaving the tab frees it) ================= */
 const STORM=(()=>{let c=null,on=false,p=null;
-function enter(){on=true;$("stormfront").classList.add("act");if(c){c.enter();return}if(p)return;p=import("./stormfront.js?v=1").then(m=>{c=m.mount($("stormfront"),{RM});if(on)c.enter()}).catch(e=>{p=null;console.warn("stormfront off:",e&&e.message);$("stormfront").innerHTML='<p class="mu" style="padding:28px 16px;text-align:center">Stormfront couldn\'t load. Check your connection, then open the tab again.</p>'})}
+function enter(){on=true;$("stormfront").classList.add("act");if(c){c.enter();return}if(p)return;p=import("./stormfront.js?v=2").then(m=>{c=m.mount($("stormfront"),{RM});if(on)c.enter()}).catch(e=>{p=null;console.warn("stormfront off:",e&&e.message);$("stormfront").innerHTML='<p class="mu" style="padding:28px 16px;text-align:center">Stormfront couldn\'t load. Check your connection, then open the tab again.</p>'})}
 function leave(){on=false;$("stormfront").classList.remove("act");if(c)c.leave()}
 return{active:a=>a?enter():leave(),_dbg:()=>c&&c.dbg(),_ss:()=>c&&c.ss}})();
 
@@ -3639,7 +3639,7 @@ return{render,add,get T(){return T}};
 
 
 /* ================= START ================= */
-(function(){const alias={today:0,plannerS:0,todoS:0,todo:0,calS:0,cal:0,calendar:0,schedule:0,restS:0,now:0,money:0,finS:0,tasks:1,tasksS:1,taskS:1,task:1,tasklist:1,faith:2,fastS:2,quranS:2,dhikrS:2,verseS:2,namesS:2,scholarS:2,watchS:2,career:3,bondS:3,jobsS:3,world:4,worldS:4,newsS:4,race:5,redline:5,racing:5,drive:5,car:5,reef:5,reefjam:5,traffic:5,bikini:5,ship:5,shipS:5,frigate:5,game:5,garage:6,showroom:6,flights:7,flight:7,planes:7,plane:7,gym:8,gymS:8,workout:8,fitness:8,ippt:8,stormfront:9,storm:9,kaiju:9,gravemaw:9,screensaver:9},i=alias[location.hash.slice(1)]??0;
+(function(){const alias={today:0,plannerS:0,todoS:0,todo:0,calS:0,cal:0,calendar:0,schedule:0,restS:0,now:0,money:0,finS:0,tasks:1,tasksS:1,taskS:1,task:1,tasklist:1,faith:2,fastS:2,quranS:2,dhikrS:2,verseS:2,namesS:2,scholarS:2,watchS:2,career:3,bondS:3,jobsS:3,world:4,worldS:4,newsS:4,race:5,redline:5,racing:5,drive:5,car:5,reef:5,reefjam:5,traffic:5,bikini:5,ship:5,shipS:5,frigate:5,game:5,garage:6,showroom:6,flights:7,flight:7,planes:7,plane:7,gym:8,gymS:8,workout:8,fitness:8,ippt:8,stormfront:9,storm:9,kaiju:9,gravemaw:9,standoff:9,knifehead:9,screensaver:9},i=alias[location.hash.slice(1)]??0;
  cur=-1;requestAnimationFrame(()=>{go(i,true);requestAnimationFrame(()=>revealTab(i))})})();
 tick();setInterval(tick,1000);
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
