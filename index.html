@@ -1156,7 +1156,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 @media (min-width:900px){.mz-lead{display:grid;grid-template-columns:1.15fr 1fr;column-gap:20px;align-content:start}.mz-lead>*:not(.mz-img){grid-column:2}.mz-lead .mz-img{grid-column:1;grid-row:1/span 8;margin:-16px 0 -16px -14px;aspect-ratio:auto;min-height:320px}.mz-lead .mz-meta{margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.mz-load,#now .pt .st.brd{animation:none}}
 </style>
-<link href="faith2.css?v=53" rel="stylesheet"></head>
+<link href="faith2.css?v=54" rel="stylesheet"></head>
 <body data-tab="now">
 <!--
   MODERN DASHBOARD · calm warm redo (14 Dec 2026): 4 screens Faith, Doa, Tasks, Gym. Older screens below are hidden, not deleted. Was: per-tab themes (Now = airport departures board, World = 80s city-pop magazine, Redline = endless chase-cam street race, Flights = live flights in 3D) · 9 screens (Now, Tasks, Faith, Career, World, Redline, Garage, Flights, Gym), swipe sideways or use the tabs.
@@ -1226,6 +1226,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 <!-- ============ FAITH ============ -->
 <section class="screen" id="faith" aria-label="Faith"><div class="grid">
  <div class="card w4 f2-remcard" id="f2Rem"></div>
+ <div class="card w4" id="f2Recent"></div>
  <div class="card w4" id="f2Pray"></div>
  <div class="card w2"><div class="lbl">Quran tracker</div>
   <div class="row" style="justify-content:flex-start;gap:14px"><div class="pring" style="width:84px;height:84px"><svg class="ring" viewBox="0 0 84 84" width="84" height="84"><circle class="tr" cx="42" cy="42" r="36" stroke-width="7"/><circle class="pr" id="qArc" cx="42" cy="42" r="36" stroke-width="7" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><div class="c"><div class="t num" id="qPct" style="font-size:15px">0%</div></div></div>
@@ -3652,5 +3653,5 @@ tick();setInterval(tick,1000);
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 <script src="doa-data.js?v=53"></script>
-<script src="faith2.js?v=53"></script>
+<script src="faith2.js?v=54"></script>
 </body></html>
