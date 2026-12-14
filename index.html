@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://proxy.cors.dev https://api.adsbdb.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://api.open-meteo.com https://api.alquran.cloud https://api.rss2json.com https://www.channelnewsasia.com https://www.straitstimes.com; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c10"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14110e"><meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Daily</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b0c10%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22none%22 stroke=%22%232dd4bf%22 stroke-width=%223%22/%3E%3C/svg%3E">
-<link href="fonts/index.css" rel="stylesheet">
+<link href="fonts/index.css?v=53" rel="stylesheet">
 <style>
 :root{--bg:#0b0c10;--s1:#13151b;--s2:#1a1d25;--s3:#232733;--bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.12);--tx:#eceef4;--mu:#8a90a2;--mu2:#5d6274;
  --ac:#2dd4bf;--ac2:rgba(45,212,191,.14);--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--fam:#a78bfa;--r:16px;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -1155,10 +1155,11 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 @media (min-width:640px){.mz-mast{min-height:clamp(380px,52vw,520px)}}
 @media (min-width:900px){.mz-lead{display:grid;grid-template-columns:1.15fr 1fr;column-gap:20px;align-content:start}.mz-lead>*:not(.mz-img){grid-column:2}.mz-lead .mz-img{grid-column:1;grid-row:1/span 8;margin:-16px 0 -16px -14px;aspect-ratio:auto;min-height:320px}.mz-lead .mz-meta{margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.mz-load,#now .pt .st.brd{animation:none}}
-</style></head>
+</style>
+<link href="faith2.css?v=53" rel="stylesheet"></head>
 <body data-tab="now">
 <!--
-  MODERN DASHBOARD · per-tab themes (Now = airport departures board, World = 80s city-pop magazine, Redline = endless chase-cam street race, Flights = live flights in 3D) · 9 screens (Now, Tasks, Faith, Career, World, Redline, Garage, Flights, Gym), swipe sideways or use the tabs.
+  MODERN DASHBOARD · calm warm redo (14 Dec 2026): 4 screens Faith, Doa, Tasks, Gym. Older screens below are hidden, not deleted. Was: per-tab themes (Now = airport departures board, World = 80s city-pop magazine, Redline = endless chase-cam street race, Flights = live flights in 3D) · 9 screens (Now, Tasks, Faith, Career, World, Redline, Garage, Flights, Gym), swipe sideways or use the tabs.
   Quran progress, Selawat, tasks and other personal data live in this browser's localStorage only (see USER DATA KEYS). Never in the repo.
   Do not rename or clear those keys. No passcode or personal figures live in this file. Old 8-bit version: retro.html · older: classic.html
 -->
@@ -1166,7 +1167,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 <main id="pager" aria-label="Dashboard screens">
 
 <!-- ============ NOW ============ -->
-<section class="screen" id="now" aria-label="Now"><div class="grid">
+<section class="screen-off" id="now" aria-label="Now" hidden><div class="grid">
  <div class="card w4 fx-hero">
   <div class="fx-strip"><span><svg class="fx-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>DEPARTURES</span><span class="fx-sub">SIN · LOCAL TIME SGT</span></div>
   <div class="greet" id="greet">Assalamualaikum</div>
@@ -1221,11 +1222,11 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
   <p class="bk-msg" id="bakMsg" role="status" aria-live="polite"></p></div>
 </div></section>
 
-<!-- ============ TASKS (to-do list; data in localStorage only, rendered by TASKS) ============ -->
-<section class="screen" id="tasks" aria-label="Tasks"><div id="tkRoot"></div></section>
 
 <!-- ============ FAITH ============ -->
 <section class="screen" id="faith" aria-label="Faith"><div class="grid">
+ <div class="card w4 f2-remcard" id="f2Rem"></div>
+ <div class="card w4" id="f2Pray"></div>
  <div class="card w2"><div class="lbl">Quran tracker</div>
   <div class="row" style="justify-content:flex-start;gap:14px"><div class="pring" style="width:84px;height:84px"><svg class="ring" viewBox="0 0 84 84" width="84" height="84"><circle class="tr" cx="42" cy="42" r="36" stroke-width="7"/><circle class="pr" id="qArc" cx="42" cy="42" r="36" stroke-width="7" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><div class="c"><div class="t num" id="qPct" style="font-size:15px">0%</div></div></div>
    <div class="stack" style="flex:1"><div id="qpos" class="sm"></div><button class="btn pri" onclick="qOpen()">Read 1 page</button></div></div></div>
@@ -1233,6 +1234,8 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
   <div class="row"><div class="big num" id="dCount">0</div><div class="xs mu" id="dsum" style="text-align:right"></div></div>
   <div class="trees" id="gd"></div>
   <div class="row dhikr-acts" style="gap:8px"><button type="button" class="btn pri tapbig" id="dTapBtn" aria-label="Tap for SubhanAllah or Selawat">Tap</button><button type="button" class="btn" id="dReset" style="padding:18px" aria-label="Reset count">Reset</button></div></div>
+ <div class="card w4" id="f2Notes"></div>
+ <div class="card w4" id="f2Feel"></div>
  <div class="card w2" id="fastCard"><div class="lbl"><span>Fast</span><span class="pill" id="fastType">None today</span></div><div id="fast" class="sm mu">No fast flagged for today.</div></div>
  <div class="card w2 namecard" id="flip" role="button" tabindex="0" aria-label="Name of Allah, tap to reveal" onclick="this.classList.toggle('on')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('on')}">
   <div class="lbl"><span>Name of Allah</span><span class="xs mu">Tap to reveal</span></div><div class="ar" id="nAr"></div><div class="mid" id="nTr"></div>
@@ -1243,10 +1246,17 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
  <div class="card w2"><div class="lbl">A word for today</div><div class="verse" id="quote">…</div></div>
  <div class="card w2" id="blessCard" hidden><div class="lbl">Gratitude</div><div class="verse" id="bless"></div></div>
  <div class="card w4"><div class="lbl">Today's talks</div><div id="yt" class="grid" style="gap:12px"></div></div>
+ <details class="card w4 f2-set" id="f2Set"><summary><span class="lbl" style="margin:0">Sync &amp; backups</span></summary><div id="f2SetBody"></div><div id="f2DataSlot"></div></details>
 </div></section>
 
+<!-- ============ DOA (booklet "Prayers for the Anxious Heart"; content in doa-data.js, rendered by faith2.js; tap counters in dash-doa-v1) ============ -->
+<section class="screen" id="doa" aria-label="Doa"><div id="doaRoot"></div></section>
+
+<!-- ============ TASKS (to-do list; data in localStorage only, rendered by TASKS) ============ -->
+<section class="screen" id="tasks" aria-label="Tasks"><div id="tkRoot"></div></section>
+
 <!-- ============ CAREER ============ -->
-<section class="screen" id="career" aria-label="Career"><div class="grid">
+<section class="screen-off" id="career" aria-label="Career" hidden><div class="grid">
  <div class="card w2"><div class="lbl">SPF bond</div>
   <div class="row" style="justify-content:flex-start;gap:16px"><div class="pring" style="width:96px;height:96px"><svg class="ring" viewBox="0 0 96 96" width="96" height="96"><circle class="tr" cx="48" cy="48" r="41" stroke-width="8"/><circle class="pr" id="bArc" cx="48" cy="48" r="41" stroke-width="8" stroke-dasharray="257.6" stroke-dashoffset="257.6"/></svg><div class="c"><div class="t num" id="bPct" style="font-size:16px"></div><div class="s">served</div></div></div>
    <div><div class="big num" id="bond">--</div><div class="sm mu" id="bondsub"></div></div></div></div>
@@ -1258,7 +1268,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 </div></section>
 
 <!-- ============ WORLD ============ -->
-<section class="screen" id="world" aria-label="World"><div class="mag" id="mag">
+<section class="screen-off" id="world" aria-label="World" hidden><div class="mag" id="mag">
  <header class="mz-mast">
   <svg class="mz-scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
    <defs>
@@ -1298,29 +1308,23 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
  <footer class="mz-foot"><div id="mzSrc">Headlines and summaries come from the publishers' own RSS feeds. Tap a story to read it in full on their site.</div><button type="button" class="mz-btn" id="mzRe">Print a fresh issue</button></footer>
 </div></section>
 <!-- ============ REDLINE (endless chase-cam street race; rendered by RACE only while this tab is open; replaced Reef Jam, which replaced the Ship game) ============ -->
-<section class="screen" id="race" aria-label="Redline"></section>
+<section class="screen-off" id="race" aria-label="Redline" hidden></section>
 <!-- ============ GARAGE (NFSU-style showroom of the Redline Camaro; garage3d.js renders only while this tab is open; window shows real Singapore time + weather) ============ -->
-<section class="screen" id="garage" aria-label="Garage"></section>
+<section class="screen-off" id="garage" aria-label="Garage" hidden></section>
 <!-- ============ FLIGHTS (3 live flights picked daily; flights.js + flights3d.js load only when this tab opens; one WebGL renderer at a time) ============ -->
-<section class="screen" id="flights" aria-label="Flights"></section>
+<section class="screen-off" id="flights" aria-label="Flights" hidden></section>
 <!-- ============ GYM (workouts; data in localStorage only, rendered by GYM while this tab is open) ============ -->
 <section class="screen" id="gym" aria-label="Gym"></section>
 <!-- ============ STORMFRONT (storm-city screensaver: stormfront.js; 2D storm layers + the Harbour Standoff (kaiju + mech) on its own WebGL layer during strike event 0 only; WebGL is freed when the tab closes) ============ -->
-<section class="screen" id="stormfront" aria-label="Stormfront"></section>
+<section class="screen-off" id="stormfront" aria-label="Stormfront" hidden></section>
 </main>
 
 <div id="tabbar">
 <nav id="tabs" role="tablist" aria-label="Screens">
- <button role="tab" data-i="0" aria-selected="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Now</button>
- <button role="tab" data-i="1" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg>Tasks</button>
- <button role="tab" data-i="2" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>Faith</button>
- <button role="tab" data-i="3" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/></svg>Career</button>
- <button role="tab" data-i="4" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>World</button>
- <button role="tab" data-i="5" aria-selected="false" aria-label="Redline: endless street race"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="13" r="2.2"/><path d="M3.3 10.8C6 9.6 9 9 12 9s6 .6 8.7 1.8M10.4 14.6 7 20.2M13.6 14.6l3.4 5.6"/></svg>Redline</button>
- <button role="tab" data-i="6" aria-selected="false" aria-label="Garage: your car in the showroom"><svg viewBox="0 0 24 24"><path d="M3 20.5V9.2L12 4l9 5.2v11.3"/><path d="M6.5 20.5v-8.5h11v8.5M6.5 14.6h11M6.5 17.4h11"/></svg>Garage</button>
- <button role="tab" data-i="7" aria-selected="false" aria-label="Flights: live flights in 3D"><svg viewBox="0 0 24 24"><path d="M21 15.5v-1.8l-7.6-4.6V4.3a1.4 1.4 0 0 0-2.8 0v4.8L3 13.7v1.8l7.6-2.3v4.9l-2 1.5v1.4l3.4-.9 3.4.9v-1.4l-2-1.5v-4.9z"/></svg>Flights</button>
- <button role="tab" data-i="8" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Gym</button>
- <button role="tab" data-i="9" aria-selected="false" aria-label="Stormfront: storm-city screensaver"><svg viewBox="0 0 24 24"><path d="M7.5 15.5H7a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 7.1a4.2 4.2 0 0 1 .3 8.4"/><path d="M13 11.5l-2.6 4.2h3.2L11.4 20"/></svg>Stormfront</button>
+ <button role="tab" data-i="0" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>Faith</button>
+ <button role="tab" data-i="1" aria-selected="false" aria-label="Doa: prayers for the anxious heart"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13"/></svg>Doa</button>
+ <button role="tab" data-i="2" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg>Tasks</button>
+ <button role="tab" data-i="3" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Gym</button>
 </nav>
 </div>
 
@@ -1354,11 +1358,14 @@ const safeUrl=u=>/^https?:\/\//i.test(u||"")?esc(u):"#";
    jobswipe-frigate-v1      Old Ship / frigate game save. The game was replaced (Reef Jam, now Redline); keep this key, never clear it.
    jobswipe-reef-v1         Old Reef Jam taxi-history cache. Reef Jam was removed; key left in place, unused. Do not delete.
    sheetUrl, pendLog        Optional sheet logging
+   dash-faith-v1            Faith: video notes, pinned daily reminders, feelings journal, YouTube queue (faith2.js). In backups.
+   dash-doa-v1              Doa tab: today's tap counters + show/hide prefs. In backups.
+   dash-faith-sync-v1       Faith sheet web app link (+ key only if this device has no Telegram key). NOT in backups.
    dash-cal-cache-v1       Cached Today & Tomorrow calendar snapshot. Not progress; not in backups.
    Caches (not progress, safe to evict): ptCache, jobswipe-mag-v1, dash-cal-cache-v1
 */
 const QPOS_KEY="qpos",QPOS_OLD=["quran","quranPos","lastRead","quran-progress","qProgress"],QSEED_KEY="quran-seed-2-256-v1",QSEED_POS={page:42,ref:"2:256"};
-const USER_KEYS=["qpos","quran-seed-2-256-v1","dhikr","dash-tasks-v1","dash-tasks-view-v1","dash-tasks-notify-v1","dash-tasks-notified-v1","rest","jobswipe-todo","jobswipe-gym-v1","jobswipe-frigate-v1","sheetUrl","pendLog"];
+const USER_KEYS=["qpos","quran-seed-2-256-v1","dhikr","dash-tasks-v1","dash-tasks-view-v1","dash-tasks-notify-v1","dash-tasks-notified-v1","rest","jobswipe-todo","jobswipe-gym-v1","jobswipe-frigate-v1","sheetUrl","pendLog","dash-faith-v1","dash-doa-v1"];
 function LS(k,v){if(v===undefined){try{const s=localStorage.getItem(k);return s==null?null:JSON.parse(s)}catch(e){return null}}try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return v}
 function qAskPersist(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
 function qValid(raw){if(raw==null)return null;if(typeof raw==="string"){const m=raw.trim().match(/^(\d+)\s*[:：]\s*(\d+)$/);if(!m)return null;raw={ref:m[1]+":"+m[2]}}if(typeof raw!=="object")return null;
@@ -1561,7 +1568,7 @@ const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec
 const fmt12=(h,m)=>(h%12||12)+":"+pad2(m)+" "+(h>=12?"PM":"AM");
 const ymd=sgDay();
 /* free daily accent rotation (by SGT date) */
-(function(){const A=[["#2dd4bf","45,212,191"],["#60a5fa","96,165,250"],["#a78bfa","167,139,250"],["#f59e0b","245,158,11"],["#34d399","52,211,153"],["#f472b6","244,114,182"],["#38bdf8","56,189,248"]];
+(function(){const A=[["#dba65e","219,166,94"]];/* calm warm theme: one fixed accent (was a daily rotation) */
  const p=sgParts(),doy=Math.floor((Date.UTC(p.y,p.m-1,p.d)-Date.UTC(p.y,0,0))/864e5),a=A[doy%A.length],r=document.documentElement.style;
  r.setProperty("--ac",a[0]);r.setProperty("--ac2",`rgba(${a[1]},.14)`);if(a[0]==="#a78bfa")r.setProperty("--fam","#f472b6")})();
 function countUp(el,to,f){if(!el)return;f=f||(v=>Math.round(v).toLocaleString("en-SG"));if(RM||!isFinite(to)){el.textContent=f(to);return}const t0=performance.now(),d=800;
@@ -1572,16 +1579,16 @@ function spark(vals,w,h,opt){opt=opt||{};if(!vals.length)return"";const mn=Math.
  return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="display:block;height:${h}px" aria-hidden="true"><path d="${d} L${w} ${h} L0 ${h}Z" fill="var(--ac2)"/><path d="${d}" fill="none" stroke="var(--ac)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
 
 /* ================= NAV / PAGER ================= */
-const pager=$("pager"),tabsEl=$("tabs"),tabbar=$("tabbar"),SCR=[...document.querySelectorAll(".screen")],TABS=[...document.querySelectorAll("#tabs button")],NAMES=["Now","Tasks","Faith","Career","World","Redline","Garage","Flights","Gym","Stormfront"];
+const pager=$("pager"),tabsEl=$("tabs"),tabbar=$("tabbar"),SCR=[...document.querySelectorAll(".screen")],TABS=[...document.querySelectorAll("#tabs button")],NAMES=SCR.map(x=>x.getAttribute("aria-label")||x.id);
 let cur=0;const inited=new Set();
 function updateTabFades(){if(!tabbar||!tabsEl)return;const max=tabsEl.scrollWidth-tabsEl.clientWidth;tabbar.classList.toggle("fade-l",tabsEl.scrollLeft>4);tabbar.classList.toggle("fade-r",max>4&&tabsEl.scrollLeft<max-4)}
 function revealTab(i){const t=TABS[i];if(t)t.scrollIntoView({inline:"center",block:"nearest",behavior:RM?"auto":"smooth"});updateTabFades()}
 function go(i,instant){i=Math.max(0,Math.min(SCR.length-1,i));pager.scrollTo({left:i*pager.clientWidth,behavior:instant||RM?"auto":"smooth"});setCur(i)}
 const THEMEC={now:"#050506",world:"#1a0833",race:"#06060f",garage:"#03050b",flights:"#040a14",stormfront:"#05070b"};
 function setTheme(id){document.body.dataset.tab=id;const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",THEMEC[id]||"#0b0c10")}
-function setCur(i){if(i===cur&&inited.has(i))return;cur=i;TABS.forEach((t,k)=>t.setAttribute("aria-selected",k===i?"true":"false"));$("hdT").textContent=NAMES[i];setTheme(SCR[i].id);
- history.replaceState(null,"","#"+SCR[i].id);/* one WebGL scene at a time (iOS memory): opening Redline frees the Garage renderer and vice versa; Flights frees both, and leaving Flights disposes its own */
- if(i===5)GARAGE.release();if(i===6)RACE.release();if(i===7||i===9){RACE.release();GARAGE.release()}RACE.active(i===5);GARAGE.active(i===6);FLIGHTS.active(i===7);GYM.active(i===8);STORM.active(i===9);initScreen(i);if(i===4)MAG.touch();revealTab(i)}
+function setCur(i){if(i===cur&&inited.has(i))return;cur=i;const id=SCR[i].id;TABS.forEach((t,k)=>t.setAttribute("aria-selected",k===i?"true":"false"));$("hdT").textContent=NAMES[i];setTheme(id);
+ history.replaceState(null,"","#"+id);/* Redline, Garage, Flights, Stormfront, Now, Career and World are off the nav (14 Dec 2026); their code stays but never activates, so their scripts never load */
+ GYM.active(id==="gym");if(typeof FAITH2!=="undefined")FAITH2.active(id);initScreen(i);revealTab(i)}
 TABS.forEach(t=>t.onclick=()=>go(+t.dataset.i));
 /* Tab swipe helper: overflow-x:clip on .screen stops 2D list panning. A clearly horizontal swipe still drives #pager. Do not set touch-action:pan-y on .screen — that blocks tab swipes. */
 (function(){let st=null;const MIN=14,LOCK=1.15;
@@ -1602,13 +1609,13 @@ addEventListener("keydown",e=>{if(document.querySelector(".shm.on,.cbt.on"))retu
  if(e.target.closest&&e.target.closest("input,textarea,select"))return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1)});
 function lazyFrames(root){root.querySelectorAll("iframe[data-src]").forEach(f=>{f.src=f.dataset.src;f.removeAttribute("data-src")})}
 function initScreen(i){if(i!==cur)return;lazyFrames(SCR[i]);if(inited.has(i))return;inited.add(i);
- if(i===3)loadJobs()}
+ if(SCR[i].id==="career")loadJobs()}
 
 /* ================= CLOCK + TICK ================= */
 const PT={today:null,tom:null};let FASTT=null;
 function tick(){const now=Date.now(),p=sgParts(now);
  clockSet(p);if(p.h===0&&p.min===0&&p.s<2)dateHeader();
- $("hdM").textContent=cur===0?"":`${fmt12(p.h,p.min)}`;
+ $("hdM").textContent=`${fmt12(p.h,p.min)}`;
  $("greet").textContent=(p.h<5?"Late night":p.h<12?"Good morning":p.h<15?"Good afternoon":p.h<19?"Good evening":"Good night")+", Syazwan";
  prayerTick(now);fastTick(now);refreshTick(now)}
 /* ================= SPLIT-FLAP DISPLAY (Now tab clock + date) ================= */
@@ -1627,7 +1634,7 @@ const FLAP=(()=>{const DIG="0123456789",ABC=" ABCDEFGHIJKLMNOPQRSTUVWXYZ01234567
   if(!anim){paint(t,c);return}t.q=path(t.busy&&t.q.length?t.q[t.q.length-1]:t.ch,c,o.cycle);if(!t.busy)step(t)}
  return{tile,set,paint}})();
 const CLK={tiles:null,date:null,lastLbl:""};
-function flapAnim(){return !RM&&cur<=0&&document.visibilityState!=="hidden"}
+function flapAnim(){return !RM&&SCR[cur]&&SCR[cur].id==="now"&&document.visibilityState!=="hidden"}
 function clockInit(){const el=$("clock");if(!el||CLK.tiles)return;el.innerHTML="";const T=[];
  const sep=()=>{const s=document.createElement("span");s.className="fsep";s.setAttribute("aria-hidden","true");s.innerHTML="<i></i><i></i>";return s};
  [["",0],["",0],null,["",0],["",0],null,["s",0],["s",0]].forEach(x=>{if(!x){el.appendChild(sep());return}const t=FLAP.tile(x[0]);T.push(t);el.appendChild(t)});CLK.tiles=T}
@@ -1691,7 +1698,7 @@ function fastTick(n){if(!FASTT)return;const {st,en,t}=FASTT;let tgt,lbl,ml;
 function renderYT(){let h="";const mine=[{n:"Nurul Asror",id:"UCKbkIWJiGciz7ACCGeQkAMw"}];
  (D.videos||[]).forEach(v=>h+=`<div class="w2"><div class="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}${v.start?"?start="+(+v.start):""}" title="${esc(v.title)}" loading="lazy" allowfullscreen></iframe></div><div class="vt">${esc(v.title)}</div></div>`);
  mine.forEach(c=>h+=`<div class="w2"><div class="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/videoseries?list=UU${c.id.slice(2)}" title="Latest from ${esc(c.n)}" loading="lazy" allowfullscreen></iframe></div><div class="vt">Latest from ${esc(c.n)}</div></div>`);
- $("yt").innerHTML=h;if(cur===1)lazyFrames(SCR[1])}
+ $("yt").innerHTML=h;if(SCR[cur]&&SCR[cur].id==="faith")lazyFrames(SCR[cur])}
 function clockSvg(){return `<svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--s3)" stroke-width="6"/><path d="M50 6 A44 44 0 0 1 58.2 6.8" fill="none" stroke="var(--bad)" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="50" y2="14" stroke="var(--tx)" stroke-width="4" stroke-linecap="round"/><line x1="50" y1="50" x2="54" y2="18" stroke="var(--bad)" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="var(--tx)"/></svg>`}
 function renderWorld(W){$("wcar").innerHTML=W.map((x,i)=>{let viz="";
  if(x.kind==="clock")viz=`<div class="row" style="justify-content:flex-start;gap:14px">${clockSvg()}<div class="big num">${esc(x.big||"")}</div></div>`;
@@ -3639,9 +3646,11 @@ return{render,add,get T(){return T}};
 
 
 /* ================= START ================= */
-(function(){const alias={today:0,plannerS:0,todoS:0,todo:0,calS:0,cal:0,calendar:0,schedule:0,restS:0,now:0,money:0,finS:0,tasks:1,tasksS:1,taskS:1,task:1,tasklist:1,faith:2,fastS:2,quranS:2,dhikrS:2,verseS:2,namesS:2,scholarS:2,watchS:2,career:3,bondS:3,jobsS:3,world:4,worldS:4,newsS:4,race:5,redline:5,racing:5,drive:5,car:5,reef:5,reefjam:5,traffic:5,bikini:5,ship:5,shipS:5,frigate:5,game:5,garage:6,showroom:6,flights:7,flight:7,planes:7,plane:7,gym:8,gymS:8,workout:8,fitness:8,ippt:8,stormfront:9,storm:9,kaiju:9,gravemaw:9,standoff:9,knifehead:9,screensaver:9},i=alias[location.hash.slice(1)]??0;
+(function(){/* hash name -> screen id. Old hashes (#now, #race, #flights, #stormfront, ...) fall back to Faith */const alias={faith:"faith",fastS:"faith",quranS:"faith",dhikrS:"faith",verseS:"faith",namesS:"faith",scholarS:"faith",watchS:"faith",notes:"faith",journal:"faith",feelings:"faith",reminders:"faith",doa:"doa",dua:"doa",doas:"doa",duas:"doa",prayers:"doa",booklet:"doa",tasks:"tasks",tasksS:"tasks",taskS:"tasks",task:"tasks",tasklist:"tasks",todo:"tasks",todoS:"tasks",gym:"gym",gymS:"gym",workout:"gym",fitness:"gym",ippt:"gym"},sid=alias[location.hash.slice(1)]||"faith",i=Math.max(0,SCR.findIndex(x=>x.id===sid));
  cur=-1;requestAnimationFrame(()=>{go(i,true);requestAnimationFrame(()=>revealTab(i))})})();
 tick();setInterval(tick,1000);
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
+<script src="doa-data.js?v=53"></script>
+<script src="faith2.js?v=53"></script>
 </body></html>
