@@ -203,7 +203,7 @@ function onDoaChange(e){if(e.target.id==="doaTr"){D2.tr=e.target.checked;saveD()
 const PK="dash-share-pref-v1";
 ICON.share='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>';
 const shareBtn=id=>'<button type="button" class="f2-pin f2-shr" data-act="share" data-id="'+esc(id)+'" aria-label="Share this video with notes" title="Share">'+ICON.share+"</button>";
-function loadP(){let o=null;try{o=JSON.parse(localStorage.getItem(PK)||"null")}catch(e){}o=o&&typeof o==="object"?o:{};return{notes:o.notes!==false,doas:o.doas!==false,my:o.my!==false}}
+function loadP(){let o=null;try{o=JSON.parse(localStorage.getItem(PK)||"null")}catch(e){}o=o&&typeof o==="object"?o:{};return{notes:o.notes!==false,doas:o.doas!==false,my:o.my!==false,mode:o.mode==="full"?"full":"short"}}
 function saveP(p){try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}
 function vidLink(v){const id=ytId(v.url)||(/^yt_[\w-]{11}$/.test(v.id||"")?v.id.slice(3):"");return v.url&&/^https?:\/\//i.test(v.url)?String(v.url).trim():(id?"https://www.youtube.com/watch?v="+id:"")}
 function shareParts(v){const one=s=>String(s==null?"":s).replace(/\s+/g," ").trim();
@@ -223,37 +223,55 @@ function shareText(P,o,fmt,max){const B=s=>fmt==="wa"?"*"+s+"*":s,I=s=>fmt==="wa
  if(dl.length)dB=pack(dl,"\n\n",Math.max(80,room-B("Doas").length-4));
  let out=hs;if(nB)out+="\n\n"+B("Key notes")+"\n"+nB;if(dB)out+="\n\n"+B("Doas")+"\n"+dB;out+=myB;
  return out.length>max?out.slice(0,max-1).trimEnd()+"…":out}
-/* keep each message comfortably under what a wa.me / t.me link will carry (Arabic expands about 6x when encoded) */
-function shareFit(P,o,fmt){let m=3500,t;for(;;){t=shareText(P,o,fmt,m);if(encodeURIComponent(t+P.link).length<=7000||m<=500)return t;m=Math.floor(m*.85)}}
-function shareLinks(P,o){const wa=shareFit(P,o,"wa"),tg=shareFit(P,o,"tg");
- return{wa,tg,waUrl:"https://wa.me/?text="+encodeURIComponent(wa),
-  tgUrl:P.link?"https://t.me/share/url?url="+encodeURIComponent(P.link)+"&text="+encodeURIComponent(tg):"https://t.me/share/url?url="+encodeURIComponent(tg)}}
+/* Full version (WhatsApp, Copy in Full mode): capped at about 2500 characters, and short enough once encoded (Arabic grows about 6x) */
+const FULL_MAX=2500,FULL_ENC=7000,TG_TEXT_MAX=700,TG_URL_MAX=1850;
+function shareFit(P,o,fmt){let m=FULL_MAX,t;for(;;){t=shareText(P,o,fmt,m);if(encodeURIComponent(t+P.link).length<=FULL_ENC||m<=500)return t;m=Math.floor(m*.85)}}
+/* Short version (Telegram): title, 3-4 key points, 1-2 doas without Arabic, short my-notes. Tightens step by step until the text is
+   at most about 700 characters AND the whole t.me link is under about 1850 characters. */
+function shareShort(P,o){const clip=(s,n)=>s.length>n?s.slice(0,Math.max(1,n-1)).trimEnd()+"…":s;
+ const tgUrl=t=>P.link?"https://t.me/share/url?url="+encodeURIComponent(P.link)+"&text="+encodeURIComponent(t):"https://t.me/share/url?url="+encodeURIComponent(t);
+ const build=L=>{const out=[clip(P.title,110)];
+  if(o.notes&&P.notes.length){const k=Math.min(L.n,P.notes.length);out.push("","Key points",...P.notes.slice(0,k).map(x=>"• "+clip(x,L.nc)));if(P.notes.length>k)out.push("…("+(P.notes.length-k)+" more point"+(P.notes.length-k>1?"s":"")+")")}
+  if(o.doas&&P.doas.length){const k=Math.min(L.d,P.doas.length);
+   if(k){out.push("","Doas",...P.doas.slice(0,k).map(d=>{const a=d.tr?clip(d.tr,70):"",b=d.en?clip(d.en,L.nc):"";return "• "+(a&&b?a+" — "+b:a||b||clip(d.ar,60))}))}
+   if(P.doas.length>k)out.push("…("+(P.doas.length-k)+" more doa"+(P.doas.length-k>1?"s":"")+")")}
+  if(o.my&&P.my){out.push("","My notes",clip(P.my.replace(/\s+/g," "),L.my))}
+  return out.join("\n")};
+ const levels=[{n:4,nc:90,d:2,my:200},{n:3,nc:80,d:2,my:160},{n:3,nc:70,d:1,my:120},{n:2,nc:60,d:1,my:80},{n:2,nc:50,d:1,my:50},{n:1,nc:40,d:0,my:40}];let t="";
+ for(const L of levels){t=build(L);if(t.length<=TG_TEXT_MAX&&tgUrl(t).length<=TG_URL_MAX)break}
+ return{text:t,url:tgUrl(t)}}
+function shareLinks(P,o){const wa=shareFit(P,o,"wa"),plain=shareFit(P,o,"tg"),sg=shareShort(P,o);
+ return{wa,plain,short:sg.text,shortShown:(P.link?P.link+"\n":"")+sg.text,waUrl:"https://wa.me/?text="+encodeURIComponent(wa),tgUrl:sg.url}}
 const sh={id:"",from:null,el:null};
 function shareEl(){if(sh.el)return sh.el;const d=document.createElement("div");d.id="f2Share";d.className="f2-sh";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","f2ShT");
  d.innerHTML='<div class="f2-sh-bd" data-sh="close"></div><div class="f2-sh-p"><div class="f2-sh-hd"><h3 id="f2ShT">Share with notes</h3><button type="button" class="f2-x" data-sh="close" aria-label="Close">'+ICON.x+'</button></div><div class="f2-sh-vt" id="f2ShV"></div>'+
   '<div class="f2-sh-opts" role="group" aria-label="What to include"><label class="f2-sh-o"><input type="checkbox" data-shk="notes"><span>Auto notes</span></label><label class="f2-sh-o"><input type="checkbox" data-shk="doas"><span>Doas</span></label><label class="f2-sh-o"><input type="checkbox" data-shk="my"><span>My notes</span></label></div>'+
-  '<div class="f2-sh-l">Preview</div><pre class="f2-sh-pre" id="f2ShPre" dir="auto" tabindex="0" aria-label="Message preview"></pre><div class="f2-sh-meta" id="f2ShMeta"></div>'+
-  '<div class="f2-sh-btns"><a class="f2-shb wa" id="f2ShWa" target="_blank" rel="noopener">WhatsApp</a><a class="f2-shb tg" id="f2ShTg" target="_blank" rel="noopener">Telegram</a><button type="button" class="f2-shb more" data-sh="more" id="f2ShMore">More…</button><button type="button" class="f2-shb cp" data-sh="copy">Copy</button></div></div>';
+  '<div class="f2-sh-l"><span>Preview</span><div class="f2-seg" role="group" aria-label="Preview version"><button type="button" data-shm="short">Short</button><button type="button" data-shm="full">Full</button></div></div><pre class="f2-sh-pre" id="f2ShPre" dir="auto" tabindex="0" aria-label="Message preview"></pre><div class="f2-sh-meta" id="f2ShMeta"></div>'+
+  '<div class="f2-sh-btns"><div class="f2-shw"><a class="f2-shb wa" id="f2ShWa" target="_blank" rel="noopener">WhatsApp</a><small>Full notes</small></div><div class="f2-shw"><a class="f2-shb tg" id="f2ShTg" target="_blank" rel="noopener">Telegram</a><small>Short summary · use Copy for full notes</small></div><div class="f2-shw"><button type="button" class="f2-shb more" data-sh="more" id="f2ShMore">More…</button></div><div class="f2-shw cpw"><button type="button" class="f2-shb cp" data-sh="copy">Copy</button><small id="f2ShCpH">Copies the version shown</small></div></div></div>';
  document.body.appendChild(d);sh.el=d;
- d.addEventListener("click",e=>{const b=e.target.closest("[data-sh]");if(!b)return;const a=b.dataset.sh;if(a==="close")closeShare();else if(a==="copy")shareCopy();else if(a==="more")shareMore()});
+ d.addEventListener("click",e=>{const m=e.target.closest("[data-shm]");if(m){const p=loadP();p.mode=m.dataset.shm==="full"?"full":"short";saveP(p);shareUpdate();return}const b=e.target.closest("[data-sh]");if(!b)return;const a=b.dataset.sh;if(a==="close")closeShare();else if(a==="copy")shareCopy();else if(a==="more")shareMore()});
  d.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.shk;if(!k)return;const p=loadP();p[k]=e.target.checked;saveP(p);shareUpdate()});
  d.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();closeShare();return}
   if(e.key==="Tab"){const f=[...d.querySelectorAll("button,a[href],input:not(:disabled),pre")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
- const m=d.querySelector("#f2ShMore");if(!navigator.share)m.hidden=true;return d}
+ const m=d.querySelector("#f2ShMore");const w=m.closest(".f2-shw");if(!navigator.share){m.hidden=true;w.hidden=true}return d}
 function shareOpts(P){const p=loadP();return{notes:p.notes&&P.notes.length>0,doas:p.doas&&P.doas.length>0,my:p.my&&!!P.my}}
-function shareUpdate(){const v=F.videos[sh.id];if(!v||v.del){closeShare();return}const d=shareEl(),P=shareParts(v),o=shareOpts(P),L=shareLinks(P,o),p=loadP();
+function shareShown(){const L=sh.L;return L?(loadP().mode==="full"?L.wa:L.shortShown):""}
+function shareUpdate(){const v=F.videos[sh.id];if(!v||v.del){closeShare();return}const d=shareEl(),P=shareParts(v),o=shareOpts(P),L=shareLinks(P,o),p=loadP();sh.L=L;sh.P=P;
  d.querySelector("#f2ShV").textContent=P.title;
  const have={notes:P.notes.length>0,doas:P.doas.length>0,my:!!P.my};
  d.querySelectorAll("[data-shk]").forEach(i=>{const k=i.dataset.shk;i.checked=!!(p[k]&&have[k]);i.disabled=!have[k];const lb=i.closest("label");lb.classList.toggle("off",!have[k]);const s=lb.querySelector("span");const base={notes:"Auto notes",doas:"Doas",my:"My notes"}[k];s.textContent=have[k]?base+(k==="notes"?" ("+P.notes.length+")":k==="doas"?" ("+P.doas.length+")":""):base+" · none yet"});
- d.querySelector("#f2ShPre").textContent=L.wa;
- d.querySelector("#f2ShMeta").textContent=L.wa.length+" characters"+(L.wa.endsWith("…")||/…and \d+ more/.test(L.wa)?" · shortened to fit":"")+" · Telegram sends the same without the bold marks";
- d.querySelector("#f2ShWa").href=L.waUrl;d.querySelector("#f2ShTg").href=L.tgUrl;sh.L=L;sh.P=P}
+ d.querySelectorAll("[data-shm]").forEach(b=>{const on=b.dataset.shm===p.mode;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ const full=p.mode==="full",t=shareShown();
+ d.querySelector("#f2ShPre").textContent=t;
+ d.querySelector("#f2ShMeta").textContent=full?t.length+" characters · this is what WhatsApp sends"+(/…$|…and \d+ more/.test(t)?" (shortened to fit)":""):t.length+" characters · this is what Telegram sends";
+ d.querySelector("#f2ShCpH").textContent=full?"Copies the full version":"Copies the short version";
+ d.querySelector("#f2ShWa").href=L.waUrl;d.querySelector("#f2ShTg").href=L.tgUrl}
 function openShare(id,from){const v=F.videos[id];if(!v||v.del)return;flushMy();sh.id=id;sh.from=from||document.activeElement;const d=shareEl();shareUpdate();d.hidden=false;document.documentElement.classList.add("f2-sh-lock");const c=d.querySelector(".f2-x");if(c)c.focus()}
 function closeShare(){if(!sh.el||sh.el.hidden)return;sh.el.hidden=true;document.documentElement.classList.remove("f2-sh-lock");const f=sh.from;sh.from=null;if(f&&f.isConnected)try{f.focus()}catch(e){}}
-async function shareCopy(){const t=sh.L&&sh.L.wa;if(!t)return;let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
+async function shareCopy(){const t=shareShown();if(!t)return;let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
  if(!ok){try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand("copy");ta.remove()}catch(e){}}
- toast2(ok?"Copied to clipboard":"Couldn’t copy. Select the preview text and copy it by hand")}
-async function shareMore(){if(!navigator.share||!sh.L)return;const P=sh.P;try{await navigator.share(P.link?{title:P.title,text:sh.L.tg,url:P.link}:{title:P.title,text:sh.L.tg})}catch(e){if(e&&e.name!=="AbortError")toast2("Couldn’t open the share menu")}}
+ toast2(ok?"Copied "+(loadP().mode==="full"?"full":"short")+" version":"Couldn’t copy. Select the preview text and copy it by hand")}
+async function shareMore(){if(!navigator.share||!sh.L)return;const P=sh.P,txt=loadP().mode==="full"?sh.L.plain:sh.L.short;try{await navigator.share(P.link?{title:P.title,text:txt,url:P.link}:{title:P.title,text:txt})}catch(e){if(e&&e.name!=="AbortError")toast2("Couldn’t open the share menu")}}
 
 /* ---------------- Recently watched: refresh button (same code path as Sync now) ---------------- */
 async function refreshRecent(){if(ui.rBusy)return;
