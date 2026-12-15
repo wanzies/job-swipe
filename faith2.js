@@ -23,7 +23,7 @@ let D2=loadD();const saveD=()=>{try{localStorage.setItem(DK,JSON.stringify(D2))}
 const live=t=>Object.values(F[t]).filter(r=>r&&!r.del);
 function put(t,row){row.u=Math.max(now(),(F[t][row.id]&&F[t][row.id].u||0)+1);F[t][row.id]=row;saveF();queueSync()}
 function del(t,id){const r=F[t][id];if(!r)return;put(t,{id,del:1,u:0})}
-let tt;function toast2(m){let el=$("f2Toast");if(!el){el=document.createElement("div");el.id="f2Toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2600)}
+let tt;function toast2(m,ms){let el=$("f2Toast");if(!el){el=document.createElement("div");el.id="f2Toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),ms||2600)}
 const fmtDay=ms=>{const p=sgParts(ms);return p.d+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][p.m-1]+" "+p.y};
 const fmtWhen=ms=>{const p=sgParts(ms),t=sgParts();const same=p.y===t.y&&p.m===t.m&&p.d===t.d;return (same?"Today":fmtDay(ms))+", "+fmt12(p.h,p.min)};
 const ytId=u=>{const m=String(u||"").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/i);return m?m[1]:""};
@@ -62,7 +62,7 @@ function renderPray(){const el=$("f2Pray");if(!el)return;if(typeof PT==="undefin
  el.innerHTML='<div class="lbl"><span>Prayer times</span><span class="xs mu">Singapore · MUIS</span></div><div class="f2-next"><div><div class="xs mu">Next</div><div class="f2-nn">'+esc(nm)+'</div></div><div class="f2-cd num">'+(hh?hh+"h "+String(mm).padStart(2,"0")+"m":mm+"m")+'</div></div><div class="f2-pts">'+PN.map(([k,nmy],i)=>'<div class="f2-pt'+(i===ni?" nx":"")+(T[i]<=n?" past":"")+'"><span>'+esc(nmy)+'</span><b class="num">'+esc(PT.today[k])+"</b></div>").join("")+"</div>"}
 
 /* ---------------- Faith: video notes ---------------- */
-const ui={edit:"",open:new Set(),feelN:15,mood:"",rOpen:{},recN:5};
+const ui={edit:"",open:new Set(),feelN:15,mood:"",rOpen:{},recN:5,rBusy:false};
 function statusOf(v){const q=F.queue[v.id];if(v.status==="pending"||v.status==="failed")return v.status;if(!v.status&&q&&!q.del)return q.status;return v.status||"done"}
 function noteRow(v,n){const pid="note:"+v.id+":"+n.id;return '<li class="f2-note"><span>'+esc(n.t)+"</span>"+pinBtn(pid,"note")+"</li>"}
 function doaRow(v,d){const pid="vdoa:"+v.id+":"+d.id;return '<li class="f2-vdoa">'+(d.ar?'<div class="f2-ar" lang="ar" dir="rtl">'+esc(d.ar)+"</div>":"")+(d.tr?'<div class="f2-tr">'+esc(d.tr)+"</div>":"")+(d.en?'<div class="f2-en">'+esc(d.en)+"</div>":"")+'<div class="f2-rs"><span>Doa learnt</span>'+pinBtn(pid,"doa")+"</div></li>"}
@@ -82,13 +82,14 @@ function renderNotes(){const el=$("f2Notes");if(!el)return;const V=live("videos"
    '<div class="f2-vb">'+(st==="pending"?'<p class="f2-hint">Queued for extraction. The notes will fill in here automatically.</p>':"")+(st==="failed"?'<p class="f2-hint">'+esc(v.err||(F.queue[v.id]&&F.queue[v.id].err)||"The video’s captions couldn’t be read.")+' <button type="button" class="f2-lnk" data-act="retry" data-id="'+esc(v.id)+'">Try again</button></p>':"")+
    ((v.notes||[]).length?'<div class="f2-sub">Key notes</div><ul class="f2-notes">'+v.notes.map(n=>noteRow(v,n)).join("")+"</ul>":"")+
    ((v.doas||[]).length?'<div class="f2-sub">Doas learnt</div><ul class="f2-vdoas">'+v.doas.map(d=>doaRow(v,d)).join("")+"</ul>":"")+
-   '<div class="f2-acts">'+(v.url?'<a class="btn sm ghost" href="'+safeUrl(v.url)+'" target="_blank" rel="noopener">Watch ↗</a>':"")+'<button type="button" class="btn sm ghost" data-act="edit" data-id="'+esc(v.id)+'">'+ICON.edit+" Edit</button></div></div></details>"}).join("");
+   '<div class="f2-acts">'+(v.url?'<a class="btn sm ghost" href="'+safeUrl(v.url)+'" target="_blank" rel="noopener">Watch ↗</a>':"")+'<button type="button" class="btn sm ghost" data-act="edit" data-id="'+esc(v.id)+'">'+ICON.edit+" Edit</button>"+'<button type="button" class="btn sm ghost" data-act="share" data-id="'+esc(v.id)+'">'+ICON.share+" Share</button></div></div></details>"}).join("");
  el.innerHTML=h}
 function onNotesClick(e){const b=e.target.closest("[data-act],[data-pin]");if(!b)return;
  if(b.dataset.pin!==undefined){e.preventDefault();const id=b.dataset.pin,info=pinInfo(id)||{};togglePin(id,info);return}
  const a=b.dataset.act,form=b.closest("form");
  if(a==="new"){ui.edit="new";renderNotes();const t=$("f2Notes").querySelector('[name=title]');if(t)t.focus()}
  else if(a==="edit"){ui.edit=b.dataset.id;renderNotes()}
+ else if(a==="share"){openShare(b.dataset.id,b)}
  else if(a==="cancel"){ui.edit="";renderNotes()}
  else if(a==="dadd"){const dl=form.querySelector(".f2-dl"),i=dl.children.length,w=document.createElement("div");w.innerHTML=editor({notes:[],doas:[{}]}).match(/<fieldset[\s\S]*?<\/fieldset>/)[0].replace('data-di="0"','data-di="'+i+'"').replace("Doa 1","Doa "+(i+1));dl.appendChild(w.firstChild);dl.lastChild.querySelector("textarea").focus()}
  else if(a==="drm"){b.closest("fieldset").remove()}
@@ -120,21 +121,23 @@ function recentCard(v,first){const vid=ytId(v.url)||(/^yt_[\w-]{11}$/.test(v.id)
   nn=(v.notes||[]).length,nd=(v.doas||[]).length,has=nn||nd,wm=watchedMs(v),meta=[v.channel,wm?"Watched "+fmtDay(wm):""].filter(Boolean).join(" · "),
   open=ui.rOpen[v.id]!==undefined?ui.rOpen[v.id]:first,ttl=v.title||"Untitled video";
  const th=vid?'<img class="f2-th" alt="" loading="lazy" src="https://i.ytimg.com/vi/'+esc(vid)+'/mqdefault.jpg">':'<span class="f2-th f2-thx" aria-hidden="true">'+ICON.play+"</span>";
- return '<article class="f2-vid f2-rc" data-rid="'+esc(v.id)+'"><div class="f2-vh">'+(link?'<a class="f2-thl" href="'+esc(link)+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'+th+"</a>":th)+'<div class="f2-vm"><div class="f2-vt">'+(link?'<a class="f2-vtl" href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(ttl)+"</a>":esc(ttl))+'</div><div class="xs mu">'+esc(meta)+"</div></div></div>"+
+ return '<article class="f2-vid f2-rc" data-rid="'+esc(v.id)+'"><div class="f2-vh">'+(link?'<a class="f2-thl" href="'+esc(link)+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'+th+"</a>":th)+'<div class="f2-vm"><div class="f2-vt">'+(link?'<a class="f2-vtl" href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(ttl)+"</a>":esc(ttl))+'</div><div class="xs mu">'+esc(meta)+"</div></div>"+shareBtn(v.id)+"</div>"+
   (has?'<details class="f2-rn" data-rn="'+esc(v.id)+'"'+(open?" open":"")+"><summary>Notes from the video<span>"+[nn?nn+" note"+(nn>1?"s":""):"",nd?nd+" doa"+(nd>1?"s":""):""].filter(Boolean).join(" · ")+"</span></summary>"+
    (nn?'<ul class="f2-notes">'+v.notes.map(n=>noteRow(v,n)).join("")+"</ul>":"")+(nd?'<div class="f2-sub">Doas learnt</div><ul class="f2-vdoas">'+v.doas.map(d=>doaRow(v,d)).join("")+"</ul>":"")+"</details>"
    :'<p class="f2-hint f2-nocap">No captions — add your own notes</p>')+
   '<div class="f2-mylbl"><label for="f2my_'+esc(v.id)+'">My notes</label><span class="f2-sv" data-mysv="'+esc(v.id)+'" role="status" aria-live="polite"></span></div><textarea class="f2-in f2-my" id="f2my_'+esc(v.id)+'" data-my="'+esc(v.id)+'" rows="3" placeholder="What stayed with you? Your notes save automatically.">'+esc(v.mynotes||"")+"</textarea></article>"}
 function renderRecent(){const el=$("f2Recent");if(!el)return;
  const a=document.activeElement,keep=a&&a.dataset&&a.dataset.my&&el.contains(a)?{id:a.dataset.my,s:a.selectionStart,e:a.selectionEnd}:null;flushMy();
- const L=recentList();let h='<div class="lbl"><span>Recently watched</span><span class="xs mu">'+(L.length?"Newest first":"Updated each morning")+"</span></div>";
+ const L=recentList();let h='<div class="lbl"><span>Recently watched</span><span class="f2-lblr"><span class="xs mu">'+(L.length?"Newest first":"Updated each morning")+'</span><button type="button" class="f2-rf'+(ui.rBusy?" spin":"")+'" data-act="rrefresh"'+(ui.rBusy?" disabled":"")+' aria-label="'+(ui.rBusy?"Refreshing…":"Refresh recently watched")+'" title="Refresh">'+ICON.sync+"</button></span></div>";
  if(!L.length)h+='<p class="f2-empty">New videos appear here each morning. Islamic videos you’ve watched show up with notes, and a space for your own.</p>';
  else h+=L.slice(0,ui.recN).map((v,i)=>recentCard(v,i===0)).join("")+(L.length>ui.recN?'<button type="button" class="btn sm ghost f2-more" data-act="rmore">Show '+Math.min(10,L.length-ui.recN)+" older</button>":"");
  el.innerHTML=h;
  if(keep){const t=el.querySelector('[data-my="'+(window.CSS&&CSS.escape?CSS.escape(keep.id):keep.id)+'"]');if(t){t.focus();try{t.setSelectionRange(keep.s,keep.e)}catch(x){}}}}
 function onRecentClick(e){const b=e.target.closest("[data-pin],[data-act]");if(!b)return;
  if(b.dataset.pin!==undefined){e.preventDefault();togglePin(b.dataset.pin,pinInfo(b.dataset.pin)||{});return}
- if(b.dataset.act==="rmore"){ui.recN+=10;renderRecent()}}
+ if(b.dataset.act==="rmore"){ui.recN+=10;renderRecent()}
+ else if(b.dataset.act==="rrefresh"){e.preventDefault();refreshRecent()}
+ else if(b.dataset.act==="share"){e.preventDefault();openShare(b.dataset.id,b)}}
 function onRecentInput(e){const t=e.target;if(!t.dataset||t.dataset.my===undefined)return;
  if(pendMy.t&&pendMy.id!==t.dataset.my)flushMy();pendMy.id=t.dataset.my;pendMy.val=t.value;clearTimeout(pendMy.t);
  const sv=document.querySelector('[data-mysv="'+(window.CSS&&CSS.escape?CSS.escape(t.dataset.my):t.dataset.my)+'"]');if(sv)sv.textContent="Saving…";
@@ -169,14 +172,14 @@ function mergeIn(rows){let ch=0;TABLES.forEach(t=>{(rows&&Array.isArray(rows[t])
   if(t==="videos"&&l&&(+l.mu||0)>(+r.mu||0)){r.mynotes=l.mynotes||"";r.mu=l.mu;r.u=Math.max(r.u,+l.u||0)}/* his own notes merge on their own clock */
   if(!l||r.u>(+l.u||0)){F[t][r.id]=r;ch++}
   else if(t==="videos"&&(+r.mu||0)>(+l.mu||0)){l.mynotes=r.mynotes||"";l.mu=r.mu;ch++}})});if(ch)saveF();return ch}
-async function sync(o){o=o||{};if(!S.url||!key())return;if(sy.busy){sy.again=true;return}sy.busy=true;renderSet();
+async function sync(o){o=o||{};let res={ok:false,err:"Sync failed"};if(!S.url||!key())return{ok:false,err:"nolink"};if(sy.busy){sy.again=true;return{ok:false,err:"busy"}}sy.busy=true;renderSet();
  const ac=typeof AbortController!=="undefined"?new AbortController():null,to=setTimeout(()=>{if(ac)ac.abort()},25000);
  try{const rows={};TABLES.forEach(t=>rows[t]=Object.values(F[t]).filter(r=>r&&(+r.u||0)>(S.sent||0)-60e3||o.full));
   const r=await fetch(S.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a:"sync",k:key(),rows,full:true}),redirect:"follow",signal:ac?ac.signal:undefined});
   const j=await r.json();if(!j||!j.ok){S.err=j&&j.err==="auth"?"Sync key not accepted":j&&j.err==="setup"?"Sheet script needs its setup step":"Sync failed, will retry";}
-  else{const ch=mergeIn(j.rows);S.last=Date.now();S.sent=S.last;S.err="";if(ch)renderAll();if(o.manual)toast2(ch?ch+" update"+(ch>1?"s":"")+" from your sheet":"Up to date")}
+  else{const ch=mergeIn(j.rows);S.last=Date.now();S.sent=S.last;S.err="";res={ok:true,ch};if(ch)renderAll();if(o.manual&&!o.quiet)toast2(ch?ch+" update"+(ch>1?"s":"")+" from your sheet":"Up to date")}
  }catch(x){S.err=navigator.onLine===false?"Offline · will sync when back online":"Couldn’t reach the sheet, will retry"}
- finally{clearTimeout(to);sy.busy=false;saveS();renderSet();if(sy.again){sy.again=false;queueSync()}}}
+ finally{clearTimeout(to);if(!res.ok)res.err=S.err||"Sync failed";sy.busy=false;saveS();renderSet();if(sy.again){sy.again=false;queueSync()}}return res}
 
 /* ---------------- Doa tab ---------------- */
 function renderDoa(){const el=$("doaRoot");if(!el)return;const DD=window.DOA_DATA;if(!DD){el.innerHTML='<p class="f2-empty">Couldn’t load the doa booklet.</p>';return}
@@ -195,6 +198,73 @@ function onDoaClick(e){const p=e.target.closest("[data-pin]");if(p){togglePin(p.
  if(e.target.closest('[data-act="dreset"]')){if(!confirm("Reset today’s counts?"))return;D2=loadD();D2.c={};saveD();renderDoa()}}
 function onDoaChange(e){if(e.target.id==="doaTr"){D2.tr=e.target.checked;saveD();renderDoa()}if(e.target.id==="doaEn"){D2.en=e.target.checked;saveD();renderDoa()}}
 
+/* ---------------- Share a video with its notes (WhatsApp, Telegram, system share, copy) ----------------
+   Builds plain text from the saved video row. Nothing is stored except tick-box defaults in the NEW key dash-share-pref-v1. */
+const PK="dash-share-pref-v1";
+ICON.share='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>';
+const shareBtn=id=>'<button type="button" class="f2-pin f2-shr" data-act="share" data-id="'+esc(id)+'" aria-label="Share this video with notes" title="Share">'+ICON.share+"</button>";
+function loadP(){let o=null;try{o=JSON.parse(localStorage.getItem(PK)||"null")}catch(e){}o=o&&typeof o==="object"?o:{};return{notes:o.notes!==false,doas:o.doas!==false,my:o.my!==false}}
+function saveP(p){try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}
+function vidLink(v){const id=ytId(v.url)||(/^yt_[\w-]{11}$/.test(v.id||"")?v.id.slice(3):"");return v.url&&/^https?:\/\//i.test(v.url)?String(v.url).trim():(id?"https://www.youtube.com/watch?v="+id:"")}
+function shareParts(v){const one=s=>String(s==null?"":s).replace(/\s+/g," ").trim();
+ return{title:one(v.title)||"Video",link:vidLink(v),channel:one(v.channel),
+  notes:(v.notes||[]).map(n=>one(n.t)).filter(Boolean),
+  doas:(v.doas||[]).map(d=>({ar:one(d.ar),tr:one(d.tr),en:one(d.en)})).filter(d=>d.ar||d.tr||d.en),
+  my:String(v.mynotes||"").replace(/\r/g,"").trim()}}
+/* fmt "wa": *bold* / _italic_ markers and the link inside the text. fmt "tg": plain text, link sent separately. */
+function shareText(P,o,fmt,max){const B=s=>fmt==="wa"?"*"+s+"*":s,I=s=>fmt==="wa"?"_"+s+"_":s;
+ const head=[B(P.title)];if(fmt==="wa"&&P.link)head.push(P.link);if(P.channel)head.push("Channel: "+P.channel);
+ const hs=head.join("\n");let room=Math.max(120,max-hs.length-40);
+ let myB="";if(o.my&&P.my){let t=P.my;const cap=Math.floor(room*.45);if(t.length>cap)t=t.slice(0,Math.max(0,cap-1)).trimEnd()+"…";myB="\n\n"+B("My notes")+"\n"+t;room-=myB.length+10}
+ const pack=(arr,sep,cap)=>{if(!arr.length)return"";let s="",n=0;for(const x of arr){const add=(n?sep:"")+x;if((s+add).length>cap){if(!n){s=x.slice(0,Math.max(0,cap-1)).trimEnd()+"…";n=1}break}s+=add;n++}if(n<arr.length)s+="\n…and "+(arr.length-n)+" more";return s};
+ const nl=o.notes?P.notes.map(x=>"• "+x):[],dl=o.doas?P.doas.map(d=>[d.ar,d.tr&&I(d.tr),d.en].filter(Boolean).join("\n")):[];
+ let nB="",dB="";const nCap=dl.length?Math.floor(room*.5):room;
+ if(nl.length){nB=pack(nl,"\n",nCap);room-=nB.length+B("Key notes").length+4}
+ if(dl.length)dB=pack(dl,"\n\n",Math.max(80,room-B("Doas").length-4));
+ let out=hs;if(nB)out+="\n\n"+B("Key notes")+"\n"+nB;if(dB)out+="\n\n"+B("Doas")+"\n"+dB;out+=myB;
+ return out.length>max?out.slice(0,max-1).trimEnd()+"…":out}
+/* keep each message comfortably under what a wa.me / t.me link will carry (Arabic expands about 6x when encoded) */
+function shareFit(P,o,fmt){let m=3500,t;for(;;){t=shareText(P,o,fmt,m);if(encodeURIComponent(t+P.link).length<=7000||m<=500)return t;m=Math.floor(m*.85)}}
+function shareLinks(P,o){const wa=shareFit(P,o,"wa"),tg=shareFit(P,o,"tg");
+ return{wa,tg,waUrl:"https://wa.me/?text="+encodeURIComponent(wa),
+  tgUrl:P.link?"https://t.me/share/url?url="+encodeURIComponent(P.link)+"&text="+encodeURIComponent(tg):"https://t.me/share/url?url="+encodeURIComponent(tg)}}
+const sh={id:"",from:null,el:null};
+function shareEl(){if(sh.el)return sh.el;const d=document.createElement("div");d.id="f2Share";d.className="f2-sh";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","f2ShT");
+ d.innerHTML='<div class="f2-sh-bd" data-sh="close"></div><div class="f2-sh-p"><div class="f2-sh-hd"><h3 id="f2ShT">Share with notes</h3><button type="button" class="f2-x" data-sh="close" aria-label="Close">'+ICON.x+'</button></div><div class="f2-sh-vt" id="f2ShV"></div>'+
+  '<div class="f2-sh-opts" role="group" aria-label="What to include"><label class="f2-sh-o"><input type="checkbox" data-shk="notes"><span>Auto notes</span></label><label class="f2-sh-o"><input type="checkbox" data-shk="doas"><span>Doas</span></label><label class="f2-sh-o"><input type="checkbox" data-shk="my"><span>My notes</span></label></div>'+
+  '<div class="f2-sh-l">Preview</div><pre class="f2-sh-pre" id="f2ShPre" dir="auto" tabindex="0" aria-label="Message preview"></pre><div class="f2-sh-meta" id="f2ShMeta"></div>'+
+  '<div class="f2-sh-btns"><a class="f2-shb wa" id="f2ShWa" target="_blank" rel="noopener">WhatsApp</a><a class="f2-shb tg" id="f2ShTg" target="_blank" rel="noopener">Telegram</a><button type="button" class="f2-shb more" data-sh="more" id="f2ShMore">More…</button><button type="button" class="f2-shb cp" data-sh="copy">Copy</button></div></div>';
+ document.body.appendChild(d);sh.el=d;
+ d.addEventListener("click",e=>{const b=e.target.closest("[data-sh]");if(!b)return;const a=b.dataset.sh;if(a==="close")closeShare();else if(a==="copy")shareCopy();else if(a==="more")shareMore()});
+ d.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.shk;if(!k)return;const p=loadP();p[k]=e.target.checked;saveP(p);shareUpdate()});
+ d.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();closeShare();return}
+  if(e.key==="Tab"){const f=[...d.querySelectorAll("button,a[href],input:not(:disabled),pre")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+ const m=d.querySelector("#f2ShMore");if(!navigator.share)m.hidden=true;return d}
+function shareOpts(P){const p=loadP();return{notes:p.notes&&P.notes.length>0,doas:p.doas&&P.doas.length>0,my:p.my&&!!P.my}}
+function shareUpdate(){const v=F.videos[sh.id];if(!v||v.del){closeShare();return}const d=shareEl(),P=shareParts(v),o=shareOpts(P),L=shareLinks(P,o),p=loadP();
+ d.querySelector("#f2ShV").textContent=P.title;
+ const have={notes:P.notes.length>0,doas:P.doas.length>0,my:!!P.my};
+ d.querySelectorAll("[data-shk]").forEach(i=>{const k=i.dataset.shk;i.checked=!!(p[k]&&have[k]);i.disabled=!have[k];const lb=i.closest("label");lb.classList.toggle("off",!have[k]);const s=lb.querySelector("span");const base={notes:"Auto notes",doas:"Doas",my:"My notes"}[k];s.textContent=have[k]?base+(k==="notes"?" ("+P.notes.length+")":k==="doas"?" ("+P.doas.length+")":""):base+" · none yet"});
+ d.querySelector("#f2ShPre").textContent=L.wa;
+ d.querySelector("#f2ShMeta").textContent=L.wa.length+" characters"+(L.wa.endsWith("…")||/…and \d+ more/.test(L.wa)?" · shortened to fit":"")+" · Telegram sends the same without the bold marks";
+ d.querySelector("#f2ShWa").href=L.waUrl;d.querySelector("#f2ShTg").href=L.tgUrl;sh.L=L;sh.P=P}
+function openShare(id,from){const v=F.videos[id];if(!v||v.del)return;flushMy();sh.id=id;sh.from=from||document.activeElement;const d=shareEl();shareUpdate();d.hidden=false;document.documentElement.classList.add("f2-sh-lock");const c=d.querySelector(".f2-x");if(c)c.focus()}
+function closeShare(){if(!sh.el||sh.el.hidden)return;sh.el.hidden=true;document.documentElement.classList.remove("f2-sh-lock");const f=sh.from;sh.from=null;if(f&&f.isConnected)try{f.focus()}catch(e){}}
+async function shareCopy(){const t=sh.L&&sh.L.wa;if(!t)return;let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
+ if(!ok){try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand("copy");ta.remove()}catch(e){}}
+ toast2(ok?"Copied to clipboard":"Couldn’t copy. Select the preview text and copy it by hand")}
+async function shareMore(){if(!navigator.share||!sh.L)return;const P=sh.P;try{await navigator.share(P.link?{title:P.title,text:sh.L.tg,url:P.link}:{title:P.title,text:sh.L.tg})}catch(e){if(e&&e.name!=="AbortError")toast2("Couldn’t open the share menu")}}
+
+/* ---------------- Recently watched: refresh button (same code path as Sync now) ---------------- */
+async function refreshRecent(){if(ui.rBusy)return;
+ if(!S.url||!key()){toast2("Sync link isn’t set. Open Sync & backups below to connect your sheet.",4200);const s=$("f2Set");if(s){s.open=true;if(s.scrollIntoView)s.scrollIntoView({behavior:"smooth",block:"center"})}return}
+ flushMy();ui.rBusy=true;renderRecent();const before=new Set(recentList().map(v=>v.id));let r;
+ try{r=await sync({manual:true,quiet:true});if(r&&r.err==="busy"){for(let i=0;i<300&&sy.busy;i++)await new Promise(z=>setTimeout(z,100));r=await sync({manual:true,quiet:true})}}catch(x){r={ok:false,err:"Sync failed"}}
+ ui.rBusy=false;renderRecent();
+ const b=document.querySelector('#f2Recent [data-act="rrefresh"]');if(b&&document.activeElement===document.body)try{b.focus()}catch(x){}
+ if(r&&r.ok){const fresh=recentList().filter(v=>!before.has(v.id)).length;toast2(fresh?"Updated · "+fresh+" new":r.ch?"Updated · "+r.ch+" change"+(r.ch>1?"s":""):"Up to date")}
+ else{const e=r&&r.err==="nolink"?"Sync link isn’t set":(r&&r.err)||"Sync failed";toast2("Couldn’t refresh: "+e+". Check Sync & backups.",4200)}}
+
 /* ---------------- wiring ---------------- */
 function renderAll(){renderRem();renderRecent();renderNotes();renderFeel();renderSet();if($("doaRoot")&&$("doaRoot").childElementCount)renderDoa()}
 function init(){const rc=$("f2Recent"),n=$("f2Notes"),fe=$("f2Feel"),st=$("f2Set"),dr=$("doaRoot"),rm=$("f2Rem");
@@ -211,5 +281,5 @@ function init(){const rc=$("f2Recent"),n=$("f2Notes"),fe=$("f2Feel"),st=$("f2Set
  addEventListener("online",()=>queueSync());addEventListener("pagehide",flushMy);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushMy();if(document.visibilityState==="visible"){D2=loadD();renderRem();renderPray();if(S.url)sync()}});
  setInterval(()=>{if(!document.hidden&&S.url)sync()},120e3);if(S.url)sync()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-return{sync,renderAll,active(id){if(id==="faith"){renderRem();renderPray()}if(id==="doa"){D2=loadD();renderDoa()}}};
+return{sync,renderAll,refreshRecent,active(id){if(id==="faith"){renderRem();renderPray()}if(id==="doa"){D2=loadD();renderDoa()}}};
 })();
