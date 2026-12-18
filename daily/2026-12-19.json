@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-19",
+  "hijri": "9 Rejab 1448",
+  "fast": {
+    "type": "Sunnah fast · Monday",
+    "date": "2026-12-21",
+    "why": "Next sunnah fast is Monday 21 Dec: the Prophet ﷺ said deeds are presented on Mondays and Thursdays, and he loved to be fasting when his deeds are presented. Right after that come the white days, 13–15 Rejab (Wed 23–Fri 25 Dec; Thu 24 Dec doubles as a Thursday fast). Isra' Mi'raj is on 27 Rejab (around 6 Jan 2027; check MUIS for the confirmed date).",
+    "src": "Jami' at-Tirmidhi 747",
+    "url": "https://sunnah.com/tirmidhi:747"
+  },
+  "blessing": "The people who quietly have your back—family at home, a colleague who covers for you, or a friend who checks in when work is heavy. We often get so used to their kindness that we forget it is Allah's mercy reaching us through them. Show shukr today: send one specific thank-you message to someone who made your week lighter, and make a quiet dua for them.",
+  "verse": {
+    "ref": "Al-Baqarah 2:153",
+    "text": "\"O you who have believed, seek help through patience and prayer. Indeed, Allāh is with the patient.\"",
+    "url": "https://quran.com/2/153"
+  },
+  "hadith": {
+    "ref": "Sunan Abi Dawud 4811",
+    "text": "Narrated Abu Hurayrah: The Prophet (ﷺ) said: \"He who does not thank the people is not thankful to Allah.\"",
+    "url": "https://sunnah.com/abudawud:4811"
+  },
+  "lesson": {
+    "title": "Names of Allah: Al-Hafiz, the Preserver and Guardian",
+    "text": "Al-Hafiz (الحفيظ) means the One who protects His creation from harm, preserves every good deed without losing an atom's weight, and keeps our iman steady when life feels heavy. When Prophet Ya'qub a.s. had to let go of his son and could no longer control what happened next, he placed his trust in this Name: \"But Allah is the best guardian, and He is the most merciful of the merciful\" (Yusuf 12:64). Even when your job is to look after others, you are never carrying everything alone—Al-Hafiz is watching over your family, your health, and the outcomes you cannot control. Recite Ayat al-Kursi and the morning and evening adhkar to place your day in His keeping (Surah Hud 11:57; Sahih al-Bukhari 5010).",
+    "url": "https://quran.com/12/64"
+  },
+  "videos": [
+    {
+      "id": "L2VtOAirQyg",
+      "title": "Need protection? Call Al Hafidh & Al Hafeedh (Sh. Ammar Alshukry, AlMaghrib)",
+      "start": 0
+    },
+    {
+      "id": "CTeUWYTdccE",
+      "title": "Syukur Saat Nikmat, Sabar Saat Musibah – Kunci Hidup Bahagia (Malay)",
+      "start": 0
+    }
+  ],
+  "name": {
+    "ar": "الحفيظ",
+    "tr": "Al-Hafiz",
+    "meaning": "The Preserver, The Guardian",
+    "text": "\"But Allāh is the best guardian, and He is the most merciful of the merciful\" (12:64). When your mind races over cases, family, or the future, hand what you cannot control to Al-Hafiz. He protects what you love better than worry ever could.",
+    "url": "https://quran.com/12/64"
+  },
+  "pm": {
+    "name": {
+      "ar": "القريب",
+      "tr": "Al-Qarib",
+      "meaning": "The Near One",
+      "text": "\"And when My servants ask you concerning Me — indeed I am near\" (2:186). You do not need polished words to talk to Allah tonight. Before you sleep, whisper one honest worry and one quiet thank-you to Al-Qarib.",
+      "url": "https://quran.com/2/186"
+    }
+  },
+  "world": [
+    {
+      "src": "DOOMSDAY CLOCK",
+      "kind": "clock",
+      "big": "85 SEC",
+      "text": "Bulletin of the Atomic Scientists set it at 85 seconds to midnight on 27 Jan 2026, the closest ever, citing nuclear risk, AI and great-power rivalry.",
+      "url": "https://thebulletin.org/doomsday-clock/2026-statement/"
+    },
+    {
+      "src": "METACULUS FORECAST",
+      "kind": "bar",
+      "pct": 22,
+      "big": "22%",
+      "text": "Forecasters' chance of a 'World War Three' before 2050 (10M+ deaths, major powers involved).",
+      "url": "https://www.metaculus.com/questions/2534/"
+    },
+    {
+      "src": "PREDICTIVE HISTORY · PROF JIANG",
+      "kind": "globe",
+      "vid": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "text": "Prof Jiang's latest lectures on geopolitics and where great-power conflict is heading.",
+      "url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    {
+      "src": "APP DEVELOPER'S GAME THEORY MODEL",
+      "kind": "game",
+      "level": 2,
+      "big": "LOW–MODERATE",
+      "text": "Nuclear deterrence makes all-out war a losing move for every major power, so the stable outcome (flashing) is 'compete, don't fight': trade wars, arms races and proxy conflicts. The real danger is a misread in a crisis like Taiwan or Ukraine, which is why the clock and the forecast are rising. Meter: 2 of 5.",
+      "note": "My own illustrative model, not a forecast from a source."
+    }
+  ]
+}
