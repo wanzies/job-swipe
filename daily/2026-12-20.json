@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-20",
+  "hijri": "10 Rejab 1448",
+  "fast": {
+    "type": "Sunnah fast · Monday",
+    "date": "2026-12-21",
+    "why": "Tomorrow, Monday 21 Dec, is a sunnah fasting day—the Prophet ﷺ said deeds are presented on Mondays and Thursdays, and he loved to be fasting when his deeds are presented. Make your intention tonight if you can. Right after that are the white days, 13–15 Rejab (Wed 23–Fri 25 Dec; Thu 24 Dec doubles as a Thursday fast). Isra' Mi'raj is on 27 Rejab (around 6 Jan 2027; check MUIS for the confirmed date).",
+    "src": "Jami' at-Tirmidhi 747",
+    "url": "https://sunnah.com/tirmidhi:747"
+  },
+  "blessing": "A quiet Sunday morning and the gift of unhurried rest. When your workweek is intense, it is easy to rush through a day off worrying about Monday and miss the mercy of a peaceful morning at home. Show shukr today: pray two calm rakaat of Duha to thank Allah for the rest, and give ten phone-free minutes to someone you love.",
+  "verse": {
+    "ref": "Ali 'Imran 3:159",
+    "text": "\"So by mercy from Allāh, [O Muḥammad], you were lenient with them. And if you had been rude [in speech] and harsh in heart, they would have disbanded from about you. So pardon them and ask forgiveness for them and consult them in the matter. And when you have decided, then rely upon Allāh. Indeed, Allāh loves those who rely [upon Him].\"",
+    "url": "https://quran.com/3/159"
+  },
+  "hadith": {
+    "ref": "Sahih al-Bukhari 1469",
+    "text": "Narrated Abu Sa'id Al-Khudri: The Prophet (ﷺ) said: \"Whoever abstains from asking others, Allah will make him contented, and whoever tries to make himself self-sufficient, Allah will make him self-sufficient. And whoever remains patient, Allah will make him patient. Nobody can be given a blessing better and greater than patience.\"",
+    "url": "https://sunnah.com/bukhari:1469"
+  },
+  "lesson": {
+    "title": "Adab & akhlaq: gentleness (rifq) in speech and dealings",
+    "text": "In Islam, gentleness (rifq) is not weakness—it is quiet strength guided by mercy. The Prophet ﷺ told 'A'ishah r.a. that Allah is Gentle (Rafiq), loves gentleness, and grants through gentleness what He does not grant through harshness (Sahih Muslim 2593). He also reminded us that whenever gentleness enters anything it adorns it, and whenever it is removed it mars it (Sahih Muslim 2594a). In a demanding, people-facing role, staying firm on what is right while keeping your tone measured protects both your heart and your impact. Try leading one difficult conversation this week with calm, unhurried words first.",
+    "url": "https://sunnah.com/muslim:2593"
+  },
+  "videos": [
+    {
+      "id": "PUZ7wTwzzfo",
+      "title": "The Art of Patience: Persevering through Challenges (Mufti Menk)",
+      "start": 0
+    },
+    {
+      "id": "KUgiLxALcjs",
+      "title": "Berlemah Lembut Dengan Insan, Adakah Ia Tiada Batasan? (Pergas TV, Malay)",
+      "start": 0
+    }
+  ],
+  "name": {
+    "ar": "الرؤوف",
+    "tr": "Ar-Ra'uf",
+    "meaning": "The Most Kind, The Deeply Compassionate",
+    "text": "\"Indeed Allāh is, to the people, Kind and Merciful\" (2:143). Ar-Ra'uf is the One whose tenderness eases burdens before they break us. When a week feels heavy, remember you are held by a Lord who is gentler with you than you are with yourself.",
+    "url": "https://quran.com/2/143"
+  },
+  "pm": {
+    "name": {
+      "ar": "السلام",
+      "tr": "As-Salam",
+      "meaning": "The Source of Peace, The Flawless",
+      "text": "\"He is Allāh, other than whom there is no deity, the Sovereign, the Pure, the Perfection [As-Salām]\" (59:23). Peace does not come from having zero problems on Monday—it comes from turning to the Source of peace tonight. End your Sunday with \"Allahumma antas-salam wa minkas-salam\" and let your shoulders drop.",
+      "url": "https://quran.com/59/23"
+    }
+  },
+  "world": [
+    {
+      "src": "DOOMSDAY CLOCK",
+      "kind": "clock",
+      "big": "85 SEC",
+      "text": "Bulletin of the Atomic Scientists set it at 85 seconds to midnight on 27 Jan 2026, the closest ever, citing nuclear risk, AI and great-power rivalry.",
+      "url": "https://thebulletin.org/doomsday-clock/2026-statement/"
+    },
+    {
+      "src": "METACULUS FORECAST",
+      "kind": "bar",
+      "pct": 22,
+      "big": "22%",
+      "text": "Forecasters' chance of a 'World War Three' before 2050 (10M+ deaths, major powers involved).",
+      "url": "https://www.metaculus.com/questions/2534/"
+    },
+    {
+      "src": "PREDICTIVE HISTORY · PROF JIANG",
+      "kind": "globe",
+      "vid": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "text": "Prof Jiang's latest lectures on geopolitics and where great-power conflict is heading.",
+      "url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    {
+      "src": "APP DEVELOPER'S GAME THEORY MODEL",
+      "kind": "game",
+      "level": 2,
+      "big": "LOW–MODERATE",
+      "text": "Nuclear deterrence makes all-out war a losing move for every major power, so the stable outcome (flashing) is 'compete, don't fight': trade wars, arms races and proxy conflicts. The real danger is a misread in a crisis like Taiwan or Ukraine, which is why the clock and the forecast are rising. Meter: 2 of 5.",
+      "note": "My own illustrative model, not a forecast from a source."
+    }
+  ]
+}
