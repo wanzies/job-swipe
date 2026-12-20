@@ -124,6 +124,13 @@ details summary::before{content:"›";display:inline-block;margin-right:6px;tran
 .ovh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;background:rgba(11,12,16,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
 #qbody{max-width:760px;margin:0 auto;padding:0 16px}
 .ay{border-bottom:1px solid var(--bd);padding:14px 0}.ay .ar{font-size:26px;direction:rtl;text-align:right;line-height:2.1}.ay .en{font-size:14.5px;color:#c9ccd6}.ay.cur{box-shadow:inset 3px 0 0 var(--ac);padding-left:12px}
+/* verse highlighter (tap a verse to mark where you are reading) */
+.ay{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .18s var(--ease)}
+.ay.hl{background:linear-gradient(90deg,rgba(219,166,94,.24),rgba(156,197,154,.18));box-shadow:inset 4px 0 0 #dba65e,inset 0 0 0 1px rgba(219,166,94,.35);border-radius:12px;border-bottom-color:transparent;padding-left:12px;padding-right:12px;margin:2px -8px}
+.ay.hl .ar{color:#fff8ea}.ay.hl .en{color:#ece4d6}
+.ay.hl .qh-tag{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:600;color:#1c1814;background:#dba65e;vertical-align:1px}
+.qh-tag{display:none}
+@media (prefers-color-scheme:light){.ay.hl{background:linear-gradient(90deg,rgba(219,166,94,.30),rgba(156,197,154,.24))}.ay.hl .ar{color:var(--tx)}.ay.hl .en{color:var(--tx)}}
 #jov{overflow:hidden}#jov iframe{width:100%;height:calc(100% - 56px - env(safe-area-inset-top,0px));border:0;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}#pager{scroll-behavior:auto}}
 /* redline (endless chase-cam street race; canvas, drives itself; "now playing" shows invented songs, no audio) */
@@ -1156,7 +1163,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 @media (min-width:900px){.mz-lead{display:grid;grid-template-columns:1.15fr 1fr;column-gap:20px;align-content:start}.mz-lead>*:not(.mz-img){grid-column:2}.mz-lead .mz-img{grid-column:1;grid-row:1/span 8;margin:-16px 0 -16px -14px;aspect-ratio:auto;min-height:320px}.mz-lead .mz-meta{margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.mz-load,#now .pt .st.brd{animation:none}}
 </style>
-<link href="faith2.css?v=56" rel="stylesheet"></head>
+<link href="faith2.css?v=57" rel="stylesheet"></head>
 <body data-tab="now">
 <!--
   MODERN DASHBOARD · calm warm redo (14 Dec 2026): 4 screens Faith, Doa, Tasks, Gym. Older screens below are hidden, not deleted. Was: per-tab themes (Now = airport departures board, World = 80s city-pop magazine, Redline = endless chase-cam street race, Flights = live flights in 3D) · 9 screens (Now, Tasks, Faith, Career, World, Redline, Garage, Flights, Gym), swipe sideways or use the tabs.
@@ -1745,13 +1752,26 @@ const qr=$("qr");let qp=qReadPos()||{page:1,ref:"1:1"};
 function qShow(){$("qpos").innerHTML=`Next: <b>Surah ${esc(String(qp.ref||"").replace(":"," · verse "))}</b><br><span class="mu">Page ${qp.page} of 604</span>`;const pc=(qp.page-1)/604;$("qPct").textContent=Math.round(pc*100)+"%";requestAnimationFrame(()=>setArc("qArc",pc))}qShow();
 async function qLoad(p){$("qhead").textContent="Page "+p+" / 604";$("qbody").textContent="Loading…";try{
  const [a,e]=await Promise.all(["quran-uthmani","en.sahih"].map(ed=>fetch(`https://api.alquran.cloud/v1/page/${p}/${ed}`).then(r=>r.json())));
- const A=a.data.ayahs,E=e.data.ayahs;$("qbody").innerHTML=A.map((x,i)=>`<div class="ay${x.surah.number+":"+x.numberInSurah==qp.ref?" cur":""}"><div class="xs mu">${esc(x.surah.englishName)} ${x.surah.number}:${x.numberInSurah}</div><div class="ar">${esc(x.text)}</div><div class="en">${esc(E[i].text)}</div></div>`).join("");
- qr.last=A[A.length-1];qr.first=A[0];const c=document.querySelector(".ay.cur");if(c)c.scrollIntoView();else qr.scrollTop=0}catch(_){$("qbody").textContent="Couldn't load the page. Check your connection."}}
+ const A=a.data.ayahs,E=e.data.ayahs;$("qbody").innerHTML=A.map((x,i)=>`<div class="ay${x.surah.number+":"+x.numberInSurah==qp.ref?" cur":""}"><div class="xs mu">${esc(x.surah.englishName)} ${x.surah.number}:${x.numberInSurah}<span class="qh-tag">◆ Reading here</span></div><div class="ar">${esc(x.text)}</div><div class="en">${esc(E[i].text)}</div></div>`).join("");
+ qr.last=A[A.length-1];qr.first=A[0];[...$("qbody").children].forEach((el,i)=>{if(A[i])el.dataset.ref=A[i].surah.number+":"+A[i].numberInSurah});qhApply(p);const h=document.querySelector("#qbody .ay.hl"),c=document.querySelector(".ay.cur");if(h)h.scrollIntoView({block:"center"});else if(c)c.scrollIntoView();else qr.scrollTop=0}catch(_){$("qbody").textContent="Couldn't load the page. Check your connection."}}
 function qOpen(){qr.classList.add("on");qr.p=qp.page;qLoad(qr.p)}
 function qDone(){const l=qr.last;if(!l)return;logSheet("quran",{day:sgDay(),page:qr.p,upto:l.surah.number+":"+l.numberInSurah});qp={page:Math.min(604,qr.p+1),ref:qr.p>=604?"1:1":(l.surah.number+":"+l.numberInSurah)};LS(QPOS_KEY,qp)}
 function qGo(d){if(d>0){qDone();if(qr.p>=604)return qStop();qr.p++}else if(qr.p>1)qr.p--;qp.page=qr.p;qLoad(qr.p).then(()=>{if(qr.first){qp.ref=qr.first.surah.number+":"+qr.first.numberInSurah;LS(QPOS_KEY,qp);qShow()}})}
 function qStop(){qr.classList.remove("on");LS(QPOS_KEY,qp);qShow();logSheet("quran-stop",{day:sgDay(),page:qp.page,next:qp.ref})}
 let tx=0,ty=0;qr.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});qr.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy))qGo(dx>0?1:-1)});
+/* ================= QURAN VERSE HIGHLIGHTER (new key dash-quran-hl-v1; qpos untouched) =================
+   dash-quran-hl-v1  {pages:{"<page>":"<surah>:<ayah>"}}  one highlighted reading verse per mushaf page */
+const QHL_KEY="dash-quran-hl-v1";
+function qhRead(){const m=LS(QHL_KEY);return m&&typeof m==="object"&&m.pages&&typeof m.pages==="object"?m:{pages:{}}}
+function qhGet(p){const r=qhRead().pages[String(p)];return typeof r==="string"&&/^\d+:\d+$/.test(r)?r:""}
+function qhSet(p,ref){const m=qhRead();if(ref)m.pages[String(p)]=ref;else delete m.pages[String(p)];LS(QHL_KEY,m)}
+function qhApply(p){const r=qhGet(p);document.querySelectorAll("#qbody .ay").forEach(el=>{const on=!!r&&el.dataset.ref===r;el.classList.toggle("hl",on);el.setAttribute("aria-pressed",on?"true":"false")})}
+let qhDown=null;
+$("qbody").addEventListener("pointerdown",e=>{qhDown={x:e.clientX,y:e.clientY,t:Date.now()}},{passive:true});
+$("qbody").addEventListener("click",e=>{const el=e.target.closest(".ay");if(!el||!el.dataset.ref)return;
+ if(qhDown&&(Math.hypot(e.clientX-qhDown.x,e.clientY-qhDown.y)>12||Date.now()-qhDown.t>600))return;/* swipe, scroll or long-press: not a tap */
+ const sel=window.getSelection&&window.getSelection();if(sel&&!sel.isCollapsed&&String(sel).trim())return;/* selecting text: don't toggle */
+ const p=qr.p,ref=el.dataset.ref;qhSet(p,qhGet(p)===ref?"":ref);qhApply(p)});
 /* job deck overlay */
 function jOpen(u){const f=$("jfr");if(f.getAttribute("src")!==u)f.src=u;$("jov").classList.add("on")}
 function jClose(){$("jov").classList.remove("on")}
@@ -3653,5 +3673,5 @@ tick();setInterval(tick,1000);
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 <script src="doa-data.js?v=53"></script>
-<script src="faith2.js?v=56"></script>
+<script src="faith2.js?v=57"></script>
 </body></html>
