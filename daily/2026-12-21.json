@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-21",
+  "hijri": "11 Rejab 1448",
+  "fast": {
+    "type": "Sunnah fast · Monday (today)",
+    "date": "2026-12-21",
+    "why": "Today, Monday 21 Dec, is a sunnah fasting day—the Prophet ﷺ said deeds are presented on Mondays and Thursdays, and he loved to be fasting when his deeds are presented. In the Shafi'i school, you can still make your intention for a sunnah fast before Zawal (solar noon) as long as you haven't eaten or drunk since Fajr. Coming up next are the white days, 13–15 Rejab (Wed 23–Fri 25 Dec; Thu 24 Dec doubles as a Thursday fast).",
+    "src": "Jami' at-Tirmidhi 747",
+    "url": "https://sunnah.com/tirmidhi:747"
+  },
+  "blessing": "Waking up in safety, with a roof over your head, a working body, and food waiting for the day. On a Monday morning before a heavy shift, our minds jump straight to deadlines and stress, forgetting that the Prophet ﷺ compared having safety, health, and a day's provision to possessing the whole world. Show shukr today: before your first sip of coffee or breakfast, pause for ten seconds, say Alhamdulillah from the heart, and share a small treat or drink with a colleague.",
+  "verse": {
+    "ref": "Ash-Sharh 94:5–6",
+    "text": "\"For indeed, with hardship [will be] ease. Indeed, with hardship [will be] ease.\"",
+    "url": "https://quran.com/94/5-6"
+  },
+  "hadith": {
+    "ref": "Jami' at-Tirmidhi 2346",
+    "text": "Salamah bin 'Ubaidullah bin Mihsan Al-Khatmi narrated from his father (a Companion) that the Messenger of Allah (ﷺ) said: \"Whoever among you wakes up in the morning secured in his dwelling, healthy in his body, having his food for the day, then it is as if the world has been gathered for him.\"",
+    "url": "https://sunnah.com/tirmidhi:2346"
+  },
+  "lesson": {
+    "title": "Daily dua: after Subh for knowledge, rizq & accepted deeds",
+    "text": "Right after giving salam in Fajr (Subh) prayer, the Prophet ﷺ used to recite: \"Allahumma inni as'aluka 'ilman nafi'an, wa rizqan tayyiban, wa 'amalan mutaqabbalan\" — \"O Allah, I ask You for beneficial knowledge, goodly provision, and acceptable deeds\" (Sunan Ibn Majah 925, Sahih). In one short sentence, it aligns your whole workday: learning that actually improves your life and deen, halal and blessed sustenance, and effort that Allah accepts. Saying it before checking your phone sets a calm, purposeful tone for a demanding Monday. Try reciting it slowly right after Subh (or even now as you start your morning) and mean all three.",
+    "url": "https://sunnah.com/ibnmajah:925"
+  },
+  "videos": [
+    {
+      "id": "KpMpIafboyk",
+      "title": "With Hardship Comes Ease (Dr. Omar Suleiman, Yaqeen Institute)",
+      "start": 0
+    },
+    {
+      "id": "JyJOQ5v-yAY",
+      "title": "Doa Memohon Ilmu Yang Bermanfaat, Rezeki Yang Baik dan Amalan Yang Diterima (Ustaz Abd Muein, Malay)",
+      "start": 0
+    }
+  ],
+  "name": {
+    "ar": "الوهاب",
+    "tr": "Al-Wahhab",
+    "meaning": "The Supreme Bestower, The Ever-Giving",
+    "text": "\"Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower [Al-Wahhab]\" (3:8). Al-Wahhab gives generously without waiting for us to earn every blessing—our iman, our health, and the quiet openings that carry us through tough weeks. Ask Him freely this morning, knowing His treasures never run low.",
+    "url": "https://quran.com/3/8"
+  },
+  "pm": {
+    "name": {
+      "ar": "الغفور",
+      "tr": "Al-Ghafur",
+      "meaning": "The All-Forgiving, The Concealer of Faults",
+      "text": "\"Say, 'O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving [Al-Ghafur], the Merciful'\" (39:53). However imperfect your Monday felt—a sharp word, a missed target, or a distracted prayer—Al-Ghafur covers faults and welcomes you back tonight. Say Astaghfirullah before sleep and let the day's weight go.",
+      "url": "https://quran.com/39/53"
+    }
+  },
+  "world": [
+    {
+      "src": "DOOMSDAY CLOCK",
+      "kind": "clock",
+      "big": "85 SEC",
+      "text": "Bulletin of the Atomic Scientists set it at 85 seconds to midnight on 27 Jan 2026, the closest ever, citing nuclear risk, AI and great-power rivalry.",
+      "url": "https://thebulletin.org/doomsday-clock/2026-statement/"
+    },
+    {
+      "src": "METACULUS FORECAST",
+      "kind": "bar",
+      "pct": 22,
+      "big": "22%",
+      "text": "Forecasters' chance of a 'World War Three' before 2050 (10M+ deaths, major powers involved).",
+      "url": "https://www.metaculus.com/questions/2534/"
+    },
+    {
+      "src": "PREDICTIVE HISTORY · PROF JIANG",
+      "kind": "globe",
+      "vid": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "text": "Prof Jiang's latest lectures on geopolitics and where great-power conflict is heading.",
+      "url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    {
+      "src": "APP DEVELOPER'S GAME THEORY MODEL",
+      "kind": "game",
+      "level": 2,
+      "big": "LOW–MODERATE",
+      "text": "Nuclear deterrence makes all-out war a losing move for every major power, so the stable outcome (flashing) is 'compete, don't fight': trade wars, arms races and proxy conflicts. The real danger is a misread in a crisis like Taiwan or Ukraine, which is why the clock and the forecast are rising. Meter: 2 of 5.",
+      "note": "My own illustrative model, not a forecast from a source."
+    }
+  ]
+}
