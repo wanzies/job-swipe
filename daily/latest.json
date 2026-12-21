@@ -1,55 +1,67 @@
 {
-  "date": "2026-12-21",
-  "hijri": "11 Rejab 1448",
+  "date": "2026-12-22",
+  "hijri": "12 Rejab 1448",
   "fast": {
-    "type": "Sunnah fast · Monday (today)",
-    "date": "2026-12-21",
-    "why": "Today, Monday 21 Dec, is a sunnah fasting day—the Prophet ﷺ said deeds are presented on Mondays and Thursdays, and he loved to be fasting when his deeds are presented. In the Shafi'i school, you can still make your intention for a sunnah fast before Zawal (solar noon) as long as you haven't eaten or drunk since Fajr. Coming up next are the white days, 13–15 Rejab (Wed 23–Fri 25 Dec; Thu 24 Dec doubles as a Thursday fast).",
-    "src": "Jami' at-Tirmidhi 747",
-    "url": "https://sunnah.com/tirmidhi:747"
+    "type": "White Days · 13–15 Rejab (starts tomorrow)",
+    "date": "2026-12-23",
+    "why": "The white days (Ayyamul Bidh) of Rejab begin tomorrow: Wed 23 Dec (13 Rejab), Thu 24 Dec (14 Rejab, which also doubles as a Thursday sunnah fast), and Fri 25 Dec (15 Rejab). The Prophet ﷺ advised fasting three days every month—the 13th, 14th, and 15th—and scholars note it carries the reward of fasting the whole month. You can prepare a light sahur tonight; in the Shafi'i school, you can also make your intention for a sunnah fast before Zawal if you haven't eaten or drunk since Fajr.",
+    "src": "Jami' at-Tirmidhi 761",
+    "url": "https://sunnah.com/tirmidhi:761"
   },
-  "blessing": "Waking up in safety, with a roof over your head, a working body, and food waiting for the day. On a Monday morning before a heavy shift, our minds jump straight to deadlines and stress, forgetting that the Prophet ﷺ compared having safety, health, and a day's provision to possessing the whole world. Show shukr today: before your first sip of coffee or breakfast, pause for ten seconds, say Alhamdulillah from the heart, and share a small treat or drink with a colleague.",
+  "blessing": "Your clarity of mind and ability to think, learn, and solve problems. In a demanding investigative role, it is easy to notice only the mental fatigue and overlook the quiet gift of a sound intellect ('aql)—the very faculty that lets you serve others, earn halal rizq, and understand your deen. Show shukr today: before diving into your first case or task, pause to say Alhamdulillah for a sound mind, and use your patience and clarity to make one colleague's or citizen's day a little easier.",
   "verse": {
-    "ref": "Ash-Sharh 94:5–6",
-    "text": "\"For indeed, with hardship [will be] ease. Indeed, with hardship [will be] ease.\"",
-    "url": "https://quran.com/94/5-6"
+    "ref": "Luqman 31:12",
+    "text": "\"And We had certainly given Luqman wisdom [and said], 'Be grateful to Allah.' And whoever is grateful is grateful for [the benefit of] himself. And whoever denies [His favor] - then indeed, Allah is Free of need and Praiseworthy.\"",
+    "url": "https://quran.com/31/12"
   },
   "hadith": {
-    "ref": "Jami' at-Tirmidhi 2346",
-    "text": "Salamah bin 'Ubaidullah bin Mihsan Al-Khatmi narrated from his father (a Companion) that the Messenger of Allah (ﷺ) said: \"Whoever among you wakes up in the morning secured in his dwelling, healthy in his body, having his food for the day, then it is as if the world has been gathered for him.\"",
-    "url": "https://sunnah.com/tirmidhi:2346"
+    "ref": "Jami' at-Tirmidhi 2516",
+    "text": "Ibn 'Abbas narrated: \"I was behind the Prophet (ﷺ) one day when he said: 'O boy! I will teach you a statement: Be mindful of Allah and He will protect you. Be mindful of Allah and you will find Him before you. When you ask, ask Allah, and when you seek aid, seek Allah's aid. Know that if the entire creation were to gather together to do something to benefit you - you would never get any benefit except that Allah had written for you. And if they were to gather to do something to harm you - you would never be harmed except that Allah had written for you. The pens are lifted and the pages are dried.'\"",
+    "url": "https://sunnah.com/tirmidhi:2516"
   },
   "lesson": {
-    "title": "Daily dua: after Subh for knowledge, rizq & accepted deeds",
-    "text": "Right after giving salam in Fajr (Subh) prayer, the Prophet ﷺ used to recite: \"Allahumma inni as'aluka 'ilman nafi'an, wa rizqan tayyiban, wa 'amalan mutaqabbalan\" — \"O Allah, I ask You for beneficial knowledge, goodly provision, and acceptable deeds\" (Sunan Ibn Majah 925, Sahih). In one short sentence, it aligns your whole workday: learning that actually improves your life and deen, halal and blessed sustenance, and effort that Allah accepts. Saying it before checking your phone sets a calm, purposeful tone for a demanding Monday. Try reciting it slowly right after Subh (or even now as you start your morning) and mean all three.",
-    "url": "https://sunnah.com/ibnmajah:925"
+    "title": "Aqidah: belief in Al-Qadar (Divine Decree)",
+    "text": "Belief in Al-Qadar—Allah's decree, both its good and what feels difficult—is the sixth pillar of Iman (Sahih Muslim 8). Scholars explain it in four levels: Allah's eternal knowledge of all things, His writing it in Al-Lawh Al-Mahfuz, His will that nothing happens without His permission, and His creation of every event. Believing in Qadar never means giving up effort; we still plan, work hard, and make dua, while trusting Allah with the result. When a shift goes sideways or a plan stalls, Qadar frees your heart from 'what ifs' and anchors you in peace.",
+    "url": "https://sunnah.com/muslim:8a"
+  },
+  "quote": {
+    "by": "Mufti Menk",
+    "date": "22 Apr 2023",
+    "text": "Gratitude is key. Never fail to appreciate what the Almighty has blessed you with. Use the blessings in His cause and He will grant you more. Do your best in your worldly affairs and the Hereafter. When He sees you doing your part, He will open doors that no man can shut.",
+    "url": "https://x.com/muftimenk/status/1649601522865405955"
   },
   "videos": [
     {
-      "id": "KpMpIafboyk",
-      "title": "With Hardship Comes Ease (Dr. Omar Suleiman, Yaqeen Institute)",
+      "id": "J7AdlXzRZlc",
+      "title": "The Beginning and the End with Omar Suleiman: Divine Decree (Ep10) (Bayyinah)",
       "start": 0
     },
     {
-      "id": "JyJOQ5v-yAY",
-      "title": "Doa Memohon Ilmu Yang Bermanfaat, Rezeki Yang Baik dan Amalan Yang Diterima (Ustaz Abd Muein, Malay)",
+      "id": "x2jFBWVQ5ko",
+      "title": "Beriman Kepada Qada' dan Qadar (Ustaz Hamdan, Malay)",
       "start": 0
     }
   ],
   "name": {
-    "ar": "الوهاب",
-    "tr": "Al-Wahhab",
-    "meaning": "The Supreme Bestower, The Ever-Giving",
-    "text": "\"Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower [Al-Wahhab]\" (3:8). Al-Wahhab gives generously without waiting for us to earn every blessing—our iman, our health, and the quiet openings that carry us through tough weeks. Ask Him freely this morning, knowing His treasures never run low.",
-    "url": "https://quran.com/3/8"
+    "ar": "العليم",
+    "tr": "Al-'Alim",
+    "meaning": "The All-Knowing",
+    "text": "\"No disaster strikes except by permission of Allah. And whoever believes in Allah - He will guide his heart. And Allah is Knowing [Al-'Alim] of all things\" (64:11). Al-'Alim knows every detail you carry today—every quiet worry, every honest effort nobody sees, and the wisdom behind delays you cannot yet read. Trust His knowledge this morning, and ask Him to guide your heart.",
+    "url": "https://quran.com/64/11"
   },
   "pm": {
     "name": {
-      "ar": "الغفور",
-      "tr": "Al-Ghafur",
-      "meaning": "The All-Forgiving, The Concealer of Faults",
-      "text": "\"Say, 'O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving [Al-Ghafur], the Merciful'\" (39:53). However imperfect your Monday felt—a sharp word, a missed target, or a distracted prayer—Al-Ghafur covers faults and welcomes you back tonight. Say Astaghfirullah before sleep and let the day's weight go.",
-      "url": "https://quran.com/39/53"
+      "ar": "الشكور",
+      "tr": "Ash-Shakur",
+      "meaning": "The Most Appreciative, The Rewarder of Thankfulness",
+      "text": "\"That He may give them in full their rewards and increase for them of His bounty. Indeed, He is Forgiving and Appreciative [Ash-Shakur]\" (35:30). Even when a workday feels thankless and small acts go unnoticed by people, Ash-Shakur notices every sincere step, every held tongue, and every quiet Alhamdulillah—and multiplies it beyond measure. Rest tonight knowing none of your good effort today was wasted.",
+      "url": "https://quran.com/35/30"
+    },
+    "quote": {
+      "by": "Dr. Omar Suleiman",
+      "date": "4 Dec 2020",
+      "text": "When Ibrahim, the child of Prophet Muhammad ﷺ died, he wept and said: 'Verily the eyes shed tears and the heart grieves, and we are saddened over your departure oh Ibrahim. But we will not say except that which is pleasing to our Lord.' Patience is grieving with perspective.",
+      "url": "https://x.com/omarsuleiman/status/1334692693272879105"
     }
   },
   "world": [
