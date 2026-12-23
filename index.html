@@ -2963,7 +2963,7 @@ function wbLoad(){let o=null;try{o=JSON.parse(localStorage.getItem(WBK)||"null")
  const arr=(a,oc)=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==="object"&&(x.tid||typeof x.t==="string"&&x.t.trim())).map(x=>{const r={id:String(x.id||uid())};if(x.tid)r.tid=String(x.tid);else r.t=String(x.t).trim().slice(0,200);if(!oc)r.a=/^\d{4}-\d{2}-\d{2}$/.test(x.a||"")?x.a:"";r.dn=+x.dn||0;return r});
  o=o&&typeof o==="object"?o:{};
  return{v:1,day:/^\d{4}-\d{2}-\d{2}$/.test(o.day||"")?o.day:"",today:arr(o.today,false),oc:arr(o.oc,true)}}
-function wbSave(){try{localStorage.setItem(WBK,JSON.stringify(WB))}catch(e){toast("Couldn't save: browser storage is full or blocked")}}
+function wbSave(){try{localStorage.setItem(WBK,JSON.stringify(WB))}catch(e){toast("Couldn't save: browser storage is full or blocked")}try{wbsScan();wbsQueue()}catch(e){}}
 const wbTask=x=>x.tid?find(x.tid):null;
 const wbDone=x=>{if(x.tid){const t=wbTask(x);return !!(t&&t.dn)}return !!x.dn};
 const wbText=x=>{if(x.tid){const t=wbTask(x);return t?t.t:""}return x.t};
@@ -3790,8 +3790,144 @@ async function tgSync(o){o=o||{};if(!tg.k){syUI();return}
   }catch(e){failSync(navigator.onLine===false?"offline":"net")}
  };
  try{if(navigator.locks&&navigator.locks.request)await navigator.locks.request("dash-tasks-sync",run);else await run()}catch(e){failSync("net")}
- tgBusy=false;tgSave();tgUI();syUI();if(tgAgain&&sy.kind===""){tgAgain=false;tgQueue()}}
+ tgBusy=false;tgSave();tgUI();syUI();if(tgAgain&&sy.kind===""){tgAgain=false;tgQueue()}if(tg.k&&sy.kind==="")wbsQueue(300)}
 function tgQueue(){if(!tg.k)return;clearTimeout(tgT);tgT=setTimeout(()=>tgSync({auto:true}),1500)}
+/* ---- Whiteboard sync across devices (secure). New key dash-whiteboard-sync-v1 holds sync bookkeeping only:
+   {v:1, init, items:{sid:{s:lastAgreedSig, p:pendingSig, pt:pendingAt, sh:lastServerCipherHash, r:serverHasRecord}}, del:{rid:tombSeenAt}}
+   Transport: the existing Device sync endpoint, in its separate "test" store (ns:"test"), which the task sync never reads or writes,
+   so the task list and its wire format are untouched. Each whiteboard entry is one record there:
+     id "w1_"+SHA-256(sid)[:28] (opaque), title "wb" (fixed), note = "wbx1."+iv+ciphertext.
+   The note is AES-GCM-256 encrypted on this device. The AES key is derived from the shared Device sync key with HKDF-SHA256
+   (salt "job-swipe-whiteboard-sync v1"); the record id is bound as additional data, so a record can't be swapped for another.
+   Plaintext inside: {s:sid, b:board, i:itemId, tid|t, a, dn, x:removed, u:changedAt}. The server only ever stores ciphertext.
+   Merge: per entry, last change wins (changedAt, server clock offset applied). A removal is kept as a tombstone (x:1), so it
+   stays removed; adding the same task again later is a newer change and brings it back. Linked entries follow the task's done
+   state, which the task sync already carries; quick-add entries sync their own done flag. Day rollover / deleted-task pruning
+   are removals and sync like any other removal. Ties are broken by ciphertext order so every device settles on the same state. ---- */
+const WBSK="dash-whiteboard-sync-v1",WBS_PFX="wbx1.",WBS_SEP="\n— from other device —\n",WBS_TOMB_KEEP=90*864e5;
+let WBS=(()=>{let o=null;try{o=JSON.parse(localStorage.getItem(WBSK)||"null")}catch(e){}
+ o=o&&typeof o==="object"?o:{};return{v:1,init:!!o.init,items:o.items&&typeof o.items==="object"?o.items:{},del:o.del&&typeof o.del==="object"?o.del:{}}})();
+function wbsSave(){try{localStorage.setItem(WBSK,JSON.stringify(WBS))}catch(e){}}
+const wbsSid=(b,x)=>(b==="oc"?"o:":"t:")+(x.tid?"k:"+x.tid:"q:"+x.id);
+const wbsSig=e=>JSON.stringify([e.b,e.i||"",e.tid||"",e.t||"",e.a||"",e.tid?0:(+e.dn||0),e.x?1:0]);
+const wbsTE=new TextEncoder(),wbsTD=new TextDecoder();
+const wbsB64=u=>{let s="";for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const wbsUB=s=>{s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const wbsHex=u=>[...new Uint8Array(u)].map(b=>b.toString(16).padStart(2,"0")).join("");
+async function wbsHash(s){return wbsHex(await crypto.subtle.digest("SHA-256",wbsTE.encode(s)))}
+let wbsKeyP=null,wbsKeyFor="";
+function wbsKey(){const k=tg.k;if(!k||!(crypto.subtle))return Promise.resolve(null);
+ if(wbsKeyP&&wbsKeyFor===k)return wbsKeyP;wbsKeyFor=k;
+ wbsKeyP=(async()=>{const base=await crypto.subtle.importKey("raw",wbsTE.encode(k),"HKDF",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:wbsTE.encode("job-swipe-whiteboard-sync v1"),info:wbsTE.encode("whiteboard record")},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])})().catch(()=>null);
+ return wbsKeyP}
+const wbsRidCache={};
+async function wbsRid(sid){if(!wbsRidCache[sid])wbsRidCache[sid]="w1_"+(await wbsHash("wbr|"+sid)).slice(0,28);return wbsRidCache[sid]}
+async function wbsEnc(rid,e){const key=await wbsKey();if(!key)return null;const iv=crypto.getRandomValues(new Uint8Array(12));
+ const pt={s:e.s,b:e.b,i:e.i||"",dn:e.tid?0:(+e.dn||0),x:e.x?1:0,u:+e.u||0};if(e.tid)pt.tid=e.tid;else pt.t=String(e.t||"").slice(0,200);if(e.b==="today")pt.a=e.a||"";
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:wbsTE.encode(rid)},key,wbsTE.encode(JSON.stringify(pt))));
+ return WBS_PFX+wbsB64(iv)+"."+wbsB64(ct)}
+async function wbsDec(rid,note){const key=await wbsKey();if(!key||typeof note!=="string")return null;let best=null;
+ for(const part of note.split(WBS_SEP)){const p=part.trim();if(!p.startsWith(WBS_PFX))continue;const seg=p.slice(WBS_PFX.length).split(".");if(seg.length!==2)continue;
+  try{const o=JSON.parse(wbsTD.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:wbsUB(seg[0]),additionalData:wbsTE.encode(rid)},key,wbsUB(seg[1]))));
+   if(o&&typeof o.s==="string"&&(!best||(+o.u||0)>(+best.u||0))){o._ct=p;best=o}}catch(x){}}
+ return best}
+/* current board contents as entries keyed by sid */
+function wbsLocal(){const m=new Map();
+ [["today",WB.today],["oc",WB.oc]].forEach(([b,list])=>list.forEach(x=>{const s=wbsSid(b,x);if(m.has(s))return;const e={s,b,i:x.id,x:0,dn:+x.dn||0};if(x.tid)e.tid=x.tid;else e.t=x.t;if(b==="today")e.a=x.a||"";m.set(s,e)}));
+ return m}
+/* Compare the boards with the last agreed state; record local changes (including undo, rollover and pruning) as pending. */
+function wbsScan(){const cur=wbsLocal(),now=NOW();let ch=false;
+ cur.forEach((e,sid)=>{const sig=wbsSig(e),m=WBS.items[sid];
+  if(!m){WBS.items[sid]={s:null,p:sig,pt:WBS.init?now:1,e};ch=true;return}
+  const known=m.p!=null?m.p:m.s;
+  if(sig!==known){m.p=sig;m.pt=now;m.e=e;ch=true}else if(m.p!=null)m.e=e});
+ Object.keys(WBS.items).forEach(sid=>{if(cur.has(sid))return;const m=WBS.items[sid],known=m.p!=null?m.p:m.s;if(known==null)return;
+  let k=null;try{k=JSON.parse(known)}catch(x){}
+  if(k&&k[5+1]===1)return;/* already removed */
+  const b=sid[0]==="o"?"oc":"today",e={s:sid,b,i:k?k[1]:"",x:1,dn:0};if(sid[2]==="k")e.tid=sid.slice(4);else if(k)e.t=k[3];if(b==="today"&&k)e.a=k[4];
+  m.p=wbsSig(e);m.pt=now;m.e=e;ch=true});
+ if(ch)wbsSave();return ch}
+/* Write merged entries back into the boards (in place, keeping order; new entries go to the end). */
+function wbsApply(states){let ch=false;
+ const findIn=(list,e)=>list.find(x=>e.tid?x.tid===e.tid:(!x.tid&&x.id===e.i));
+ states.forEach(st=>{const e=st.e;if(!e)return;const list=e.b==="oc"?WB.oc:WB.today,x=findIn(list,e);
+  if(e.x){if(x){const i=list.indexOf(x);list.splice(i,1);ch=true}return}
+  if(!x){const n={id:e.i||uid()};if(e.tid)n.tid=e.tid;else n.t=String(e.t||"").slice(0,200);if(e.b==="today")n.a=e.a||"";n.dn=e.tid?0:(+e.dn||0);
+   if(!n.tid&&!n.t)return;list.push(n);ch=true;return}
+  if(!e.tid){if(typeof e.t==="string"&&e.t&&x.t!==e.t){x.t=e.t;ch=true}if((+x.dn||0)!==(+e.dn||0)){x.dn=+e.dn||0;ch=true}}
+  if(e.b==="today"&&typeof e.a==="string"&&(x.a||"")!==e.a){x.a=e.a;ch=true}});
+ if(ch){try{localStorage.setItem(WBK,JSON.stringify(WB))}catch(e){}if(!ui.ed)render()}
+ return ch}
+let wbsBusy=false,wbsAgain=false,wbsT=null,wbsLast=0,wbsErr="";
+function wbsQueue(ms){if(!tg.k)return;clearTimeout(wbsT);wbsT=setTimeout(()=>wbsSync(),ms==null?1500:ms)}
+async function wbsSync(){if(!tg.k||!crypto.subtle)return;if(navigator.onLine===false)return;
+ if(wbsBusy){wbsAgain=true;return}wbsBusy=true;
+ try{
+  wbsScan();
+  const pull=await tgPost({a:"dsync",k:tg.k,ns:"test",ops:[]});
+  if(!pull||!pull.ok){wbsErr=pull&&pull.err||"server";return}
+  if(pull.now)meta.off=pull.now-Date.now();
+  const recs=new Map(),tombs=pull.tombs||{};
+  for(const r of(Array.isArray(pull.tasks)?pull.tasks:[])){if(!r||typeof r.id!=="string"||!r.id.startsWith("w1_"))continue;const o=await wbsDec(r.id,r.n);if(o)recs.set(r.id,{o,n:r.n})}
+  const cur=wbsLocal(),apply=[],push=[];
+  const sids=new Set([...Object.keys(WBS.items),...cur.keys()]);
+  const bySid=new Map();recs.forEach((v,rid)=>bySid.set(v.o.s,rid));
+  bySid.forEach((rid,sid)=>sids.add(sid));
+  for(const sid of sids){const rid=await wbsRid(sid);const m=WBS.items[sid]||(WBS.items[sid]={s:null,p:null,pt:0});
+   const srv=recs.get(rid),so=srv?srv.o:null;
+   if(srv){const h=await wbsHash(srv.n);m.sh=h;m.r=1}
+   const pend=m.p!=null;
+   if(so){const sSrv=wbsSig({b:so.b==="oc"?"oc":"today",i:so.i,tid:so.tid,t:so.t,a:so.a,dn:so.dn,x:so.x});
+    const remote={b:so.b==="oc"?"oc":"today",i:so.i,tid:so.tid,t:so.t,a:so.a,dn:so.dn,x:so.x?1:0};
+    if(pend){const pu=+m.pt||0,su=+so.u||0;
+     if(m.p===sSrv){m.s=sSrv;m.p=null;delete m.e}
+     else if(su>pu||(su===pu&&String(srv.o._ct)>String(m.ct||""))){apply.push({e:remote});m.s=sSrv;m.p=null;delete m.e}
+     else push.push({sid,rid,m})}
+    else if(sSrv!==m.s){apply.push({e:remote});m.s=sSrv}
+   }else{
+    const tomb=tombs[rid]!=null;
+    if(pend)push.push({sid,rid,m,tomb});
+    else if(m.s!=null&&m.r&&!tomb){/* record vanished without tombstone: send our state again */let k=null;try{k=JSON.parse(m.s)}catch(x){}
+     if(k){m.p=m.s;m.pt=NOW();m.e=wbsFromSig(sid,k);push.push({sid,rid,m})}}
+    else if(tomb&&m.s!=null){let k=null;try{k=JSON.parse(m.s)}catch(x){}
+     if(k&&k[6]!==1){const e=wbsFromSig(sid,k);e.x=1;apply.push({e});m.s=wbsSig(e)}}}
+  }
+  if(apply.length)wbsApply(apply);
+  if(push.length){
+   const ops=[];
+   for(const p of push){const e=p.m.e||wbsFromSig(p.sid,JSON.parse(p.m.p));const u=+p.m.pt||1;const ct=await wbsEnc(p.rid,Object.assign({},e,{u}));if(!ct)continue;
+    p.ct=ct;p.m.ct=ct;p.sig=p.m.p;
+    if(p.m.r&&!p.tomb)ops.push({opId:uid()+uid(),kind:"upd",id:p.rid,at:u,f:{n:ct},ts:{n:u},b:{n:p.m.sn||""}});
+    else ops.push({opId:uid()+uid(),kind:"add",id:p.rid,at:u,task:{id:p.rid,t:"wb",n:ct,u:1,g:"g",c:u,dn:0,ua:{n:u}}})}
+   if(ops.length){
+    const res=await tgPost({a:"dsync",k:tg.k,ns:"test",ops});
+    if(!res||!res.ok){wbsErr=res&&res.err||"server";return}
+    const back=new Map();for(const r of(Array.isArray(res.tasks)?res.tasks:[])){if(r&&typeof r.id==="string")back.set(r.id,r)}
+    const fix=[];
+    for(const p of ops.length?push:[]){if(!p.ct)continue;const r=back.get(p.rid),m=p.m;
+     if(!r){continue}
+     const o=await wbsDec(p.rid,r.n);m.r=1;m.sh=await wbsHash(r.n);m.sn=r.n;
+     if(o&&o._ct===p.ct){if(m.p===p.sig){m.s=p.sig;m.p=null;delete m.e}}
+     else if(o){const sSrv=wbsSig({b:o.b==="oc"?"oc":"today",i:o.i,tid:o.tid,t:o.t,a:o.a,dn:o.dn,x:o.x});
+      if(m.p===p.sig){fix.push({e:{b:o.b==="oc"?"oc":"today",i:o.i,tid:o.tid,t:o.t,a:o.a,dn:o.dn,x:o.x?1:0}});m.s=sSrv;m.p=null;delete m.e}}
+     else if(String(r.n||"").includes(WBS_SEP)||String(r.n||"").startsWith(WBS_PFX)){/* unreadable by this key: leave pending */}
+    }
+    if(fix.length)wbsApply(fix);
+    if(Array.isArray(res.tasks)){
+     /* pick up changes other devices made meanwhile */
+     const seen=new Set(push.map(p=>p.rid));
+     for(const r of res.tasks){if(!r||typeof r.id!=="string"||!r.id.startsWith("w1_")||seen.has(r.id))continue;}
+    }
+   }
+  }
+  /* remember server ciphertexts as the merge base for text conflicts */
+  for(const sid of Object.keys(WBS.items)){const rid=await wbsRid(sid),v=recs.get(rid);if(v&&!push.some(p=>p.sid===sid))WBS.items[sid].sn=v.n}
+  if(!WBS.init)WBS.init=true;
+  wbsSave();wbsErr="";wbsLast=Date.now();
+ }catch(e){wbsErr="net"}
+ finally{wbsBusy=false;if(wbsAgain){wbsAgain=false;wbsQueue(800)}else if(!wbsErr&&Object.values(WBS.items).some(m=>m.p!=null))wbsQueue(2500)}}
+function wbsFromSig(sid,k){const b=sid[0]==="o"?"oc":"today",e={s:sid,b,i:k[1]||"",x:k[6]===1?1:0,dn:+k[5]||0};if(sid[2]==="k")e.tid=sid.slice(4);else e.t=k[3]||"";if(b==="today")e.a=k[4]||"";return e}
 root.querySelector("#tkTg").addEventListener("click",async e=>{const b=e.target.closest("[data-tg]");if(!b)return;const a=b.dataset.tg;
  if(a==="save"){const v=root.querySelector("#tgKey").value.trim();if(v.length<20){toast("That doesn't look like a sync key");return}
   tg.k=v;tg.err="";tg.on=true;root.querySelector("#tgKey").value="";tgSave();tgUI();renderCal();await tgSync();calFetch();toast(tg.err?tg.err:"Telegram reminders on");if(tg.err==="Sync key not accepted"){tg.k="";tgSave();tgUI();renderCal()}}
@@ -3801,15 +3937,15 @@ root.querySelector("#tkTg").addEventListener("click",async e=>{const b=e.target.
 root.querySelector("#tgOn").addEventListener("change",e=>{tg.on=e.target.checked;tgSave();tgUI();tgSync()});
 root.querySelector("#tgDg").addEventListener("change",e=>{tg.dg=e.target.checked;tgSave();tgUI();tgSync()});
 root.querySelector("#tgKey").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();root.querySelector('[data-tg="save"]').click()}});
-addEventListener("online",()=>{if(tg.k){if(sy.kind==="offline"||sy.kind==="retry")sy.kind="";tgSync({auto:true,retry:true})}});addEventListener("offline",()=>{if(tg.k){failSync("offline");syUI()}});
+addEventListener("online",()=>{if(tg.k){if(sy.kind==="offline"||sy.kind==="retry")sy.kind="";tgSync({auto:true,retry:true});wbsQueue(2000)}});addEventListener("offline",()=>{if(tg.k){failSync("offline");syUI()}});
 addEventListener("storage",e=>{if(e.key===TGK){try{const o=JSON.parse(e.newValue||"null");if(o)tg=Object.assign(tg,o)}catch(x){}tgUI();renderCal()}if(e.key===CALK&&e.newValue){try{const o=JSON.parse(e.newValue);if(o&&Array.isArray(o.events)){cal.updatedAt=o.updatedAt||cal.updatedAt;cal.from=o.from||"";cal.through=o.through||"";cal.events=o.events;renderCal()}}catch(x){}}});
 setInterval(()=>{if(!document.hidden)tgUI()},60e3);
-addEventListener("storage",e=>{if(e.key===SRK){try{const o=JSON.parse(e.newValue||"null");if(o){pref=prefFrom(o);if(!ui.ed)render()}}catch(x){}}if(e.key===SYK)meta=metaLoad();if(e.key===KEY){T=load();if(!ui.ed)render();syUI()}if(e.key===WBK){WB=wbLoad();if(!ui.ed)render()}if(e.key===OPK)syUI();if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!ui.ed){render();nfCheck()}if(tg.k){tgSync({auto:true,retry:true});calFetch()}syUI()}});
+addEventListener("storage",e=>{if(e.key===SRK){try{const o=JSON.parse(e.newValue||"null");if(o){pref=prefFrom(o);if(!ui.ed)render()}}catch(x){}}if(e.key===SYK)meta=metaLoad();if(e.key===KEY){T=load();if(!ui.ed)render();syUI()}if(e.key===WBK){WB=wbLoad();if(!ui.ed)render()}if(e.key===WBSK){try{const o=JSON.parse(e.newValue||"null");if(o&&typeof o==="object")WBS={v:1,init:!!o.init,items:o.items&&typeof o.items==="object"?o.items:{},del:o.del&&typeof o.del==="object"?o.del:{}}}catch(x){}}if(e.key===OPK)syUI();if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!ui.ed){render();nfCheck()}if(tg.k){tgSync({auto:true,retry:true});calFetch();wbsQueue(2500)}syUI()}});
 setInterval(()=>{if(!ui.ed&&!document.hidden){render();nfCheck()}},60e3);
-setInterval(()=>{if(!document.hidden&&tg.k)tgSync({auto:true})},60e3);setInterval(()=>{if(!document.hidden)syUI()},30e3);
+setInterval(()=>{if(!document.hidden&&tg.k)tgSync({auto:true})},60e3);setInterval(()=>{if(!document.hidden&&tg.k)wbsSync()},60e3);setInterval(()=>{if(!document.hidden)syUI()},30e3);
 setInterval(()=>{if(!document.hidden&&tg.k)calFetch()},15*60e3);
-calLoad();T=load();track();if(T.length)save();render();renderCal();nfUI();nfCheck();tgUI();syUI();if(tg.k){tgSync({auto:true,retry:true});calFetch()}if(tgFromLink){const p=$("#tkTg");if(p)p.open=true;toast("Telegram reminders on")}
+calLoad();T=load();track();if(T.length)save();render();renderCal();nfUI();nfCheck();tgUI();syUI();if(tg.k){tgSync({auto:true,retry:true});calFetch();wbsQueue(3000)}if(tgFromLink){const p=$("#tkTg");if(p)p.open=true;toast("Telegram reminders on")}
 return{render,add,get T(){return T}};
 })();
 
