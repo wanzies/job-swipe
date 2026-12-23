@@ -391,6 +391,75 @@ body.sf-cine[data-tab=stormfront] #hd,body.sf-cine[data-tab=stormfront] #tabbar{
 .tk-it,.tk-bd,.tk-ed,.tk-ef,.tk-cal,.tk-pills,.tk-call,.tk-call-ls{min-width:0;max-width:100%}
 .tk-ls,.tk-sec,.tk-call{overflow-x:clip}
 
+/* ---------- Whiteboards (Today's whiteboard + OC whiteboard). Data in new key dash-whiteboard-v1 (task ids / own quick-add text only). ---------- */
+.wb{background:linear-gradient(160deg,#fbfaf5,#f1eee4);color:#1f2330;border:1px solid rgba(255,255,255,.35);border-radius:var(--r);padding:11px 12px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 0 0 3px rgba(255,255,255,.55);position:relative;min-width:0}
+.wb::before{content:"";position:absolute;top:-5px;left:50%;width:54px;height:12px;margin-left:-27px;border-radius:3px;background:rgba(180,190,210,.55);box-shadow:0 1px 2px rgba(0,0,0,.25);transform:rotate(-1.5deg)}
+.wb-oc{background:linear-gradient(160deg,#fff6ee,#fde9dc);border-color:rgba(248,113,113,.55);box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 0 0 3px rgba(255,255,255,.5),inset 5px 0 0 #ef4444}
+.wb-oc::before{background:rgba(248,113,113,.6)}
+.wb-hd{display:flex;align-items:center;gap:8px;min-height:28px;min-width:0;padding-top:2px}
+.wb-hd h2{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2b3040;display:flex;align-items:center;gap:6px;min-width:0}
+.wb-hd h2 svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.wb-oc .wb-hd h2{color:#b91c1c}
+.wb-day{margin-left:auto;font-size:11.5px;font-weight:600;color:#6b7080;white-space:nowrap}
+.wb-n{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:rgba(31,35,48,.08);color:#2b3040;font-variant-numeric:tabular-nums;line-height:1.4;white-space:nowrap}
+.wb-n.all{background:#0f766e;color:#fff}
+.wb-oc .wb-n{background:rgba(185,28,28,.12);color:#b91c1c}
+.wb-oc .wb-n.all{background:#15803d;color:#fff}
+.wb-sub{font-size:12px;color:#6b7080;margin:-4px 0 0 1px;line-height:1.35}
+.wb-oc .wb-sub{color:#9a3412}
+.wb-ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.wb-it{display:flex;align-items:center;gap:2px;min-height:44px;border-bottom:1px dashed rgba(31,35,48,.18);min-width:0}
+.wb-it:last-child{border-bottom:0}
+.wb-ck{flex:0 0 40px;width:40px;min-height:44px;margin:0;padding:0;background:none;border:0;display:grid;place-items:center;cursor:pointer}
+.wb-ck i{width:23px;height:23px;border-radius:7px;border:2px solid #8a8f9e;display:grid;place-items:center;transition:background .15s,border-color .15s;background:rgba(255,255,255,.6)}
+.wb-ck svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.wb-ck[aria-checked=true] i{background:#0f766e;border-color:#0f766e}.wb-ck[aria-checked=true] svg{opacity:1}
+.wb-oc .wb-ck i{border-radius:50%;border-color:#c2410c}
+.wb-oc .wb-ck[aria-checked=true] i{background:#15803d;border-color:#15803d}
+.wb-tx{flex:1;min-width:0;padding:8px 4px;font-size:15px;font-weight:600;line-height:1.3;color:#1f2330;overflow-wrap:anywhere;word-break:break-word}
+.wb-it.dn .wb-tx{text-decoration:line-through;color:#7a7f8c}
+.wb-meta{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:3px}
+.wb-tag{font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px;line-height:1.5;letter-spacing:.01em}
+.wb-tag.carry{background:#fde68a;color:#854d0e}
+.wb-tag.cat{background:rgba(31,35,48,.07);color:#4b5060}
+.wb-tag.od{background:#fee2e2;color:#b91c1c}
+.wb-x{flex:0 0 38px;width:38px;min-height:44px;margin:0;padding:0;border:0;background:none;color:#8a8f9e;font-size:22px;line-height:1;cursor:pointer;border-radius:10px;display:grid;place-items:center}
+.wb-x:hover,.wb-x:focus-visible{color:#1f2330;background:rgba(31,35,48,.07)}
+.wb-empty{font-size:13px;color:#5f6472;padding:8px 4px 4px;line-height:1.45;text-align:center}
+.wb-empty b{display:block;color:#2b3040;font-size:14px;margin-bottom:2px}
+.wb-oc .wb-empty b{color:#9a3412}
+.wb-add{display:flex;gap:6px;min-width:0;margin-top:2px}
+.wb-add input{flex:1 1 auto;min-width:0;width:auto;font:inherit;font-size:16px;min-height:42px;padding:8px 11px;border-radius:11px;border:1px solid rgba(31,35,48,.18);background:rgba(255,255,255,.75);color:#1f2330;outline:none}
+.wb-add input::placeholder{color:#8a8f9e}
+.wb-add input:focus{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+.wb-oc .wb-add input:focus{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.14)}
+.wb-add button{flex:0 0 auto;border:0;border-radius:11px;padding:0 14px;min-height:42px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:#1f2330;color:#fff}
+.wb-oc .wb-add button{background:#b91c1c}
+.wb-add button:active{transform:scale(.97)}
+.wb-clr{align-self:flex-end;border:0;background:none;color:#6b7080;font:inherit;font-size:12px;font-weight:700;padding:4px 6px;min-height:32px;cursor:pointer;text-decoration:underline}
+/* row icons: add to Today's whiteboard / OC whiteboard */
+.tk-wbb{flex:0 0 36px;display:flex;flex-direction:column;align-self:center;gap:0;margin:0}
+.tk-wbi{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border:1px solid transparent;background:none;color:var(--mu);border-radius:10px;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tk-wbi svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tk-wbi:hover,.tk-wbi:focus-visible{background:var(--s3);color:var(--tx)}
+.tk-wbi.wb-on{color:#fcd34d;background:rgba(252,211,77,.14);border-color:rgba(252,211,77,.45)}
+.tk-wbi.wb-on svg{fill:rgba(252,211,77,.25)}
+.tk-wbi.oc-on{color:#fca5a5;background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5)}
+.tk-wbi.oc-on svg{fill:rgba(248,113,113,.3)}
+.tk-wbi:active{transform:scale(.92)}
+.tk-it:not(.tk-ed){display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto auto;align-items:center}
+.tk-it:not(.tk-ed)>.tk-bd{grid-column:3;grid-row:1;align-self:center}
+.tk-it:not(.tk-ed)>.tk-wbb{grid-column:4;grid-row:1}
+.tk-it:not(.tk-ed)>.tk-td{grid-column:5;grid-row:1}
+.tk-it:not(.tk-ed)>.tk-ac{grid-column:6;grid-row:1}
+@media (max-width:560px){
+ .tk-it:not(.tk-ed){grid-template-columns:auto auto minmax(0,1fr) auto auto;padding-bottom:3px}
+ .tk-it:not(.tk-ed)>.tk-td{grid-column:4;grid-row:1}
+ .tk-it:not(.tk-ed)>.tk-ac{grid-column:5;grid-row:1}
+ .tk-it:not(.tk-ed)>.tk-wbb{grid-column:3/6;grid-row:2;flex-direction:row;justify-content:flex-end;gap:6px;padding-right:2px}
+ .tk-it:not(.tk-ed)>.tk-wbb .tk-wbi{width:44px}
+ .tk-it.dn:not(.tk-ed)>.tk-wbb{grid-column:3/4}
+}
 .tk-u0{--c:#f87171}.tk-u1{--c:#fbbf24}.tk-u2{--c:#7aa2ff}
 .tk-cal-work{--k:#818cf8}.tk-cal-personal{--k:#34d399}.tk-cal-family{--k:#fbbf24}
 
@@ -1370,10 +1439,11 @@ const safeUrl=u=>/^https?:\/\//i.test(u||"")?esc(u):"#";
    dash-doa-v1              Doa tab: today's tap counters + show/hide prefs. In backups.
    dash-faith-sync-v1       Faith sheet web app link (+ key only if this device has no Telegram key). NOT in backups.
    dash-cal-cache-v1       Cached Today & Tomorrow calendar snapshot. Not progress; not in backups.
+   dash-whiteboard-v1      Tasks whiteboards: Today's whiteboard + OC whiteboard (task ids and quick-add text). In backups.
    Caches (not progress, safe to evict): ptCache, jobswipe-mag-v1, dash-cal-cache-v1
 */
 const QPOS_KEY="qpos",QPOS_OLD=["quran","quranPos","lastRead","quran-progress","qProgress"],QSEED_KEY="quran-seed-2-256-v1",QSEED_POS={page:42,ref:"2:256"};
-const USER_KEYS=["qpos","quran-seed-2-256-v1","dhikr","dash-tasks-v1","dash-tasks-view-v1","dash-tasks-notify-v1","dash-tasks-notified-v1","rest","jobswipe-todo","jobswipe-gym-v1","jobswipe-frigate-v1","sheetUrl","pendLog","dash-faith-v1","dash-doa-v1"];
+const USER_KEYS=["qpos","quran-seed-2-256-v1","dhikr","dash-tasks-v1","dash-tasks-view-v1","dash-tasks-notify-v1","dash-tasks-notified-v1","rest","jobswipe-todo","jobswipe-gym-v1","jobswipe-frigate-v1","sheetUrl","pendLog","dash-faith-v1","dash-doa-v1","dash-whiteboard-v1"];
 function LS(k,v){if(v===undefined){try{const s=localStorage.getItem(k);return s==null?null:JSON.parse(s)}catch(e){return null}}try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return v}
 function qAskPersist(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
 function qValid(raw){if(raw==null)return null;if(typeof raw==="string"){const m=raw.trim().match(/^(\d+)\s*[:：]\s*(\d+)$/);if(!m)return null;raw={ref:m[1]+":"+m[2]}}if(typeof raw!=="object")return null;
@@ -2700,6 +2770,7 @@ const secHTML=x=>`<section class="tk-call tk-sc-${x.g}" id="tk${x.id}" aria-labe
   <div class="tk-call-ls tk-secls" id="tk${x.id}Ls" data-g="${x.g}"></div>
  </section>`;
 root.innerHTML=`<div class="tk">
+ <div id="tkWB" class="tk-wbwrap" style="display:contents"></div>
  <div class="tk-sy" id="tkSy"><div class="tk-sy-t"><b>Device sync</b><span id="tkSyS" aria-live="polite" role="status"></span></div><button type="button" class="tk-sy-b" data-a="syncnow" id="tkSyB" aria-label="Sync tasks across devices"><i>${IC.sy}</i><span>Sync</span></button></div>
  <div class="tk-cal" id="tkCal" aria-label="Today and tomorrow schedule"></div>
  ${SECS.map(secHTML).join("")}
@@ -2803,7 +2874,7 @@ function itm(t){const r=rel(t),dn=!!t.dn,od=isOd(t);
  <button type="button" class="tk-ck" role="checkbox" aria-checked="${dn}" data-a="ck" aria-label="${dn?"Mark not done":"Mark done"}: ${esc(t.t)}"><i>${IC.ck}</i></button>
  <button type="button" class="tk-bd" data-a="edit" aria-label="${dn?"View":"Edit"} task: ${esc(t.t)}"><div class="tk-tt">${esc(t.t)}</div>
   <div class="tk-meta">${catMark(t)}${t.rf?`<span class="tk-rf">${esc(t.rf)}</span>`:""}${subChip(t)}${dn?`<span class="tk-due">Done ${fmtD(ymd(new Date(t.dn)))}</span>`:(r?`<span class="tk-due ${r.k}">${r.k==="od"?IC.al:""}${r.x}</span>`:"")}</div>
-  ${t.prog?`<div class="tk-pg"><b>Progress</b> ${esc(t.prog.slice(0,220))}</div>`:""}${t.n?`<div class="tk-nt">${esc(t.n)}</div>`:""}</button>${dn?"":tdBtn(t)+acBtn(t)}</li>`}
+  ${t.prog?`<div class="tk-pg"><b>Progress</b> ${esc(t.prog.slice(0,220))}</div>`:""}${t.n?`<div class="tk-nt">${esc(t.n)}</div>`:""}</button>${wbRowBtns(t)}${dn?"":tdBtn(t)+acBtn(t)}</li>`}
 function subChip(t){const a=subsOf(t);if(!a.length)return"";const d=a.filter(x=>x.dn).length,pc=Math.round(d/a.length*100);return`<span class="tk-sb${d===a.length?" all":""}" title="${d} of ${a.length} subtasks done"><span class="tk-sbb" aria-hidden="true"><i style="width:${pc}%"></i></span>${d}/${a.length}</span>`}
 function subRows(t){return subsOf(t).map(x=>`<li class="tk-sr${x.dn?" dn":""}" data-sid="${esc(x.id)}"><button type="button" class="tk-sk" role="checkbox" aria-checked="${!!x.dn}" data-a="subck" aria-label="${x.dn?"Mark not done":"Mark done"}: ${esc(x.t)}"><i>${IC.ck}</i></button><span class="tk-st">${esc(x.t)}</span><button type="button" class="tk-sx" data-a="subdel" aria-label="Remove subtask: ${esc(x.t)}">×</button></li>`).join("")}
 function subCount(t){const a=subsOf(t);return a.length?a.filter(x=>x.dn).length+"/"+a.length:""}
@@ -2866,6 +2937,7 @@ function render(){
  $("#tkDn").innerHTML=dv.length?`<details class="tk-dn"${ui.dOpen?" open":""}><summary>Completed <b class="num">${dv.length}</b></summary><ul class="tk-ls" aria-label="Completed tasks">${dv.map(t=>itm(t)).join("")}</ul><button type="button" class="tk-clr" data-a="clr">Clear completed</button></details>`:"";
  if(old.size){const els=$$("#tkLs .tk-it,.tk-secls .tk-it"),mv=[];els.forEach(e=>{const p=old.get(e.dataset.id);if(p==null){e.classList.add("new");return}const dy=p-e.getBoundingClientRect().top;if(Math.abs(dy)>1){e.style.transition="none";e.style.transform=`translateY(${dy}px)`;mv.push(e)}});
   if(mv.length){void root.offsetWidth;mv.forEach(e=>{e.style.transition=`transform ${DUR}ms ${EASE}`;e.style.transform="";setTimeout(()=>{e.style.transition=""},DUR+50)})}}
+ wbRender();
  ui.first=false;
  const add=$("#tkAdd");if(add){add.classList.toggle("open",ui.addOpen);const b=$("#tkMore");if(b)b.setAttribute("aria-expanded",String(ui.addOpen))}
  if(ui.fe){ui.fe=false;const i=$(".tk-secls .tk-ed input[name=t],#tkLs .tk-ed input[name=t]");if(ui.fp){ui.fp=false;const pa=$(".tk-secls .tk-ed textarea[name=prog],#tkLs .tk-ed textarea[name=prog]");if(pa){pa.focus();pa.setSelectionRange(pa.value.length,pa.value.length);pa.scrollIntoView({block:"center"})}}else if(i){i.focus();i.select()}}
@@ -2876,8 +2948,83 @@ function fields(o){return{t:o.t,n:o.n,u:o.u,d:o.d,tm:o.tm,g:o.g,act:o.act,rf:o.r
 function add(o){const t=clean([{...fields(o),c:Date.now()}])[0];if(!t)return null;T.push(t);save();render();return t}
 function del(t){const i=T.indexOf(t);T=T.filter(x=>x!==t);save();render();toast("Task deleted",()=>{T.splice(Math.min(i,T.length),0,t);save();render()})}
 function setDone(t,v){t.dn=v?NOW():0;save();render();if(v)toast("Marked done",()=>{const x=find(t.id);if(x){x.dn=0;save();render()}})}
+/* ---- Whiteboards: Today's whiteboard + OC whiteboard. New key dash-whiteboard-v1; holds only task ids and quick-add text typed into the boards.
+   {v:1, day:"YYYY-MM-DD", today:[{id, tid?, t?, a:"YYYY-MM-DD" (added day), dn}], oc:[{id, tid?, t?, dn}]}
+   Linked items (tid) follow the real task's done state. Unlinked quick-add items keep their own dn.
+   Rollover (checked on every render, so it also happens when the app stays open past midnight):
+   Today's board: done items from an earlier day drop off; unfinished items stay and show "from yesterday" / "carried over · N days".
+   OC board: done items drop off on the next day; unfinished items stay until done. Items whose task was deleted drop off both boards. ---- */
+const WBK="dash-whiteboard-v1",wbToday=()=>sgtYmd(new Date());
+const WIC={
+ board:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12.5" rx="2"/><path d="M8 21l4-4 4 4M7 8.5h7M7 12h5"/></svg>',
+ oc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l7.5 3v5.3c0 4.6-3.1 8-7.5 9.3-4.4-1.3-7.5-4.7-7.5-9.3V6.2z"/><path d="M12 8v4.2M12 15.2v.01"/></svg>'};
+let WB=wbLoad();
+function wbLoad(){let o=null;try{o=JSON.parse(localStorage.getItem(WBK)||"null")}catch(e){}
+ const arr=(a,oc)=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==="object"&&(x.tid||typeof x.t==="string"&&x.t.trim())).map(x=>{const r={id:String(x.id||uid())};if(x.tid)r.tid=String(x.tid);else r.t=String(x.t).trim().slice(0,200);if(!oc)r.a=/^\d{4}-\d{2}-\d{2}$/.test(x.a||"")?x.a:"";r.dn=+x.dn||0;return r});
+ o=o&&typeof o==="object"?o:{};
+ return{v:1,day:/^\d{4}-\d{2}-\d{2}$/.test(o.day||"")?o.day:"",today:arr(o.today,false),oc:arr(o.oc,true)}}
+function wbSave(){try{localStorage.setItem(WBK,JSON.stringify(WB))}catch(e){toast("Couldn't save: browser storage is full or blocked")}}
+const wbTask=x=>x.tid?find(x.tid):null;
+const wbDone=x=>{if(x.tid){const t=wbTask(x);return !!(t&&t.dn)}return !!x.dn};
+const wbText=x=>{if(x.tid){const t=wbTask(x);return t?t.t:""}return x.t};
+const wbDayOf=ms=>sgtYmd(new Date(ms));
+function wbRoll(){
+ const td=wbToday();let ch=false;
+ /* prune in place so undo closures keep pointing at the live arrays */
+ const prune=(a,f)=>{let n=0;for(let i=a.length-1;i>=0;i--)if(!f(a[i])){a.splice(i,1);n++}return n};
+ if(prune(WB.today,x=>!x.tid||wbTask(x))+prune(WB.oc,x=>!x.tid||wbTask(x)))ch=true;
+ if(WB.day!==td){
+  if(WB.day){const keep=x=>{if(!wbDone(x))return true;const ms=x.tid?wbTask(x).dn:x.dn;return !!ms&&wbDayOf(ms)>=td};
+   if(prune(WB.today,keep)+prune(WB.oc,keep))ch=true}
+  WB.day=td;ch=true}
+ if(ch)wbSave()}
+function wbCarry(x,td){if(!x.a||x.a>=td||wbDone(x))return"";const n=dayNum(td)-dayNum(x.a);return n===1?"from yesterday":"carried over · "+n+" days"}
+function wbItemHTML(x,oc,td){const t=wbTask(x),dn=wbDone(x),txt=wbText(x),carry=oc?"":wbCarry(x,td),r=t&&!dn?rel(t):null;
+ const meta=[carry?`<span class="wb-tag carry">↺ ${carry}</span>`:"",t&&t.g&&t.g!=="g"?`<span class="wb-tag cat">${esc(CM[t.g]?CM[t.g].l:t.g)}${t.rf?" · "+esc(t.rf):""}</span>`:"",r&&r.k==="od"?`<span class="wb-tag od">Overdue</span>`:""].join("");
+ return`<li class="wb-it${dn?" dn":""}" data-wid="${esc(x.id)}"${x.tid?` data-tid="${esc(x.tid)}"`:""}>
+  <button type="button" class="wb-ck" data-a="${oc?"occk":"wbck"}" role="checkbox" aria-checked="${dn}" aria-label="${dn?"Mark not done":"Mark done"}: ${esc(txt)}"><i>${IC.ck}</i></button>
+  <div class="wb-tx">${esc(txt)}${meta?`<div class="wb-meta">${meta}</div>`:""}</div>
+  <button type="button" class="wb-x" data-a="${oc?"ocrm":"wbrm"}" aria-label="Remove from ${oc?"OC whiteboard":"whiteboard"}: ${esc(txt)}" title="Remove from ${oc?"OC whiteboard":"whiteboard"}">×</button></li>`}
+function wbHTML(){const td=wbToday(),T1=WB.today,O=WB.oc,d1=T1.filter(wbDone).length,dO=O.filter(wbDone).length;
+ const dayL=new Date().toLocaleDateString("en-SG",{timeZone:"Asia/Singapore",weekday:"short",day:"numeric",month:"short"});
+ const carried=T1.filter(x=>wbCarry(x,td)).length;
+ return`<section class="wb wb-td" id="wbToday" aria-label="Today's whiteboard">
+  <div class="wb-hd"><h2>${WIC.board}Today's whiteboard</h2><span class="wb-day">${esc(dayL)}</span><span class="wb-n${T1.length&&d1===T1.length?" all":""}" id="wbTodayN">${T1.length?d1+"/"+T1.length+" done":"0"}</span></div>
+  ${carried?`<div class="wb-sub">${carried} carried over — finish ${carried===1?"it":"them"} today</div>`:""}
+  ${T1.length?`<ul class="wb-ls" aria-label="Today's whiteboard items">${T1.map(x=>wbItemHTML(x,false,td)).join("")}</ul>`:`<div class="wb-empty"><b>Your whiteboard is clear</b>Tap the board icon on any task to aim to finish it today, or type one below.</div>`}
+  <form class="wb-add" id="wbTodayAdd" autocomplete="off" aria-label="Add to Today's whiteboard"><input name="t" maxlength="200" placeholder="Add something for today…" aria-label="Add something for today" enterkeyhint="done"><button type="submit">+ Add</button></form>
+ </section>
+ <section class="wb wb-oc" id="wbOc" aria-label="OC whiteboard">
+  <div class="wb-hd"><h2>${WIC.oc}OC whiteboard</h2><span class="wb-n${O.length&&dO===O.length?" all":""}" id="wbOcN">${O.length?dO+"/"+O.length+" done":"0"}</span></div>
+  <div class="wb-sub">Must-dos before the OC makes noise · stays until done</div>
+  ${O.length?`<ul class="wb-ls" aria-label="OC whiteboard items">${O.map(x=>wbItemHTML(x,true,td)).join("")}</ul>${dO?`<button type="button" class="wb-clr" data-a="occlr">Clear ${dO} done</button>`:""}`:`<div class="wb-empty"><b>Nothing on the OC's radar</b>Tap the shield icon on a task, or add one below.</div>`}
+  <form class="wb-add" id="wbOcAdd" autocomplete="off" aria-label="Add to OC whiteboard"><input name="t" maxlength="200" placeholder="Add an OC must-do…" aria-label="Add an OC must-do" enterkeyhint="done"><button type="submit">+ Add</button></form>
+ </section>`}
+function wbRender(){const box=$("#tkWB");if(!box)return;wbRoll();
+ const fa=document.activeElement,keep=fa&&box.contains(fa)&&fa.matches(".wb-add input")?{id:fa.form.id,v:fa.value,s:fa.selectionStart}:null;
+ const foc=fa&&box.contains(fa)&&fa.dataset&&fa.dataset.a&&fa.closest(".wb-it")?{a:fa.dataset.a,w:fa.closest(".wb-it").dataset.wid}:null;
+ box.innerHTML=wbHTML();
+ if(keep){const i=box.querySelector("#"+keep.id+" input");if(i){i.value=keep.v;i.focus({preventScroll:true});try{i.setSelectionRange(keep.s,keep.s)}catch(e){}}}
+ else if(foc){const b=box.querySelector(`.wb-it[data-wid="${foc.w}"] [data-a="${foc.a}"]`);if(b)b.focus({preventScroll:true})}}
+const wbIn=(list,tid)=>list.some(x=>x.tid===tid);
+function wbRowBtns(t){const on=wbIn(WB.today,t.id),oc=wbIn(WB.oc,t.id);
+ return`<span class="tk-wbb"><button type="button" class="tk-wbi${on?" wb-on":""}" data-a="wbpin" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} Today's whiteboard: ${esc(t.t)}" title="${on?"On Today's whiteboard":"Add to Today's whiteboard"}">${WIC.board}</button><button type="button" class="tk-wbi${oc?" oc-on":""}" data-a="ocpin" aria-pressed="${oc}" aria-label="${oc?"Remove from":"Add to"} OC whiteboard: ${esc(t.t)}" title="${oc?"On OC whiteboard":"Add to OC whiteboard"}">${WIC.oc}</button></span>`}
+function wbToggle(t,oc){const list=oc?WB.oc:WB.today,nm=oc?"OC whiteboard":"Today's whiteboard",i=list.findIndex(x=>x.tid===t.id);
+ if(i>=0){const gone=list[i];list.splice(i,1);wbSave();render();toast("Removed from "+nm,()=>{list.splice(Math.min(i,list.length),0,gone);wbSave();render()})}
+ else{list.push(oc?{id:uid(),tid:t.id,dn:0}:{id:uid(),tid:t.id,a:wbToday(),dn:0});wbSave();render();toast("Added to "+nm);if(navigator.vibrate)try{navigator.vibrate(6)}catch(e){}}}
+function wbCheck(list,id){const x=list.find(y=>y.id===id);if(!x)return;
+ if(x.tid){const t=wbTask(x);if(t)setDone(t,!t.dn);return}
+ x.dn=x.dn?0:NOW();wbSave();render()}
+function wbRemove(list,id,oc){const i=list.findIndex(y=>y.id===id);if(i<0)return;const gone=list[i];list.splice(i,1);wbSave();render();
+ toast("Removed from "+(oc?"OC whiteboard":"whiteboard"),()=>{list.splice(Math.min(i,list.length),0,gone);wbSave();render()})}
+function wbAddText(v,oc){v=String(v||"").trim().slice(0,200);if(!v)return false;(oc?WB.oc:WB.today).push(oc?{id:uid(),t:v,dn:0}:{id:uid(),t:v,a:wbToday(),dn:0});wbSave();render();return true}
 root.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!root.contains(b))return;const a=b.dataset.a,li=b.closest(".tk-it"),t=li?find(li.dataset.id):null;
- if(a==="ck"&&t)setDone(t,!t.dn);
+ if(a==="wbpin"&&t)wbToggle(t,false);
+ else if(a==="ocpin"&&t)wbToggle(t,true);
+ else if(a==="wbck"||a==="occk"){const w=b.closest(".wb-it");if(w)wbCheck(a==="occk"?WB.oc:WB.today,w.dataset.wid)}
+ else if(a==="wbrm"||a==="ocrm"){const w=b.closest(".wb-it");if(w)wbRemove(a==="ocrm"?WB.oc:WB.today,w.dataset.wid,a==="ocrm")}
+ else if(a==="occlr"){const gone=WB.oc.filter(wbDone);WB.oc=WB.oc.filter(x=>!wbDone(x));wbSave();render();toast(gone.length+" done OC item"+(gone.length>1?"s":"")+" cleared",()=>{WB.oc=WB.oc.concat(gone);wbSave();render()})}
+ else if(a==="ck"&&t)setDone(t,!t.dn);
  else if(a==="edit"&&t){ui.ed=t.id;ui.fe=true;ui.orig={id:t.id,n:t.n||"",prog:t.prog||""};ui.fp=!!e.target.closest(".tk-pg");render()}
  else if(a==="subadd"){const f=b.closest("form"),tk=find(f.closest(".tk-it").dataset.id);if(tk)subAdd(tk,f)}
  else if(a==="subck"||a==="subdel"){const li2=b.closest(".tk-sr"),tk=find(b.closest(".tk-it").dataset.id),sb=tk&&(tk.subs||[]).find(x=>x.id===li2.dataset.sid);if(sb){sb.u=NOW();if(a==="subck")sb.dn=sb.dn?0:NOW();else{sb.x=1;sb.t="";sb.dn=0}save();subRefresh(b.closest("form"),tk)}}
@@ -2904,7 +3051,8 @@ root.addEventListener("keydown",e=>{if(e.key==="Escape"&&ui.ed){ui.ed=null;rende
 function subAdd(t,f){const i=f.elements.sb,v=i.value.trim();if(!v){i.focus();return}if(subsOf(t).length>=40){toast("40 subtasks max per task");return}t.subs=(t.subs||[]).concat([{id:uid(),t:v.slice(0,160),dn:0,u:NOW()}]);i.value="";save();subRefresh(f,t);i.focus()}
 function subRefresh(f,t){const l=f.querySelector(".tk-sub-l"),c=f.querySelector(".tk-sub-c");if(l)l.innerHTML=subRows(t);if(c)c.textContent=subCount(t)}
 root.addEventListener("submit",e=>{e.preventDefault();const f=e.target,fd=new FormData(f);
- if(f.classList.contains("tk-call-add")){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
+ if(f.classList.contains("wb-add")){const oc=f.id==="wbOcAdd";if(wbAddText(fd.get("t"),oc)){f.reset();const i=root.querySelector("#"+f.id+" input");if(i)i.focus({preventScroll:true})}else f.elements.t.focus()}
+ else if(f.classList.contains("tk-call-add")){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
   add({t:title,n:"",u:1,d:"",tm:"",g:f.dataset.g||"call",act:"",rf:""});f.reset();f.elements.t.focus()}
  else if(f.id==="tkAdd"){const title=String(fd.get("t")||"").trim();if(!title){f.elements.t.focus();return}
   add({t:title,n:fd.get("n"),u:+fd.get("uA"),d:fd.get("d"),tm:fd.get("tm"),g:fd.get("gA"),act:fd.get("aA"),rf:fd.get("rf")});f.reset();f.elements.tm.disabled=true;syncForm(f);ui.addOpen=false;$("#tkAdd").classList.remove("open");const mb=$("#tkMore");if(mb)mb.setAttribute("aria-expanded","false");f.elements.t.focus()}
@@ -3656,7 +3804,7 @@ root.querySelector("#tgKey").addEventListener("keydown",e=>{if(e.key==="Enter"){
 addEventListener("online",()=>{if(tg.k){if(sy.kind==="offline"||sy.kind==="retry")sy.kind="";tgSync({auto:true,retry:true})}});addEventListener("offline",()=>{if(tg.k){failSync("offline");syUI()}});
 addEventListener("storage",e=>{if(e.key===TGK){try{const o=JSON.parse(e.newValue||"null");if(o)tg=Object.assign(tg,o)}catch(x){}tgUI();renderCal()}if(e.key===CALK&&e.newValue){try{const o=JSON.parse(e.newValue);if(o&&Array.isArray(o.events)){cal.updatedAt=o.updatedAt||cal.updatedAt;cal.from=o.from||"";cal.through=o.through||"";cal.events=o.events;renderCal()}}catch(x){}}});
 setInterval(()=>{if(!document.hidden)tgUI()},60e3);
-addEventListener("storage",e=>{if(e.key===SRK){try{const o=JSON.parse(e.newValue||"null");if(o){pref=prefFrom(o);if(!ui.ed)render()}}catch(x){}}if(e.key===SYK)meta=metaLoad();if(e.key===KEY){T=load();if(!ui.ed)render();syUI()}if(e.key===OPK)syUI();if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
+addEventListener("storage",e=>{if(e.key===SRK){try{const o=JSON.parse(e.newValue||"null");if(o){pref=prefFrom(o);if(!ui.ed)render()}}catch(x){}}if(e.key===SYK)meta=metaLoad();if(e.key===KEY){T=load();if(!ui.ed)render();syUI()}if(e.key===WBK){WB=wbLoad();if(!ui.ed)render()}if(e.key===OPK)syUI();if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!ui.ed){render();nfCheck()}if(tg.k){tgSync({auto:true,retry:true});calFetch()}syUI()}});
 setInterval(()=>{if(!ui.ed&&!document.hidden){render();nfCheck()}},60e3);
 setInterval(()=>{if(!document.hidden&&tg.k)tgSync({auto:true})},60e3);setInterval(()=>{if(!document.hidden)syUI()},30e3);
