@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-26",
+  "hijri": "16 Rejab 1448",
+  "fast": {
+    "type": "Monday sunnah fast",
+    "date": "2026-12-28",
+    "why": "The Prophet ﷺ loved fasting on Mondays and Thursdays because deeds are presented to Allah on those two days (Jami' at-Tirmidhi 747). Next weekly sunnah fast: Monday, 28 Dec (18 Rejab), followed by Thursday, 31 Dec (21 Rejab).",
+    "src": "Jami' at-Tirmidhi 747",
+    "url": "https://sunnah.com/tirmidhi:747"
+  },
+  "blessing": "Clean, running water right inside your home—turning a tap for wudu, a warm shower, or a cool glass of water without a second thought. Millions spend hours each day just fetching safe water, yet it quietly serves us every hour. Show shukr today: take wudu for Dhuhr slowly and mindfully without wasting water, and pause to say Bismillah before and Alhamdulillah after your next drink.",
+  "verse": {
+    "ref": "Al-Mulk 67:23",
+    "text": "Say, \"It is He who has produced you and made for you hearing and vision and hearts [i.e., intellect]; little are you grateful.\"",
+    "url": "https://quran.com/67/23"
+  },
+  "hadith": {
+    "ref": "Sahih al-Bukhari 6464",
+    "text": "Narrated 'Aisha: Allah's Messenger (ﷺ) said, \"Do good deeds properly, sincerely and moderately and know that your deeds will not make you enter Paradise, and that the most beloved deed to Allah is the most regular and constant even if it were little.\"",
+    "url": "https://sunnah.com/bukhari:6464"
+  },
+  "lesson": {
+    "title": "Names of Allah: Al-Muhaymin, the Watchful Guardian",
+    "text": "In Surah Al-Hashr 59:23, Allah introduces Himself as Al-Muhaymin—the Overseer, Witness, and Watchful Guardian over everything He created. Classical scholars explain that this name combines three comforting truths: He sees every detail of your life, He guards and preserves every sincere effort you make, and He is completely trustworthy with your future. Nothing you endure quietly at work or at home escapes His notice, nor is any small act of patience ever lost. Knowing Allah is Al-Muhaymin lets you drop the pressure of trying to control every outcome alone and walk through your week with calm tawakkul.",
+    "url": "https://quran.com/59/23"
+  },
+  "quote": {
+    "by": "Mufti Menk",
+    "date": "20 Dec 2026",
+    "text": "Whatever you do, be kind. Never mind if it’s not reciprocated. Do it for the sake of the Almighty and watch how your life unfolds.",
+    "url": "https://x.com/muftimenk/status/2134710030955913654"
+  },
+  "videos": [
+    {
+      "id": "iEv-O0hoyAE",
+      "title": "Finding Strength in Allah's Names (Nouman Ali Khan)",
+      "start": 0
+    },
+    {
+      "id": "B43HBI69vD0",
+      "title": "Nama Allah As-Salam, Al-Mukmin, Al-Aziz, Al-Hakim (Ustaz Abdurrahman Thoyyib, Malay/Indonesian)",
+      "start": 0
+    }
+  ],
+  "name": {
+    "ar": "المهيمن",
+    "tr": "Al-Muhaymin",
+    "meaning": "The Watchful Guardian, The Overseer",
+    "text": "\"He is Allah, other than whom there is no deity, the Sovereign, the Pure, the Perfection, the Grantor of Security, the Overseer [Al-Muhaymin]\" (Al-Hashr 59:23). Al-Muhaymin watches over every step you take with complete knowledge and protective care, ensuring not a single sincere effort goes unseen. Entrust today's worries to His watch and breathe easier.",
+    "url": "https://quran.com/59/23"
+  },
+  "pm": {
+    "name": {
+      "ar": "الحميد",
+      "tr": "Al-Hamid",
+      "meaning": "The Praiseworthy",
+      "text": "\"O mankind, you are those in need of Allah, while Allah is the Free of need, the Praiseworthy [Al-Hamid]\" (Fatir 35:15). Allah is worthy of all praise in times of ease and in times of stretch—not because He needs our thanks, but because praising Him opens our eyes to His mercy. Before sleep tonight, name three quiet blessings from today and say Alhamdulillah for each.",
+      "url": "https://quran.com/35/15"
+    },
+    "quote": {
+      "by": "Mufti Menk",
+      "date": "7 Dec 2026",
+      "text": "It takes a lot of courage to stand alone & be yourself. It takes a lot of courage to be different. It takes a lot of courage to not compromise your faith. Some will try to make you feel like a freak for not standing with the crowd. That’s ok. Listen to your heart.",
+      "url": "https://x.com/muftimenk/status/2129986769286246808"
+    }
+  },
+  "world": [
+    {
+      "src": "DOOMSDAY CLOCK",
+      "kind": "clock",
+      "big": "85 SEC",
+      "text": "Bulletin of the Atomic Scientists set it at 85 seconds to midnight on 27 Jan 2026, the closest ever, citing nuclear risk, AI and great-power rivalry.",
+      "url": "https://thebulletin.org/doomsday-clock/2026-statement/"
+    },
+    {
+      "src": "METACULUS FORECAST",
+      "kind": "bar",
+      "pct": 22,
+      "big": "22%",
+      "text": "Forecasters' chance of a 'World War Three' before 2050 (10M+ deaths, major powers involved).",
+      "url": "https://www.metaculus.com/questions/2534/"
+    },
+    {
+      "src": "PREDICTIVE HISTORY · PROF JIANG",
+      "kind": "globe",
+      "vid": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "text": "Prof Jiang's latest lectures on geopolitics and where great-power conflict is heading.",
+      "url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    {
+      "src": "APP DEVELOPER'S GAME THEORY MODEL",
+      "kind": "game",
+      "level": 2,
+      "big": "LOW–MODERATE",
+      "text": "Nuclear deterrence makes all-out war a losing move for every major power, so the stable outcome (flashing) is 'compete, don't fight': trade wars, arms races and proxy conflicts. The real danger is a misread in a crisis like Taiwan or Ukraine, which is why the clock and the forecast are rising. Meter: 2 of 5.",
+      "note": "My own illustrative model, not a forecast from a source."
+    }
+  ]
+}
