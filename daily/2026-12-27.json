@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-27",
+  "hijri": "17 Rejab 1448",
+  "fast": {
+    "type": "Monday sunnah fast",
+    "date": "2026-12-28",
+    "why": "Tomorrow (Monday, 18 Rejab) is a sunnah fast: the Prophet ﷺ fasted Mondays and Thursdays because deeds are presented to Allah on those days. Next: Thursday, 31 Dec. Isra' Mi'raj (27 Rejab) is about 6 Jan 2027; follow MUIS for the exact date.",
+    "src": "Jami' at-Tirmidhi 747",
+    "url": "https://sunnah.com/tirmidhi:747"
+  },
+  "blessing": "Your tongue and the gift of speech: the ability to say Bismillah, recite the Quran, comfort your family and explain yourself clearly at work. Allah counts it among His favours: \"Have We not made for him two eyes, and a tongue and two lips?\" (Al-Balad 90:8–9). Show shukr today: use it to thank one person sincerely, a colleague, your parents or a friend, by name and for something specific.",
+  "verse": {
+    "ref": "At-Talaq 65:3",
+    "text": "\"And will provide for him from where he does not expect. And whoever relies upon Allah – then He is sufficient for him. Indeed, Allah will accomplish His purpose. Allah has already set for everything a [decreed] extent.\"",
+    "url": "https://quran.com/65/3"
+  },
+  "hadith": {
+    "ref": "Jami' at-Tirmidhi 1954",
+    "text": "Abu Hurairah narrated that the Messenger of Allah ﷺ said: \"Whoever is not grateful to the people, he is not grateful to Allah.\"",
+    "url": "https://sunnah.com/tirmidhi:1954"
+  },
+  "lesson": {
+    "title": "Adab: guarding the tongue",
+    "text": "Allah says: \"Man does not utter any word except that with him is an observer prepared [to record]\" (Qaf 50:18). The Prophet ﷺ said: \"Whoever can guarantee (the chastity of) what is between his two jaw-bones and what is between his two legs, I guarantee Paradise for him\" (Sahih al-Bukhari 6474). Guarding the tongue means avoiding backbiting, mockery and harsh words, even when tired or provoked at work. A simple test before speaking: is it true, is it kind, is it needed? Every word held back for Allah's sake, and every good word spoken, is written in your favour.",
+    "url": "https://sunnah.com/bukhari:6474"
+  },
+  "quote": {
+    "by": "Mufti Menk",
+    "date": "26 Dec 2026",
+    "text": "Almighty. Protect us from having thoughts planted by Satan - what if and what it might have been. May we keep our hearts connected to You and be accepting of Your Decree. Aameen.",
+    "url": "https://x.com/muftimenk/status/2136615138958737506"
+  },
+  "videos": [
+    {
+      "id": "F7jAa6VkqkI",
+      "title": "Where Has Your Tongue Taken You? (Dr. Omar Suleiman, khutbah)",
+      "start": 0
+    },
+    {
+      "id": "-oHBdIg62xk",
+      "title": "Menjaga Lisan, Agar Allah Menjagamu (Ust. Hanan Attaki, Malay/Indonesian)",
+      "start": 0
+    }
+  ],
+  "name": {
+    "ar": "الرقيب",
+    "tr": "Ar-Raqib",
+    "meaning": "The Ever-Watchful",
+    "text": "\"Indeed Allah is ever, over you, an Observer [Raqib]\" (An-Nisa' 4:1). Ar-Raqib sees the patience no one at work notices and hears the harsh word you chose not to say. Let that be a comfort, not a worry: nothing good you do is ever unseen.",
+    "url": "https://quran.com/4/1"
+  },
+  "pm": {
+    "name": {
+      "ar": "السميع",
+      "tr": "As-Sami'",
+      "meaning": "The All-Hearing",
+      "text": "\"Our Lord, accept [this] from us. Indeed You are the Hearing, the Knowing\" (Al-Baqarah 2:127). As-Sami' heard every word you spoke today and every quiet dua in your heart. Before sleep, say one sincere dua for someone who helped you this week; He hears it.",
+      "url": "https://quran.com/2/127"
+    },
+    "quote": {
+      "by": "Mufti Menk",
+      "date": "29 Nov 2026",
+      "text": "You won’t feel at ease if your heart’s not in the right place. Keep purifying your intention in all matters. Social media has stolen our inner peace so it’s important to know when to unplug. Check & protect your heart at all times.",
+      "url": "https://x.com/muftimenk/status/2127045904821583936"
+    }
+  },
+  "world": [
+    {
+      "src": "DOOMSDAY CLOCK",
+      "kind": "clock",
+      "big": "85 SEC",
+      "text": "Bulletin of the Atomic Scientists set it at 85 seconds to midnight on 27 Jan 2026, the closest ever, citing nuclear risk, AI and great-power rivalry.",
+      "url": "https://thebulletin.org/doomsday-clock/2026-statement/"
+    },
+    {
+      "src": "METACULUS FORECAST",
+      "kind": "bar",
+      "pct": 22,
+      "big": "22%",
+      "text": "Forecasters' chance of a 'World War Three' before 2050 (10M+ deaths, major powers involved).",
+      "url": "https://www.metaculus.com/questions/2534/"
+    },
+    {
+      "src": "PREDICTIVE HISTORY · PROF JIANG",
+      "kind": "globe",
+      "vid": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "text": "Prof Jiang's latest lectures on geopolitics and where great-power conflict is heading.",
+      "url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    {
+      "src": "APP DEVELOPER'S GAME THEORY MODEL",
+      "kind": "game",
+      "level": 2,
+      "big": "LOW–MODERATE",
+      "text": "Nuclear deterrence makes all-out war a losing move for every major power, so the stable outcome (flashing) is 'compete, don't fight': trade wars, arms races and proxy conflicts. The real danger is a misread in a crisis like Taiwan or Ukraine, which is why the clock and the forecast are rising. Meter: 2 of 5.",
+      "note": "My own illustrative model, not a forecast from a source."
+    }
+  ]
+}
