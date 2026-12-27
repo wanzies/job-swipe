@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-28",
+  "hijri": "18 Rejab 1448",
+  "fast": {
+    "type": "Monday sunnah fast",
+    "date": "2026-12-28",
+    "why": "Today (Monday, 18 Rejab) is a sunnah fast if you made sahur: the Prophet ﷺ fasted Mondays and Thursdays because deeds are presented to Allah on those days. Next: Thursday, 31 Dec. Isra' Mi'raj (27 Rejab) is about 6 Jan 2027; follow MUIS for the exact date.",
+    "src": "Jami' at-Tirmidhi 747",
+    "url": "https://sunnah.com/tirmidhi:747"
+  },
+  "blessing": "A safe home to leave in the morning and return to at night. Many people step out each day without knowing if they, or their home, will be safe. Show shukr today: say the doa keluar rumah as you walk out, and say Alhamdulillah when you get back and see your family.",
+  "verse": {
+    "ref": "Ar-Rahman 55:13",
+    "text": "\"So which of the favors of your Lord would you deny?\"",
+    "url": "https://quran.com/55/13"
+  },
+  "hadith": {
+    "ref": "Sahih al-Bukhari 5645",
+    "text": "Abu Huraira narrated that Allah's Messenger ﷺ said: \"If Allah wants to do good to somebody, He afflicts him with trials.\"",
+    "url": "https://sunnah.com/bukhari:5645"
+  },
+  "lesson": {
+    "title": "Daily dua: leaving the house",
+    "text": "As you step out, say: \"Bismillahi tawakkaltu 'alallah, la hawla wa la quwwata illa billah\" (In the name of Allah, I trust in Allah; there is no might and no power except in Allah). The Prophet ﷺ said that whoever says it is told: \"You are guided, defended and protected,\" and the devils go far from him (Sunan Abi Dawud 5095). It is a two-second habit that turns your commute and your shift into an act of tawakkul. Tawakkul doesn't replace effort: you still plan and work carefully, then leave the outcome to Allah. Try putting it on your front door until it becomes automatic.",
+    "url": "https://sunnah.com/abudawud:5095"
+  },
+  "quote": {
+    "by": "Mufti Menk",
+    "date": "17 Sep 2026",
+    "text": "Whatever happens, even when all your plans fail and all doors seem shut, cry out to the Almighty, the All-Knowing, seek refuge in the Him. He'll find a way out for you. Trust Him.",
+    "url": "https://x.com/muftimenk/status/2100503704625434785"
+  },
+  "videos": [
+    {
+      "id": "FzR_03N8fqU",
+      "title": "Learning to Trust Allah's Timing (Dr. Omar Suleiman, khutbah)",
+      "start": 0
+    },
+    {
+      "id": "QTVebqT15Q8",
+      "title": "Nak Selamat Setiap Kali Keluar Rumah? Amal Doa Ni (Ust. Shamsuri Ahmad, Malay)",
+      "start": 0
+    }
+  ],
+  "name": {
+    "ar": "القوي",
+    "tr": "Al-Qawiyy",
+    "meaning": "The All-Strong",
+    "text": "\"Indeed, Allah is Powerful [Qawiyy] and Exalted in Might\" (Al-Hajj 22:74). Every time you say \"la hawla wa la quwwata illa billah\", you hand your weakness to Al-Qawiyy. On a draining day, your strength doesn't have to come from you alone.",
+    "url": "https://quran.com/22/74"
+  },
+  "pm": {
+    "name": {
+      "ar": "اللطيف",
+      "tr": "Al-Latif",
+      "meaning": "The Subtle, the Gently Kind",
+      "text": "\"Allah is Subtle [Latif] with His servants; He gives provision to whom He wills\" (Ash-Shura 42:19). Al-Latif arranges good for you in ways you don't notice at the time. Tonight, think of one thing today that went smoothly and thank Him for it.",
+      "url": "https://quran.com/42/19"
+    },
+    "quote": {
+      "by": "Mufti Menk",
+      "date": "23 Nov 2026",
+      "text": "In this age of social media, may we always be protected from unintentional evil we set on ourselves. Keep thanking the Almighty for all that He has blessed us with and be careful when showing off your blessings. Keep arrogance at bay and always stay humble.",
+      "url": "https://x.com/muftimenk/status/2124953533606760885"
+    }
+  },
+  "world": [
+    {
+      "src": "DOOMSDAY CLOCK",
+      "kind": "clock",
+      "big": "85 SEC",
+      "text": "Bulletin of the Atomic Scientists set it at 85 seconds to midnight on 27 Jan 2026, the closest ever, citing nuclear risk, AI and great-power rivalry.",
+      "url": "https://thebulletin.org/doomsday-clock/2026-statement/"
+    },
+    {
+      "src": "METACULUS FORECAST",
+      "kind": "bar",
+      "pct": 22,
+      "big": "22%",
+      "text": "Forecasters' chance of a 'World War Three' before 2050 (10M+ deaths, major powers involved).",
+      "url": "https://www.metaculus.com/questions/2534/"
+    },
+    {
+      "src": "PREDICTIVE HISTORY · PROF JIANG",
+      "kind": "globe",
+      "vid": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "text": "Prof Jiang's latest lectures on geopolitics and where great-power conflict is heading.",
+      "url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    {
+      "src": "APP DEVELOPER'S GAME THEORY MODEL",
+      "kind": "game",
+      "level": 2,
+      "big": "LOW–MODERATE",
+      "text": "Nuclear deterrence makes all-out war a losing move for every major power, so the stable outcome (flashing) is 'compete, don't fight': trade wars, arms races and proxy conflicts. The real danger is a misread in a crisis like Taiwan or Ukraine, which is why the clock and the forecast are rising. Meter: 2 of 5.",
+      "note": "My own illustrative model, not a forecast from a source."
+    }
+  ]
+}
