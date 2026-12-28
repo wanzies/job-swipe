@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-29",
+  "hijri": "19 Rejab 1448",
+  "fast": {
+    "type": "Thursday sunnah fast",
+    "date": "2026-12-31",
+    "why": "Next sunnah fast is Thursday, 31 Dec (21 Rejab): deeds are presented to Allah on Mondays and Thursdays, and the Prophet ﷺ loved his deeds to be presented while fasting. Isra' Mi'raj (27 Rejab) is about 6 Jan 2027; follow MUIS for the exact date.",
+    "src": "Jami' at-Tirmidhi 747",
+    "url": "https://sunnah.com/tirmidhi:747"
+  },
+  "blessing": "Your eyesight. Every report you read, every face of family you see when you get home, every line of Quran: it all comes through two eyes you never had to pay for. Show shukr today: before you open your phone, look at someone you love and say Alhamdulillah, then read even one ayah with those eyes.",
+  "verse": {
+    "ref": "Ibrahim 14:34",
+    "text": "\"And He has granted you all that you asked Him for. If you tried to count Allah’s blessings, you would never be able to number them. Indeed humankind is truly unfair, ˹totally˺ ungrateful.\"",
+    "url": "https://quran.com/14/34"
+  },
+  "hadith": {
+    "ref": "Sahih al-Bukhari 6470",
+    "text": "Abu Sa'id narrated that Allah's Messenger ﷺ said: \"...he who remains patient, Allah will bestow patience upon him, and he who is satisfied with what he has, Allah will make him self-sufficient. And there is no gift better and vast (you may be given) than patience.\"",
+    "url": "https://sunnah.com/bukhari:6470"
+  },
+  "lesson": {
+    "title": "Aqidah: belief in the angels",
+    "text": "Believing in the malaikat is one of the six pillars of iman. Allah tells us two recording angels sit with every person, one on the right and one on the left, and \"not a word does a person utter without having a ˹vigilant˺ observer ready ˹to write it down˺\" (Qaf 50:17–18). The Prophet ﷺ also told us that angels take turns with us by night and by day, meeting at Subh and Asr, and report to Allah: \"We left them praying, and we found them praying\" (Sahih al-Bukhari 555). So the quiet Subh you pray before a hard shift is witnessed and reported by angels. You're never as unseen or alone as a long day makes you feel.",
+    "url": "https://quran.com/50/17-18"
+  },
+  "quote": {
+    "by": "Mufti Menk",
+    "date": "21 Oct 2026",
+    "text": "It’s easy to pick on what’s wrong and what’s not going well but it takes firm faith to see positive vibes in everything. Unfortunately, most tend to focus on flaws. We have become expert nitpickers overlooking the good in most things. Change your outlook.",
+    "url": "https://x.com/muftimenk/status/2112744772708225295"
+  },
+  "videos": [
+    {
+      "id": "9VtsVxVyn1g",
+      "title": "They've Got Your Back | Angels in Your Presence, Ep. 1 (Dr. Omar Suleiman)",
+      "start": 0
+    },
+    {
+      "id": "vA0iY4k46vU",
+      "title": "Serial Aqidah Eps. 17: Mengenal Malaikat Pencatat Amal (Ust. Adi Hidayat, Bahasa Indonesia)",
+      "start": 0
+    }
+  ],
+  "name": {
+    "ar": "الشهيد",
+    "tr": "Ash-Shahid",
+    "meaning": "The Witness",
+    "text": "\"Allah has kept account of it all, while they have forgotten it. For Allah is a Witness over all things\" (Al-Mujadila 58:6). The patience nobody at work notices, the extra effort nobody thanks you for: Ash-Shahid saw it, and He forgets none of it.",
+    "url": "https://quran.com/58/6"
+  },
+  "pm": {
+    "name": {
+      "ar": "النور",
+      "tr": "An-Nur",
+      "meaning": "The Light",
+      "text": "\"Allah is the Light of the heavens and the earth\" (An-Nur 24:35). Iman is His light in your heart, a blessing many never get to have. Tonight, ask Him: \"Allahumma ij'al fi qalbi nura\" (O Allah, put light in my heart).",
+      "url": "https://quran.com/24/35"
+    },
+    "quote": {
+      "by": "Mufti Menk",
+      "date": "17 Oct 2026",
+      "text": "Despite the obstacles you face daily, know that you're never alone. You may feel that you are but the Almighty is always watching over you. He has your back.",
+      "url": "https://x.com/muftimenk/status/2111554833043878271"
+    }
+  },
+  "world": [
+    {
+      "src": "DOOMSDAY CLOCK",
+      "kind": "clock",
+      "big": "85 SEC",
+      "text": "Bulletin of the Atomic Scientists set it at 85 seconds to midnight on 27 Jan 2026, the closest ever, citing nuclear risk, AI and great-power rivalry.",
+      "url": "https://thebulletin.org/doomsday-clock/2026-statement/"
+    },
+    {
+      "src": "METACULUS FORECAST",
+      "kind": "bar",
+      "pct": 22,
+      "big": "22%",
+      "text": "Forecasters' chance of a 'World War Three' before 2050 (10M+ deaths, major powers involved).",
+      "url": "https://www.metaculus.com/questions/2534/"
+    },
+    {
+      "src": "PREDICTIVE HISTORY · PROF JIANG",
+      "kind": "globe",
+      "vid": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "text": "Prof Jiang's latest lectures on geopolitics and where great-power conflict is heading.",
+      "url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    {
+      "src": "APP DEVELOPER'S GAME THEORY MODEL",
+      "kind": "game",
+      "level": 2,
+      "big": "LOW–MODERATE",
+      "text": "Nuclear deterrence makes all-out war a losing move for every major power, so the stable outcome (flashing) is 'compete, don't fight': trade wars, arms races and proxy conflicts. The real danger is a misread in a crisis like Taiwan or Ukraine, which is why the clock and the forecast are rising. Meter: 2 of 5.",
+      "note": "My own illustrative model, not a forecast from a source."
+    }
+  ]
+}
