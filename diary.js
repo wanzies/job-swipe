@@ -116,8 +116,8 @@ async function baseRid(sid){
   }
   return ridCache[sid];
 }
-function isDiaryRec(id){return typeof id==="string"&&/^(d1|i1)_[0-9a-f]{28}(_d+)?$/.test(id)}
-function splitRid(id){const m=String(id||"").match(/^((?:d1|i1)_[0-9a-f]{28})(?:_(d+))?$/);return m?{base:m[1],idx:m[2]?+m[2]:0}:null}
+function isDiaryRec(id){return typeof id==="string"&&/^(d1|i1)_[0-9a-f]{28}(_\d+)?$/.test(id)}
+function splitRid(id){const m=String(id||"").match(/^((?:d1|i1)_[0-9a-f]{28})(?:_(\d+))?$/);return m?{base:m[1],idx:m[2]?+m[2]:0}:null}
 
 async function encPayload(rid,obj){
   const key=await aesKey();if(!key)return null;
@@ -160,7 +160,7 @@ async function decGroup(base,recs){
   for(const r of recs){
     if(r.idx===0||typeof r.n!=="string")continue;
     for(const seg of r.n.split(SEP).map(s=>s.trim()).filter(Boolean)){
-      const m=seg.match(/^drp1:(d+):([0-9a-f]{8}):([sS]+)$/);
+      const m=seg.match(/^drp1:(\d+):([0-9a-f]{8}):([\s\S]+)$/);
       if(!m)continue;
       const idx=+m[1],h8=m[2],body=m[3];
       if(!extra[h8])extra[h8]={};
@@ -173,7 +173,7 @@ async function decGroup(base,recs){
       const o=await decSingle(base,seg);
       consider(o,seg);
     }else{
-      const m=seg.match(/^drc1:(d+):([0-9a-f]{8}):([sS]+)$/);
+      const m=seg.match(/^drc1:(\d+):([0-9a-f]{8}):([\s\S]+)$/);
       if(!m)continue;
       const M=+m[1],h8=m[2];
       let full=m[3],ok=true;
@@ -324,7 +324,7 @@ async function drsSync(){
         const rid=j===0?base:(base+"_"+j);
         const ex=byIdx.get(j);
         if(!ex){
-          ops.push({opId:uid()+uid(),kind:"add",id:rid,at:nowAt,r:{id:rid,t:"Diary item",u:1,g:"g",n:chunks[j],c:nowAt}});
+          ops.push({opId:uid()+uid(),kind:"add",id:rid,at:nowAt,task:{id:rid,t:"Diary item",u:1,g:"g",n:chunks[j],c:nowAt,dn:0,ua:{n:nowAt}}});
         }else if(ex.n!==chunks[j]){
           const at=Math.max(nowAt,+((ex.ua&&ex.ua.n)||0)+1);
           ops.push({opId:uid()+uid(),kind:"upd",id:rid,at,f:{n:chunks[j]},ts:{n:at},b:{n:ex.n}});
@@ -787,6 +787,8 @@ function scheduleSave(){
     saveD();saveI();
     ui.saveMsg="Saved";
     const s=root&&root.querySelector("#drSaveMsg");if(s)s.textContent="Saved";
+    const eb=root&&root.querySelector('[data-dr="drawer"]');
+    if(eb&&ui.btab==="diary"){eb.textContent="Entries ("+Object.keys(D.days).filter(d=>dayHasContent(D.days[d])).length+")"}
     drsQueue(1400);
   },250);
 }
