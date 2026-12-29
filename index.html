@@ -437,6 +437,88 @@ body.sf-cine[data-tab=stormfront] #hd,body.sf-cine[data-tab=stormfront] #tabbar{
 .wb-oc .wb-add button{background:#b91c1c}
 .wb-add button:active{transform:scale(.97)}
 .wb-clr{align-self:flex-end;border:0;background:none;color:#6b7080;font:inherit;font-size:12px;font-weight:700;padding:4px 6px;min-height:32px;cursor:pointer;text-decoration:underline}
+/* ---------- Tabbed board (Today | OC | EPIR | Court). New keys: dash-board-tab-v1 (last tab), dash-epir-v1, dash-court-v1, dash-board-sync-v1 (sync bookkeeping). ---------- */
+.wb-tabs{padding:9px 10px 12px;gap:9px;transition:background .2s}
+.wb-tabs[data-tab=oc]{background:linear-gradient(160deg,#fff6ee,#fde9dc);border-color:rgba(248,113,113,.55);box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 0 0 3px rgba(255,255,255,.5),inset 5px 0 0 #ef4444}
+.wb-tabs[data-tab=oc]::before{background:rgba(248,113,113,.6)}
+.wb-tabs[data-tab=epir]{background:linear-gradient(160deg,#f4f8ff,#e4edfb);border-color:rgba(96,165,250,.55)}
+.wb-tabs[data-tab=epir]::before{background:rgba(96,165,250,.6)}
+.wb-tabs[data-tab=court]{background:linear-gradient(160deg,#f8f5ff,#ebe4fb);border-color:rgba(167,139,250,.6)}
+.wb-tabs[data-tab=court]::before{background:rgba(167,139,250,.65)}
+.wbt{display:flex;gap:3px;padding:3px;margin-top:3px;border-radius:13px;background:rgba(31,35,48,.08);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+.wbt::-webkit-scrollbar{display:none}
+.wbt-b{flex:1 0 auto;min-height:44px;min-width:44px;border:0;border-radius:10px;background:none;color:#4b5060;font:inherit;font-size:13.5px;font-weight:800;padding:0 9px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.wbt-b[aria-selected=true]{background:#fff;color:#1f2330;box-shadow:0 1px 4px rgba(0,0,0,.16)}
+.wbt-b[data-tab=oc][aria-selected=true]{color:#b91c1c}
+.wbt-b[data-tab=epir][aria-selected=true]{color:#1d4ed8}
+.wbt-b[data-tab=court][aria-selected=true]{color:#6d28d9}
+.wbt-b:focus-visible{outline:2px solid #1f2330;outline-offset:-2px}
+.wbt-n{font-size:11px;font-weight:800;border-radius:999px;min-width:18px;padding:1px 5px;line-height:1.45;background:rgba(31,35,48,.1);color:#2b3040;font-variant-numeric:tabular-nums}
+.wbt-n.oc{background:#dc2626;color:#fff}
+.wbt-n.epir{background:#d97706;color:#fff}
+.wbt-n.epir.od{background:#dc2626}
+.wbt-n.court{background:#7c3aed;color:#fff}
+.wb-pn{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0 2px}
+.wb-pn[hidden]{display:none}
+.wb-pn:focus{outline:none}
+.bd-epir .wb-hd h2{color:#1d4ed8}.bd-court .wb-hd h2{color:#6d28d9}
+.bd-lock{margin-left:auto;font-size:11px;font-weight:700;color:#5f6472;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.bd-lock svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2}
+.bd-add{border:1px dashed rgba(31,35,48,.28);border-radius:12px;background:rgba(255,255,255,.55);min-width:0}
+.bd-add>summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:14px;font-weight:800;cursor:pointer;color:#1f2330}
+.bd-add>summary::-webkit-details-marker{display:none}
+.bd-add>summary .bd-pl{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#1f2330;color:#fff;font-size:16px;line-height:1}
+.bd-epir .bd-add>summary .bd-pl{background:#1d4ed8}.bd-court .bd-add>summary .bd-pl{background:#6d28d9}
+.bd-add[open]>summary .bd-pl{transform:rotate(45deg)}
+.bd-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:2px 10px 10px;min-width:0}
+.bd-fl{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:11.5px;font-weight:700;color:#4b5060}
+.bd-fl.full{grid-column:1/-1}
+.bd-fl .req{color:#b91c1c}
+.bd-fl[hidden],.bd-pn [hidden]{display:none!important}
+.bd-in{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid rgba(31,35,48,.2);background:#fff;color:#1f2330;min-width:0;width:100%;box-sizing:border-box;outline:none}
+textarea.bd-in{min-height:60px;resize:vertical;line-height:1.3}
+.bd-in:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+.bd-court .bd-in:focus{border-color:#6d28d9;box-shadow:0 0 0 3px rgba(109,40,217,.15)}
+.bd-in.bad{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.14)}
+.bd-acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.bd-btn{border:0;border-radius:10px;min-height:44px;padding:0 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:#1f2330;color:#fff}
+.bd-epir .bd-btn.pri{background:#1d4ed8}.bd-court .bd-btn.pri{background:#6d28d9}
+.bd-btn.sec{background:rgba(31,35,48,.08);color:#2b3040}
+.bd-btn.del{background:none;color:#b91c1c;margin-right:auto;padding:0 8px}
+.bd-ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bd-it{display:flex;align-items:flex-start;gap:2px;background:rgba(255,255,255,.72);border:1px solid rgba(31,35,48,.1);border-radius:12px;padding:4px 2px 4px 11px;min-width:0;border-left:4px solid #94a3b8}
+.bd-it.soon{border-left-color:#d97706}.bd-it.od{border-left-color:#dc2626}.bd-it.ok{border-left-color:#2563eb}
+.bd-court .bd-it.ok{border-left-color:#7c3aed}
+.bd-it.done{opacity:.78}
+.bd-main{flex:1;min-width:0;text-align:left;background:none;border:0;padding:6px 2px;font:inherit;color:#1f2330;cursor:pointer;border-radius:8px;min-height:44px}
+.bd-nm{display:block;font-size:15px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.bd-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:4px}
+.bd-dt{font-size:12px;font-weight:700;color:#4b5060}
+.bd-rel{font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;line-height:1.5;background:rgba(31,35,48,.07);color:#4b5060}
+.bd-rel.soon{background:#fde68a;color:#854d0e}.bd-rel.od{background:#fee2e2;color:#b91c1c}
+.bd-rel.ty{background:#dbeafe;color:#1e40af}.bd-court .bd-rel.ty{background:#ede9fe;color:#5b21b6}
+.bd-rel.dn{background:#dcfce7;color:#166534}
+.bd-tp{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:#3b4050;white-space:pre-line;overflow-wrap:anywhere}
+.bd-tp i{font-style:normal;font-weight:800;color:#6b7080;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+.bd-it.done .bd-tp{color:#6b7080}
+.bd-side{flex:0 0 auto;display:flex;flex-direction:row;align-items:center;align-self:center}
+.bd-dn.on{color:#15803d}.bd-dn.on svg circle{fill:rgba(21,128,61,.15)}
+.bd-ib{width:40px;min-height:40px;border:0;background:none;color:#6b7080;border-radius:10px;display:grid;place-items:center;cursor:pointer;padding:0;font-size:21px;line-height:1}
+.bd-ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bd-ib[aria-pressed=true]{color:#15803d}
+.bd-ib:hover,.bd-ib:focus-visible{background:rgba(31,35,48,.07)}
+.bd-next{display:flex;align-items:center;gap:6px;margin:2px 4px 6px 0;flex-wrap:wrap}
+.bd-next input{flex:1 1 140px}
+.bd-next .bd-btn{min-height:40px;padding:0 12px}
+.bd-past{border-top:1px dashed rgba(31,35,48,.18);padding-top:4px}
+.bd-past>summary{list-style:none;min-height:40px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#5f6472;cursor:pointer;padding:0 4px}
+.bd-past>summary::-webkit-details-marker{display:none}
+.bd-past>summary::before{content:"▸";font-size:12px}
+.bd-past[open]>summary::before{content:"▾"}
+.bd-past .bd-it{opacity:.6;filter:grayscale(.5)}
+.bd-ed{flex:1;min-width:0}
+.bd-ed .bd-f{padding:4px 6px 6px 0}
+@media (max-width:360px){.wbt-b{font-size:12.5px;padding:0 7px}.bd-f{grid-template-columns:minmax(0,1fr)}}
 /* row icons: add to Today's whiteboard / OC whiteboard */
 .tk-wbb{flex:0 0 36px;display:flex;flex-direction:column;align-self:center;gap:0;margin:0}
 .tk-wbi{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border:1px solid transparent;background:none;color:var(--mu);border-radius:10px;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
@@ -1440,10 +1522,14 @@ const safeUrl=u=>/^https?:\/\//i.test(u||"")?esc(u):"#";
    dash-faith-sync-v1       Faith sheet web app link (+ key only if this device has no Telegram key). NOT in backups.
    dash-cal-cache-v1       Cached Today & Tomorrow calendar snapshot. Not progress; not in backups.
    dash-whiteboard-v1      Tasks whiteboards: Today's whiteboard + OC whiteboard (task ids and quick-add text). In backups.
+   dash-board-tab-v1       Tasks board: last selected tab (Today/OC/EPIR/Court). Device preference; not in backups.
+   dash-epir-v1            Tasks board, EPIR update tab (case name, next EPIR date, task pending). In backups.
+   dash-court-v1           Tasks board, Court tab (accused, event type, date/time, task pending). In backups.
+   dash-board-sync-v1      EPIR/Court encrypted sync bookkeeping. Not in backups.
    Caches (not progress, safe to evict): ptCache, jobswipe-mag-v1, dash-cal-cache-v1
 */
 const QPOS_KEY="qpos",QPOS_OLD=["quran","quranPos","lastRead","quran-progress","qProgress"],QSEED_KEY="quran-seed-2-256-v1",QSEED_POS={page:42,ref:"2:256"};
-const USER_KEYS=["qpos","quran-seed-2-256-v1","dhikr","dash-tasks-v1","dash-tasks-view-v1","dash-tasks-notify-v1","dash-tasks-notified-v1","rest","jobswipe-todo","jobswipe-gym-v1","jobswipe-frigate-v1","sheetUrl","pendLog","dash-faith-v1","dash-doa-v1","dash-whiteboard-v1"];
+const USER_KEYS=["qpos","quran-seed-2-256-v1","dhikr","dash-tasks-v1","dash-tasks-view-v1","dash-tasks-notify-v1","dash-tasks-notified-v1","rest","jobswipe-todo","jobswipe-gym-v1","jobswipe-frigate-v1","sheetUrl","pendLog","dash-faith-v1","dash-doa-v1","dash-whiteboard-v1","dash-epir-v1","dash-court-v1"];
 function LS(k,v){if(v===undefined){try{const s=localStorage.getItem(k);return s==null?null:JSON.parse(s)}catch(e){return null}}try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return v}
 function qAskPersist(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
 function qValid(raw){if(raw==null)return null;if(typeof raw==="string"){const m=raw.trim().match(/^(\d+)\s*[:：]\s*(\d+)$/);if(!m)return null;raw={ref:m[1]+":"+m[2]}}if(typeof raw!=="object")return null;
@@ -2985,27 +3071,141 @@ function wbItemHTML(x,oc,td){const t=wbTask(x),dn=wbDone(x),txt=wbText(x),carry=
   <button type="button" class="wb-ck" data-a="${oc?"occk":"wbck"}" role="checkbox" aria-checked="${dn}" aria-label="${dn?"Mark not done":"Mark done"}: ${esc(txt)}"><i>${IC.ck}</i></button>
   <div class="wb-tx">${esc(txt)}${meta?`<div class="wb-meta">${meta}</div>`:""}</div>
   <button type="button" class="wb-x" data-a="${oc?"ocrm":"wbrm"}" aria-label="Remove from ${oc?"OC whiteboard":"whiteboard"}: ${esc(txt)}" title="Remove from ${oc?"OC whiteboard":"whiteboard"}">×</button></li>`}
+/* ---- Tabbed board: Today | OC | EPIR | Court. Today/OC keep dash-whiteboard-v1 unchanged.
+   New keys:
+   dash-board-tab-v1   last selected tab ("today"|"oc"|"epir"|"court"). Device preference, not in backups.
+   dash-epir-v1        {v:1, items:[{id, c:case name, d:"YYYY-MM-DD" next EPIR date, p:task pending, dn:pending-done flag, u:changedAt}]}
+   dash-court-v1       {v:1, items:[{id, c:name of accused, ty:event type, d:"YYYY-MM-DD", tm:"HH:MM"|"", p:task pending, dn, u}]}
+   dash-board-sync-v1  sync bookkeeping for EPIR/Court (same scheme as dash-whiteboard-sync-v1). Not in backups.
+   EPIR/Court entries sync encrypted exactly like whiteboard entries (see bdsSync). ---- */
+const BTK="dash-board-tab-v1",EPK="dash-epir-v1",CTK="dash-court-v1";
+const BTABS=[["today","Today"],["oc","OC"],["epir","EPIR"],["court","Court"]];
+const CTYPES=["Mention","Further Mention","Pre-Trial Conference (PTC)","Criminal Case Disclosure Conference (CCDC)","Plea","Trial","Sentencing / Mitigation","Bail Review"];
+const BIC={
+ epir:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+ court:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16M6.5 7l-3 6.5a3 3 0 0 0 6 0zM17.5 7l-3 6.5a3 3 0 0 0 6 0z"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 4.9-5.2"/></svg>'};
+let BT=(()=>{try{const v=JSON.parse(localStorage.getItem(BTK)||"null");return BTABS.some(t=>t[0]===v)?v:"today"}catch(e){return"today"}})();
+const bdYmd=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+function bdLoad(k){let o=null;try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
+ const a=o&&Array.isArray(o.items)?o.items:Array.isArray(o)?o:[];
+ return{v:1,items:a.filter(x=>x&&typeof x==="object"&&typeof x.id==="string"&&x.id).map(x=>({id:x.id,c:String(x.c||"").slice(0,200),ty:String(x.ty||"").slice(0,80),d:bdYmd(x.d)?x.d:"",tm:/^\d{2}:\d{2}$/.test(x.tm||"")?x.tm:"",p:String(x.p||"").slice(0,500),dn:x.dn?1:0,u:+x.u||0}))}}
+let EP=bdLoad(EPK),CT=bdLoad(CTK);
+const bdStore=b=>b==="epir"?EP:CT,bdKey=b=>b==="epir"?EPK:CTK;
+function bdSave(b){try{localStorage.setItem(bdKey(b),JSON.stringify(bdStore(b)))}catch(e){toast("Couldn't save: browser storage is full or blocked")}try{bdsScan();bdsQueue()}catch(e){}}
+const bdUI={addOpen:{epir:false,court:false},ed:null,next:null,pastOpen:false};
+const bdDiff=(d,td)=>dayNum(d)-dayNum(td);
+function bdRel(d,td){if(!d)return{t:"No date",k:""};const n=bdDiff(d,td);
+ if(n<0)return{t:"Overdue "+(-n)+(-n===1?" day":" days"),k:"od"};
+ if(n===0)return{t:"Today",k:"soon"};if(n===1)return{t:"Tomorrow",k:"soon"};
+ return{t:"in "+n+" days",k:n<=3?"soon":""}}
+const bdFmtD=d=>{if(!d)return"";const p=d.split("-").map(Number),y=+wbToday().slice(0,4);return new Date(Date.UTC(p[0],p[1]-1,p[2])).toLocaleDateString("en-SG",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short",year:p[0]!==y?"numeric":undefined})};
+const bdFmtT=tm=>{if(!tm)return"";let[h,m]=tm.split(":").map(Number);const ap=h>=12?"pm":"am";h=h%12||12;return h+(m?":"+String(m).padStart(2,"0"):"")+ap};
+const bdSort=(a,b)=>(a.d||"9999").localeCompare(b.d||"9999")||(a.tm||"").localeCompare(b.tm||"")||(a.u-b.u);
+function bdCounts(){const td=wbToday();
+ return{today:WB.today.filter(x=>!wbDone(x)).length,oc:WB.oc.filter(x=>!wbDone(x)).length,
+  epir:EP.items.filter(x=>x.d&&bdDiff(x.d,td)<=3).length,epirOd:EP.items.some(x=>x.d&&bdDiff(x.d,td)<0),
+  court:CT.items.filter(x=>x.d&&bdDiff(x.d,td)>=0&&bdDiff(x.d,td)<=7).length}}
+function bdTabBar(){const c=bdCounts();
+ return`<div class="wbt" role="tablist" aria-label="Board tabs">${BTABS.map(([k,l])=>{const n=c[k],sel=BT===k;
+  const cls=k==="oc"?" oc":k==="epir"?" epir"+(c.epirOd?" od":""):k==="court"?" court":"";
+  const lab=k==="today"||k==="oc"?n+" open":k==="epir"?n+" due within 3 days or overdue":n+" within 7 days";
+  const pid=k==="today"?"wbToday":k==="oc"?"wbOc":k==="epir"?"wbEpir":"wbCourt";
+  return`<button type="button" class="wbt-b" role="tab" id="wbt-${k}" data-tab="${k}" aria-controls="${pid}" aria-selected="${sel}" tabindex="${sel?0:-1}" aria-label="${l}, ${lab}">${l}${n?`<span class="wbt-n${cls}" aria-hidden="true">${n}</span>`:""}</button>`}).join("")}</div>`}
+function bdFields(b,x,dv){dv=dv||{};const g=(f,d)=>dv[f]!=null?dv[f]:(x?(d||""):"");
+ const court=b==="court",ty=g("ty",x&&x.ty),isOther=court&&!!ty&&!CTYPES.includes(ty),selTy=isOther?"Other…":ty;
+ return`<label class="bd-fl full"><span>${court?"Name of accused":"Name of case"} <span class="req" aria-hidden="true">*</span><input class="bd-in" name="c" maxlength="200" required value="${esc(g("c",x&&x.c))}" placeholder="${court?"Accused's name":"Case name / ref"}" autocomplete="off" enterkeyhint="next"></label>
+ ${court?`<label class="bd-fl full"><span>Court event type <span class="req" aria-hidden="true">*</span><select class="bd-in" name="ty" required><option value="">Choose…</option>${CTYPES.map(t=>`<option${selTy===t?" selected":""}>${esc(t)}</option>`).join("")}<option${selTy==="Other…"?" selected":""}>Other…</option></select></label>
+ <label class="bd-fl full bd-oth"${selTy==="Other…"?"":" hidden"}>Other event type<input class="bd-in" name="oth" maxlength="80" value="${esc(g("oth",isOther?x.ty:""))}" placeholder="Type the event" autocomplete="off"></label>`:""}
+ <label class="bd-fl${court?"":" full"}"><span>${court?"Date of court":"Next EPIR date"} <span class="req" aria-hidden="true">*</span></span><input class="bd-in" type="date" name="d" required value="${esc(g("d",x&&x.d))}"></label>
+ ${court?`<label class="bd-fl">Time (optional)<input class="bd-in" type="time" name="tm" value="${esc(g("tm",x&&x.tm))}"></label>`:""}
+ <label class="bd-fl full">Task pending<textarea class="bd-in" name="p" maxlength="500" rows="2" placeholder="What's still pending?">${esc(g("p",x&&x.p))}</textarea></label>`}
+function bdAddForm(b){const court=b==="court";
+ return`<details class="bd-add" data-b="${b}"${bdUI.addOpen[b]?" open":""}><summary><span class="bd-pl" aria-hidden="true">+</span>Add ${court?"court event":"EPIR update"}</summary>
+ <form class="bd-f bd-af" data-b="${b}" autocomplete="off" novalidate aria-label="Add ${court?"court event":"EPIR update"}">${bdFields(b,null)}
+ <div class="bd-acts"><button type="button" class="bd-btn sec" data-a="bdac" data-b="${b}">Cancel</button><button type="submit" class="bd-btn pri">Save</button></div></form></details>`}
+function bdEditForm(b,x){return`<div class="bd-ed"><form class="bd-f bd-ef" data-b="${b}" data-id="${esc(x.id)}" autocomplete="off" novalidate aria-label="Edit entry">${bdFields(b,x)}
+ <div class="bd-acts"><button type="button" class="bd-btn del" data-a="bddel" data-b="${b}">Delete</button><button type="button" class="bd-btn sec" data-a="bdcancel">Cancel</button><button type="submit" class="bd-btn pri">Save</button></div></form></div>`}
+function bdItem(b,x,td,past){const court=b==="court";
+ if(bdUI.ed===b+":"+x.id)return`<li class="bd-it editing" data-id="${esc(x.id)}">${bdEditForm(b,x)}</li>`;
+ const n=x.d?bdDiff(x.d,td):99,r=past?{t:n===-1?"Yesterday":(-n)+" days ago",k:""}:bdRel(x.d,td);
+ const tone=past?"":court?(n>=0&&n<=7?"soon":"ok"):(n<0?"od":n<=3?"soon":"ok");
+ const nextOpen=b==="epir"&&bdUI.next===x.id;
+ return`<li class="bd-it ${tone}${x.dn?" done":""}${nextOpen?" nx":""}" data-id="${esc(x.id)}" style="flex-wrap:wrap">
+  <button type="button" class="bd-main" data-a="bdedit" data-b="${b}" aria-label="Edit: ${esc(x.c)}">
+   <span class="bd-nm">${esc(x.c)}</span>
+   <span class="bd-sub">${court&&x.ty?`<span class="bd-rel ty">${esc(x.ty)}</span>`:""}<span class="bd-dt">${esc(bdFmtD(x.d))}${court&&x.tm?" · "+esc(bdFmtT(x.tm)):""}</span><span class="bd-rel ${r.k}">${esc(r.t)}</span>${x.dn?`<span class="bd-rel dn">✓ Task done</span>`:""}</span>
+   ${x.p?`<span class="bd-tp"><i>Pending</i>${esc(x.p)}</span>`:""}</button>
+  <span class="bd-side">${b==="epir"?`<button type="button" class="bd-ib" data-a="bdnext" aria-expanded="${nextOpen}" aria-label="Set next EPIR date: ${esc(x.c)}" title="Set next EPIR date">${BIC.cal}</button>`:""}
+   <button type="button" class="bd-ib bd-dn${x.dn?" on":""}" data-a="bddone" data-b="${b}" aria-pressed="${!!x.dn}" aria-label="${x.dn?"Mark task pending again":"Mark pending task done"}: ${esc(x.c)}" title="${x.dn?"Mark task pending again":"Mark pending task done"}">${BIC.ok}</button>
+   <button type="button" class="bd-ib" data-a="bddel" data-b="${b}" aria-label="Delete: ${esc(x.c)}" title="Delete">×</button></span>
+  ${nextOpen?`<div class="bd-next" style="flex-basis:100%"><input class="bd-in" type="date" data-next="${esc(x.id)}" min="${td}" aria-label="Next EPIR date for ${esc(x.c)}"><button type="button" class="bd-btn pri" data-a="bdnextok">Set</button><button type="button" class="bd-btn sec" data-a="bdnextx">Cancel</button></div>`:""}</li>`}
+function bdPanel(b){const td=wbToday(),court=b==="court",S=bdStore(b).items,id=court?"wbCourt":"wbEpir";
+ const head=`<div class="wb-hd"><h2>${court?BIC.court:BIC.epir}${court?"Court":"EPIR update"}</h2><span class="bd-lock" title="Encrypted on this device before syncing">${BIC.lock}encrypted sync</span></div>`;
+ let body;
+ if(!court){const L=[...S].sort(bdSort);
+  body=L.length?`<ul class="bd-ls" aria-label="EPIR updates">${L.map(x=>bdItem(b,x,td,false)).join("")}</ul>`:`<div class="wb-empty"><b>No EPIR updates yet</b>Add a case with its next EPIR date and what's pending.</div>`}
+ else{const up=S.filter(x=>!x.d||bdDiff(x.d,td)>=0).sort(bdSort),pa=S.filter(x=>x.d&&bdDiff(x.d,td)<0).sort((a,b)=>bdSort(b,a));
+  body=(up.length?`<ul class="bd-ls" aria-label="Upcoming court events">${up.map(x=>bdItem(b,x,td,false)).join("")}</ul>`:`<div class="wb-empty"><b>No upcoming court events</b>Add the accused, event type, date and what's pending.</div>`)
+   +(pa.length?`<details class="bd-past"${bdUI.pastOpen?" open":""}><summary>Past <b class="num">${pa.length}</b></summary><ul class="bd-ls" aria-label="Past court events">${pa.map(x=>bdItem(b,x,td,true)).join("")}</ul></details>`:"");}
+ return`<div class="wb-pn bd-${b}" role="tabpanel" id="${id}" aria-labelledby="wbt-${b}" tabindex="0"${BT===b?"":" hidden"}>${head}
+  <div class="wb-sub">${court?"Sorted by court date · tap an entry to edit":"Sorted by next EPIR date · tap an entry to edit"}</div>
+  ${bdAddForm(b)}${body}</div>`}
 function wbHTML(){const td=wbToday(),T1=WB.today,O=WB.oc,d1=T1.filter(wbDone).length,dO=O.filter(wbDone).length;
  const dayL=new Date().toLocaleDateString("en-SG",{timeZone:"Asia/Singapore",weekday:"short",day:"numeric",month:"short"});
  const carried=T1.filter(x=>wbCarry(x,td)).length;
- return`<section class="wb wb-td" id="wbToday" aria-label="Today's whiteboard">
+ return`<section class="wb wb-tabs" id="wbBoard" data-tab="${BT}" aria-label="Board">
+ ${bdTabBar()}
+ <div class="wb-pn wb-td" role="tabpanel" id="wbToday" aria-labelledby="wbt-today" tabindex="0"${BT==="today"?"":" hidden"}>
   <div class="wb-hd"><h2>${WIC.board}Today's whiteboard</h2><span class="wb-day">${esc(dayL)}</span><span class="wb-n${T1.length&&d1===T1.length?" all":""}" id="wbTodayN">${T1.length?d1+"/"+T1.length+" done":"0"}</span></div>
   ${carried?`<div class="wb-sub">${carried} carried over — finish ${carried===1?"it":"them"} today</div>`:""}
   ${T1.length?`<ul class="wb-ls" aria-label="Today's whiteboard items">${T1.map(x=>wbItemHTML(x,false,td)).join("")}</ul>`:`<div class="wb-empty"><b>Your whiteboard is clear</b>Tap the board icon on any task to aim to finish it today, or type one below.</div>`}
   <form class="wb-add" id="wbTodayAdd" autocomplete="off" aria-label="Add to Today's whiteboard"><input name="t" maxlength="200" placeholder="Add something for today…" aria-label="Add something for today" enterkeyhint="done"><button type="submit">+ Add</button></form>
- </section>
- <section class="wb wb-oc" id="wbOc" aria-label="OC whiteboard">
+ </div>
+ <div class="wb-pn wb-oc" role="tabpanel" id="wbOc" aria-labelledby="wbt-oc" tabindex="0"${BT==="oc"?"":" hidden"}>
   <div class="wb-hd"><h2>${WIC.oc}OC whiteboard</h2><span class="wb-n${O.length&&dO===O.length?" all":""}" id="wbOcN">${O.length?dO+"/"+O.length+" done":"0"}</span></div>
   <div class="wb-sub">Must-dos before the OC makes noise · stays until done</div>
   ${O.length?`<ul class="wb-ls" aria-label="OC whiteboard items">${O.map(x=>wbItemHTML(x,true,td)).join("")}</ul>${dO?`<button type="button" class="wb-clr" data-a="occlr">Clear ${dO} done</button>`:""}`:`<div class="wb-empty"><b>Nothing on the OC's radar</b>Tap the shield icon on a task, or add one below.</div>`}
   <form class="wb-add" id="wbOcAdd" autocomplete="off" aria-label="Add to OC whiteboard"><input name="t" maxlength="200" placeholder="Add an OC must-do…" aria-label="Add an OC must-do" enterkeyhint="done"><button type="submit">+ Add</button></form>
+ </div>
+ ${bdPanel("epir")}
+ ${bdPanel("court")}
  </section>`}
+function btSet(k,focus){if(!BTABS.some(t=>t[0]===k))return;BT=k;try{localStorage.setItem(BTK,JSON.stringify(k))}catch(e){}
+ wbRender();if(focus){const t=document.getElementById("wbt-"+k);if(t)t.focus({preventScroll:true})}}
+/* Keep half-typed forms and focus across re-renders (the Tasks view re-renders every minute and on sync). */
+function bdSnap(box){const s={f:[],open:{}};
+ box.querySelectorAll("form.bd-f").forEach(f=>{const key=f.classList.contains("bd-af")?"a:"+f.dataset.b:"e:"+f.dataset.id;
+  [...f.elements].forEach(el=>{if(el.name)s.f.push([key+":"+el.name,el.value])})});
+ box.querySelectorAll("details.bd-add").forEach(d=>s.open[d.dataset.b]=d.open);
+ const nx=box.querySelector("[data-next]");if(nx)s.f.push(["n:"+nx.dataset.next,nx.value]);
+ const p=box.querySelector("details.bd-past");if(p)s.past=p.open;
+ box.querySelectorAll(".wb-add input").forEach(i=>s.f.push(["w:"+i.form.id,i.value]));
+ const fa=document.activeElement;if(fa&&box.contains(fa)){const fm=fa.form;
+  s.foc={name:fa.name||"",form:fm?(fm.classList.contains("bd-af")?"a:"+fm.dataset.b:fm.classList.contains("bd-ef")?"e:"+fm.dataset.id:"w:"+fm.id):"",
+   next:fa.dataset&&fa.dataset.next||"",a:fa.dataset&&fa.dataset.a||"",w:(fa.closest(".wb-it,.bd-it")||{dataset:{}}).dataset.wid||(fa.closest(".bd-it")||{dataset:{}}).dataset.id||"",
+   ss:typeof fa.selectionStart==="number"&&/^(text|search)$/.test(fa.type||"")||fa.tagName==="TEXTAREA"?fa.selectionStart:null,tab:fa.getAttribute("role")==="tab"?fa.dataset.tab:"",sum:fa.tagName==="SUMMARY"?(fa.parentElement.className+"|"+(fa.parentElement.dataset.b||"")):""}}
+ return s}
+function bdRestore(box,s){s.f.forEach(([k,v])=>{const i=k.lastIndexOf(":"),key=k.slice(0,i),nm=k.slice(i+1);
+  if(key.startsWith("n:")){const el=box.querySelector(`[data-next="${CSS.escape(key.slice(2))}"]`);if(el&&v)el.value=v;return}
+  if(key.startsWith("w:")){const el=box.querySelector("#"+nm+" input");if(el&&v)el.value=v;return}
+  const f=key.startsWith("a:")?box.querySelector(`form.bd-af[data-b="${key.slice(2)}"]`):box.querySelector(`form.bd-ef[data-id="${CSS.escape(key.slice(2))}"]`);
+  if(f&&f.elements[nm]){f.elements[nm].value=v;if(nm==="ty"){const o=f.querySelector(".bd-oth");if(o)o.hidden=v!=="Other…"}}});
+ Object.keys(s.open).forEach(b=>{const d=box.querySelector(`details.bd-add[data-b="${b}"]`);if(d){d.open=s.open[b];bdUI.addOpen[b]=s.open[b]}});
+ if(s.past!=null)bdUI.pastOpen=s.past;
+ const fo=s.foc;if(!fo)return;let el=null;
+ if(fo.tab)el=box.querySelector(`.wbt-b[data-tab="${fo.tab}"]`);
+ else if(fo.sum){const[cls,b]=fo.sum.split("|");const d=box.querySelector(b?`details.bd-add[data-b="${b}"]`:"."+cls.split(" ")[0]);if(d)el=d.querySelector("summary")}
+ else if(fo.next)el=box.querySelector(`[data-next="${CSS.escape(fo.next)}"]`);
+ else if(fo.form&&fo.name){const f=fo.form.startsWith("a:")?box.querySelector(`form.bd-af[data-b="${fo.form.slice(2)}"]`):fo.form.startsWith("e:")?box.querySelector(`form.bd-ef[data-id="${CSS.escape(fo.form.slice(2))}"]`):box.querySelector("#"+fo.form);if(f)el=f.elements[fo.name]}
+ else if(fo.w&&fo.a)el=box.querySelector(`.wb-it[data-wid="${CSS.escape(fo.w)}"] [data-a="${fo.a}"],.bd-it[data-id="${CSS.escape(fo.w)}"] [data-a="${fo.a}"]`);
+ if(el){el.focus({preventScroll:true});if(fo.ss!=null)try{el.setSelectionRange(fo.ss,fo.ss)}catch(e){}}}
 function wbRender(){const box=$("#tkWB");if(!box)return;wbRoll();
- const fa=document.activeElement,keep=fa&&box.contains(fa)&&fa.matches(".wb-add input")?{id:fa.form.id,v:fa.value,s:fa.selectionStart}:null;
- const foc=fa&&box.contains(fa)&&fa.dataset&&fa.dataset.a&&fa.closest(".wb-it")?{a:fa.dataset.a,w:fa.closest(".wb-it").dataset.wid}:null;
+ const snap=box.firstElementChild?bdSnap(box):null;
  box.innerHTML=wbHTML();
- if(keep){const i=box.querySelector("#"+keep.id+" input");if(i){i.value=keep.v;i.focus({preventScroll:true});try{i.setSelectionRange(keep.s,keep.s)}catch(e){}}}
- else if(foc){const b=box.querySelector(`.wb-it[data-wid="${foc.w}"] [data-a="${foc.a}"]`);if(b)b.focus({preventScroll:true})}}
+ if(snap)bdRestore(box,snap)}
 const wbIn=(list,tid)=>list.some(x=>x.tid===tid);
 function wbRowBtns(t){const on=wbIn(WB.today,t.id),oc=wbIn(WB.oc,t.id);
  return`<span class="tk-wbb"><button type="button" class="tk-wbi${on?" wb-on":""}" data-a="wbpin" aria-pressed="${on}" aria-label="${on?"Remove from":"Add to"} Today's whiteboard: ${esc(t.t)}" title="${on?"On Today's whiteboard":"Add to Today's whiteboard"}">${WIC.board}</button><button type="button" class="tk-wbi${oc?" oc-on":""}" data-a="ocpin" aria-pressed="${oc}" aria-label="${oc?"Remove from":"Add to"} OC whiteboard: ${esc(t.t)}" title="${oc?"On OC whiteboard":"Add to OC whiteboard"}">${WIC.oc}</button></span>`}
@@ -3043,7 +3243,7 @@ root.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!r
  else if(a==="calref"){if(tg.k)calFetch();else{const p=$("#tkTg");if(p){p.open=true;p.scrollIntoView({block:"nearest",behavior:"smooth"})}}}
  else if(a==="clr"){const gone=T.filter(x=>x.dn);T=T.filter(x=>!x.dn);save();render();toast(gone.length+" completed task"+(gone.length>1?"s":"")+" cleared",()=>{T=T.concat(gone);save();render()})}
  else if(a==="exp")exportJ();else if(a==="imp")$("#tkFile").click();else if(a==="nf")toggleNf()});
-root.addEventListener("input",e=>{const el=e.target;if(el.name==="d"){const tm=el.form.elements.tm;tm.disabled=!el.value;if(!el.value)tm.value=""}else if(el.id==="tkQ"){ui.q=el.value;render()}});
+root.addEventListener("input",e=>{const el=e.target;if(el.name==="d"&&el.form&&el.form.elements.tm){const tm=el.form.elements.tm;tm.disabled=!el.value;if(!el.value)tm.value=""}else if(el.id==="tkQ"){ui.q=el.value;render()}});
 root.addEventListener("change",e=>{const el=e.target;if(el&&(el.name==="gA"||el.name==="gE"))syncForm(el.form)});
 root.addEventListener("toggle",e=>{const el=e.target;if(!el.classList)return;if(el.classList.contains("tk-dn"))ui.dOpen=el.open},true);
 root.addEventListener("keydown",e=>{if(e.key==="Escape"&&ui.ed){ui.ed=null;render();e.stopPropagation()}
@@ -3790,8 +3990,50 @@ async function tgSync(o){o=o||{};if(!tg.k){syUI();return}
   }catch(e){failSync(navigator.onLine===false?"offline":"net")}
  };
  try{if(navigator.locks&&navigator.locks.request)await navigator.locks.request("dash-tasks-sync",run);else await run()}catch(e){failSync("net")}
- tgBusy=false;tgSave();tgUI();syUI();if(tgAgain&&sy.kind===""){tgAgain=false;tgQueue()}if(tg.k&&sy.kind==="")wbsQueue(300)}
+ tgBusy=false;tgSave();tgUI();syUI();if(tgAgain&&sy.kind===""){tgAgain=false;tgQueue()}if(tg.k&&sy.kind===""){wbsQueue(300);bdsQueue(500)}}
 function tgQueue(){if(!tg.k)return;clearTimeout(tgT);tgT=setTimeout(()=>tgSync({auto:true}),1500)}
+/* ---- Board tab + EPIR/Court actions ---- */
+function bdRead(f,b){const fd=new FormData(f),c=String(fd.get("c")||"").trim().slice(0,200),d=String(fd.get("d")||"");
+ let ty="";if(b==="court"){ty=String(fd.get("ty")||"");if(ty==="Other…")ty=String(fd.get("oth")||"").trim().slice(0,80)}
+ const bad=[];if(!c)bad.push("c");if(b==="court"&&!ty)bad.push(String(fd.get("ty"))==="Other…"?"oth":"ty");if(!bdYmd(d))bad.push("d");
+ f.querySelectorAll(".bad").forEach(e=>e.classList.remove("bad"));
+ if(bad.length){bad.forEach(n=>{if(f.elements[n])f.elements[n].classList.add("bad")});const el=f.elements[bad[0]];if(el)el.focus({preventScroll:true});
+  toast(b==="court"?"Name of accused, court event type and date are required":"Name of case and next EPIR date are required");return null}
+ const o={c,d,p:String(fd.get("p")||"").trim().slice(0,500)};if(b==="court"){o.ty=ty;const tm=String(fd.get("tm")||"");o.tm=/^\d{2}:\d{2}$/.test(tm)?tm:""}return o}
+function bdFind(b,id){return bdStore(b).items.find(x=>x.id===id)}
+function bdDelete(b,id){const S=bdStore(b).items,i=S.findIndex(x=>x.id===id);if(i<0)return;const gone=S[i];S.splice(i,1);if(bdUI.ed===b+":"+id)bdUI.ed=null;bdSave(b);render();
+ toast((b==="court"?"Court event":"EPIR update")+" deleted",()=>{const L=bdStore(b).items;if(!L.some(x=>x.id===gone.id))L.splice(Math.min(i,L.length),0,gone);gone.u=NOW();bdSave(b);render()})}
+root.addEventListener("click",e=>{
+ const tb=e.target.closest(".wbt-b");if(tb&&root.contains(tb)){btSet(tb.dataset.tab);return}
+ const b=e.target.closest("[data-a]");if(!b||!root.contains(b))return;const a=b.dataset.a;if(!/^bd/.test(a))return;
+ const li=b.closest(".bd-it"),bk=b.dataset.b||(li&&li.closest(".bd-court")?"court":"epir"),id=li?li.dataset.id:"";
+ if(a==="bdac"){const d=b.closest("details");const f=b.closest("form");if(f)f.reset();if(d){d.open=false;bdUI.addOpen[bk]=false}}
+ else if(a==="bdedit"){bdUI.ed=bk+":"+id;bdUI.next=null;wbRender();const f=root.querySelector(`form.bd-ef[data-id="${CSS.escape(id)}"]`);if(f)f.elements.c.focus({preventScroll:true})}
+ else if(a==="bdcancel"){bdUI.ed=null;wbRender()}
+ else if(a==="bddel")bdDelete(bk,id);
+ else if(a==="bddone"){const x=bdFind(bk,id);if(!x)return;const was=x.dn;x.dn=was?0:1;x.u=NOW();bdSave(bk);render();
+  toast(was?"Task pending again":"Pending task marked done",()=>{const y=bdFind(bk,id);if(y){y.dn=was;y.u=NOW();bdSave(bk);render()}})}
+ else if(a==="bdnext"){bdUI.next=bdUI.next===id?null:id;bdUI.ed=null;wbRender();const i=root.querySelector(`[data-next="${CSS.escape(id)}"]`);if(i){try{i.focus({preventScroll:true});if(i.showPicker)i.showPicker()}catch(x){}}}
+ else if(a==="bdnextx"){bdUI.next=null;wbRender()}
+ else if(a==="bdnextok"){const i=li&&li.querySelector("[data-next]"),x=bdFind("epir",id);if(!i||!x)return;const d=i.value;if(!bdYmd(d)){i.classList.add("bad");toast("Pick the next EPIR date");return}
+  const old={d:x.d,dn:x.dn};x.d=d;x.dn=0;x.u=NOW();bdUI.next=null;bdSave("epir");render();
+  toast("Next EPIR date set to "+bdFmtD(d),()=>{const y=bdFind("epir",id);if(y){y.d=old.d;y.dn=old.dn;y.u=NOW();bdSave("epir");render()}})}
+});
+root.addEventListener("keydown",e=>{const tb=e.target.closest&&e.target.closest(".wbt-b");if(!tb)return;
+ const ks=BTABS.map(t=>t[0]),i=ks.indexOf(tb.dataset.tab);let j=-1;
+ if(e.key==="ArrowRight")j=(i+1)%ks.length;else if(e.key==="ArrowLeft")j=(i-1+ks.length)%ks.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=ks.length-1;
+ if(j>=0){e.preventDefault();btSet(ks[j],true)}});
+root.addEventListener("change",e=>{const el=e.target;
+ if(el.matches&&el.matches("form.bd-f select[name=ty]")){const o=el.form.querySelector(".bd-oth");if(o){o.hidden=el.value!=="Other…";if(!o.hidden)o.querySelector("input").focus({preventScroll:true})}}});
+root.addEventListener("toggle",e=>{const el=e.target;if(!el.classList)return;
+ if(el.classList.contains("bd-add"))bdUI.addOpen[el.dataset.b]=el.open;else if(el.classList.contains("bd-past"))bdUI.pastOpen=el.open},true);
+root.addEventListener("submit",e=>{const f=e.target;if(!f.classList||!(f.classList.contains("bd-af")||f.classList.contains("bd-ef")))return;e.preventDefault();e.stopImmediatePropagation();
+ const b=f.dataset.b,o=bdRead(f,b);if(!o)return;
+ if(f.classList.contains("bd-af")){bdStore(b).items.push(Object.assign({id:uid(),dn:0,u:NOW()},o));bdUI.addOpen[b]=false;f.reset();{const d=f.closest("details");if(d)d.open=false}bdSave(b);render();toast((b==="court"?"Court event":"EPIR update")+" added")}
+ else{const x=bdFind(b,f.dataset.id);if(x){const ch=x.c!==o.c||x.d!==o.d||x.p!==o.p||(b==="court"&&(x.ty!==o.ty||x.tm!==o.tm));
+   if(ch){Object.assign(x,o);if(x.dn&&o.p)x.dn=0;x.u=NOW();bdSave(b)}bdUI.ed=null;render()}}},
+ true);
+
 /* ---- Whiteboard sync across devices (secure). New key dash-whiteboard-sync-v1 holds sync bookkeeping only:
    {v:1, init, items:{sid:{s:lastAgreedSig, p:pendingSig, pt:pendingAt, sh:lastServerCipherHash, r:serverHasRecord}}, del:{rid:tombSeenAt}}
    Transport: the existing Device sync endpoint, in its separate "test" store (ns:"test"), which the task sync never reads or writes,
@@ -3928,6 +4170,116 @@ async function wbsSync(){if(!tg.k||!crypto.subtle)return;if(navigator.onLine===f
  }catch(e){wbsErr="net"}
  finally{wbsBusy=false;if(wbsAgain){wbsAgain=false;wbsQueue(800)}else if(!wbsErr&&Object.values(WBS.items).some(m=>m.p!=null))wbsQueue(2500)}}
 function wbsFromSig(sid,k){const b=sid[0]==="o"?"oc":"today",e={s:sid,b,i:k[1]||"",x:k[6]===1?1:0,dn:+k[5]||0};if(sid[2]==="k")e.tid=sid.slice(4);else e.t=k[3]||"";if(b==="today")e.a=k[4]||"";return e}
+/* ---- EPIR / Court sync across devices (secure). Same scheme as the whiteboard sync above:
+   each entry is one record in the Device sync endpoint's separate "test" store, id "p1_"/"k1_"+SHA-256[:28] (opaque),
+   title "wb" (fixed), note = "wbx1."+iv+AES-GCM-256 ciphertext made on this device with the whiteboard-sync key
+   (HKDF-SHA256 of the Device sync key); the record id is bound as additional data. Case names / accused names only ever
+   leave the device inside that ciphertext. Older app versions ignore records that don't start with "w1_".
+   Plaintext inside: {s:sid, b:"epir"|"court", i:id, c, ty, d, tm, p, dn, x:deleted, u:changedAt}.
+   Merge: per entry, last change wins (changedAt, server clock offset applied); deletes are tombstones (x:1); ties by ciphertext order.
+   Bookkeeping lives in the new key dash-board-sync-v1: {v:1, init, items:{sid:{s,p,pt,sh,r,sn,ct}}}. ---- */
+const BDSK="dash-board-sync-v1";
+let BDS=(()=>{let o=null;try{o=JSON.parse(localStorage.getItem(BDSK)||"null")}catch(e){}
+ o=o&&typeof o==="object"?o:{};return{v:1,init:!!o.init,items:o.items&&typeof o.items==="object"?o.items:{}}})();
+function bdsSave(){try{localStorage.setItem(BDSK,JSON.stringify(BDS))}catch(e){}}
+const bdsSid=(b,id)=>(b==="court"?"k:":"p:")+id;
+const bdsSig=e=>JSON.stringify([e.b,e.i||"",e.c||"",e.ty||"",e.d||"",e.tm||"",e.p||"",e.dn?1:0,e.x?1:0]);
+const bdsRidCache={};
+async function bdsRid(sid){if(!bdsRidCache[sid])bdsRidCache[sid]=(sid[0]==="k"?"k1_":"p1_")+(await wbsHash("bdr|"+sid)).slice(0,28);return bdsRidCache[sid]}
+const bdsIsRec=id=>typeof id==="string"&&(id.startsWith("p1_")||id.startsWith("k1_"));
+function bdsNorm(o){const b=o.b==="court"?"court":"epir";return{b,i:String(o.i||""),c:String(o.c||"").slice(0,200),ty:b==="court"?String(o.ty||"").slice(0,80):"",d:bdYmd(o.d)?o.d:"",tm:b==="court"&&/^\d{2}:\d{2}$/.test(o.tm||"")?o.tm:"",p:String(o.p||"").slice(0,500),dn:o.dn?1:0,x:o.x?1:0}}
+async function bdsEnc(rid,e){const key=await wbsKey();if(!key)return null;const iv=crypto.getRandomValues(new Uint8Array(12));
+ const n=bdsNorm(e),pt={s:e.s,b:n.b,i:n.i,c:n.c,d:n.d,p:n.p,dn:n.dn,x:n.x,u:+e.u||0};if(n.b==="court"){pt.ty=n.ty;pt.tm=n.tm}
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:wbsTE.encode(rid)},key,wbsTE.encode(JSON.stringify(pt))));
+ return WBS_PFX+wbsB64(iv)+"."+wbsB64(ct)}
+async function bdsDec(rid,note){const key=await wbsKey();if(!key||typeof note!=="string")return null;let best=null;
+ for(const part of note.split(WBS_SEP)){const q=part.trim();if(!q.startsWith(WBS_PFX))continue;const seg=q.slice(WBS_PFX.length).split(".");if(seg.length!==2)continue;
+  try{const o=JSON.parse(wbsTD.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:wbsUB(seg[0]),additionalData:wbsTE.encode(rid)},key,wbsUB(seg[1]))));
+   if(o&&typeof o.s==="string"&&(!best||(+o.u||0)>(+best.u||0))){o._ct=q;best=o}}catch(x){}}
+ return best}
+function bdsLocal(){const m=new Map();
+ [["epir",EP.items],["court",CT.items]].forEach(([b,list])=>list.forEach(x=>{const s=bdsSid(b,x.id);if(m.has(s))return;
+  m.set(s,Object.assign({s,b,i:x.id,x:0},bdsNorm(Object.assign({},x,{b,i:x.id,x:0}))))}));
+ return m}
+function bdsFromSig(sid,k){const b=sid[0]==="k"?"court":"epir";return{s:sid,b,i:k[1]||sid.slice(2),c:k[2]||"",ty:k[3]||"",d:k[4]||"",tm:k[5]||"",p:k[6]||"",dn:k[7]===1?1:0,x:k[8]===1?1:0}}
+function bdsScan(){const cur=bdsLocal(),now=NOW();let ch=false;
+ cur.forEach((e,sid)=>{const sig=bdsSig(e),m=BDS.items[sid];
+  if(!m){BDS.items[sid]={s:null,p:sig,pt:BDS.init?now:1,e};ch=true;return}
+  const known=m.p!=null?m.p:m.s;
+  if(sig!==known){m.p=sig;m.pt=now;m.e=e;ch=true}else if(m.p!=null)m.e=e});
+ Object.keys(BDS.items).forEach(sid=>{if(cur.has(sid))return;const m=BDS.items[sid],known=m.p!=null?m.p:m.s;if(known==null)return;
+  let k=null;try{k=JSON.parse(known)}catch(x){}
+  if(k&&k[8]===1)return;
+  const e=k?bdsFromSig(sid,k):{s:sid,b:sid[0]==="k"?"court":"epir",i:sid.slice(2)};e.x=1;
+  m.p=bdsSig(e);m.pt=now;m.e=e;ch=true});
+ if(ch)bdsSave();return ch}
+function bdsApply(states){let ch=false;const touched=new Set();
+ states.forEach(st=>{const e=st.e;if(!e)return;const b=e.b==="court"?"court":"epir",L=bdStore(b).items,x=L.find(y=>y.id===e.i);
+  if(e.x){if(x){L.splice(L.indexOf(x),1);ch=true;touched.add(b);if(bdUI.ed===b+":"+e.i)bdUI.ed=null}return}
+  if(!e.i||!e.c)return;
+  if(!x){const n={id:e.i,c:e.c,ty:e.ty||"",d:e.d||"",tm:e.tm||"",p:e.p||"",dn:e.dn?1:0,u:NOW()};if(b==="epir"){delete n.ty;delete n.tm}L.push(n);ch=true;touched.add(b);return}
+  const n=bdsNorm(Object.assign({},x,{b,i:x.id}));
+  if(bdsSig(Object.assign({b},n,{x:0}))!==bdsSig(Object.assign({},e,{x:0}))){x.c=e.c;x.d=e.d;x.p=e.p;x.dn=e.dn?1:0;if(b==="court"){x.ty=e.ty;x.tm=e.tm}x.u=NOW();ch=true;touched.add(b)}});
+ if(ch){touched.forEach(b=>{try{localStorage.setItem(bdKey(b),JSON.stringify(bdStore(b)))}catch(e){}});if(!ui.ed)render()}
+ return ch}
+let bdsBusy=false,bdsAgain=false,bdsT=null,bdsErr="";
+function bdsQueue(ms){if(!tg.k)return;clearTimeout(bdsT);bdsT=setTimeout(()=>bdsSync(),ms==null?1500:ms)}
+async function bdsSync(){if(!tg.k||!crypto.subtle)return;if(navigator.onLine===false)return;
+ if(bdsBusy){bdsAgain=true;return}bdsBusy=true;
+ try{
+  bdsScan();
+  const pull=await tgPost({a:"dsync",k:tg.k,ns:"test",ops:[]});
+  if(!pull||!pull.ok){bdsErr="server";return}
+  if(pull.now)meta.off=pull.now-Date.now();
+  const recs=new Map(),tombs=pull.tombs||{};
+  for(const r of(Array.isArray(pull.tasks)?pull.tasks:[])){if(!r||!bdsIsRec(r.id))continue;const o=await bdsDec(r.id,r.n);if(o)recs.set(r.id,{o,n:r.n})}
+  const cur=bdsLocal(),apply=[],push=[];
+  const sids=new Set([...Object.keys(BDS.items),...cur.keys()]);
+  const bySid=new Map();recs.forEach((v,rid)=>bySid.set(v.o.s,rid));
+  bySid.forEach((rid,sid)=>sids.add(sid));
+  for(const sid of sids){const rid=await bdsRid(sid);const m=BDS.items[sid]||(BDS.items[sid]={s:null,p:null,pt:0});
+   const srv=recs.get(rid),so=srv?srv.o:null;
+   if(srv){m.sh=await wbsHash(srv.n);m.r=1}
+   const pend=m.p!=null;
+   if(so){const remote=Object.assign({s:sid},bdsNorm(so));const sSrv=bdsSig(remote);
+    if(pend){const pu=+m.pt||0,su=+so.u||0;
+     if(m.p===sSrv){m.s=sSrv;m.p=null;delete m.e}
+     else if(su>pu||(su===pu&&String(so._ct)>String(m.ct||""))){apply.push({e:remote});m.s=sSrv;m.p=null;delete m.e}
+     else push.push({sid,rid,m})}
+    else if(sSrv!==m.s){apply.push({e:remote});m.s=sSrv}
+   }else{
+    const tomb=tombs[rid]!=null;
+    if(pend)push.push({sid,rid,m,tomb});
+    else if(m.s!=null&&m.r&&!tomb){let k=null;try{k=JSON.parse(m.s)}catch(x){}
+     if(k){m.p=m.s;m.pt=NOW();m.e=bdsFromSig(sid,k);push.push({sid,rid,m})}}
+    else if(tomb&&m.s!=null){let k=null;try{k=JSON.parse(m.s)}catch(x){}
+     if(k&&k[8]!==1){const e=bdsFromSig(sid,k);e.x=1;apply.push({e});m.s=bdsSig(e)}}}
+  }
+  if(apply.length)bdsApply(apply);
+  if(push.length){
+   const ops=[];
+   for(const p of push){let e=p.m.e;if(!e){try{e=bdsFromSig(p.sid,JSON.parse(p.m.p))}catch(x){continue}}
+    const u=+p.m.pt||1;const ct=await bdsEnc(p.rid,Object.assign({},e,{u}));if(!ct)continue;
+    p.ct=ct;p.m.ct=ct;p.sig=p.m.p;
+    if(p.m.r&&!p.tomb)ops.push({opId:uid()+uid(),kind:"upd",id:p.rid,at:u,f:{n:ct},ts:{n:u},b:{n:p.m.sn||""}});
+    else ops.push({opId:uid()+uid(),kind:"add",id:p.rid,at:u,task:{id:p.rid,t:"wb",n:ct,u:1,g:"g",c:u,dn:0,ua:{n:u}}})}
+   if(ops.length){
+    const res=await tgPost({a:"dsync",k:tg.k,ns:"test",ops});
+    if(!res||!res.ok){bdsErr="server";return}
+    const back=new Map();for(const r of(Array.isArray(res.tasks)?res.tasks:[])){if(r&&typeof r.id==="string")back.set(r.id,r)}
+    const fix=[];
+    for(const p of push){if(!p.ct)continue;const r=back.get(p.rid),m=p.m;if(!r)continue;
+     const o=await bdsDec(p.rid,r.n);m.r=1;m.sh=await wbsHash(r.n);m.sn=r.n;
+     if(o&&o._ct===p.ct){if(m.p===p.sig){m.s=p.sig;m.p=null;delete m.e}}
+     else if(o){const remote=Object.assign({s:p.sid},bdsNorm(o));if(m.p===p.sig){fix.push({e:remote});m.s=bdsSig(remote);m.p=null;delete m.e}}}
+    if(fix.length)bdsApply(fix);
+   }
+  }
+  for(const sid of Object.keys(BDS.items)){const rid=await bdsRid(sid),v=recs.get(rid);if(v&&!push.some(p=>p.sid===sid))BDS.items[sid].sn=v.n}
+  if(!BDS.init)BDS.init=true;
+  bdsSave();bdsErr="";
+ }catch(e){bdsErr="net"}
+ finally{bdsBusy=false;if(bdsAgain){bdsAgain=false;bdsQueue(800)}else if(!bdsErr&&Object.values(BDS.items).some(m=>m.p!=null))bdsQueue(2500)}}
 root.querySelector("#tkTg").addEventListener("click",async e=>{const b=e.target.closest("[data-tg]");if(!b)return;const a=b.dataset.tg;
  if(a==="save"){const v=root.querySelector("#tgKey").value.trim();if(v.length<20){toast("That doesn't look like a sync key");return}
   tg.k=v;tg.err="";tg.on=true;root.querySelector("#tgKey").value="";tgSave();tgUI();renderCal();await tgSync();calFetch();toast(tg.err?tg.err:"Telegram reminders on");if(tg.err==="Sync key not accepted"){tg.k="";tgSave();tgUI();renderCal()}}
@@ -3937,15 +4289,15 @@ root.querySelector("#tkTg").addEventListener("click",async e=>{const b=e.target.
 root.querySelector("#tgOn").addEventListener("change",e=>{tg.on=e.target.checked;tgSave();tgUI();tgSync()});
 root.querySelector("#tgDg").addEventListener("change",e=>{tg.dg=e.target.checked;tgSave();tgUI();tgSync()});
 root.querySelector("#tgKey").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();root.querySelector('[data-tg="save"]').click()}});
-addEventListener("online",()=>{if(tg.k){if(sy.kind==="offline"||sy.kind==="retry")sy.kind="";tgSync({auto:true,retry:true});wbsQueue(2000)}});addEventListener("offline",()=>{if(tg.k){failSync("offline");syUI()}});
+addEventListener("online",()=>{if(tg.k){if(sy.kind==="offline"||sy.kind==="retry")sy.kind="";tgSync({auto:true,retry:true});wbsQueue(2000);bdsQueue(2200)}});addEventListener("offline",()=>{if(tg.k){failSync("offline");syUI()}});
 addEventListener("storage",e=>{if(e.key===TGK){try{const o=JSON.parse(e.newValue||"null");if(o)tg=Object.assign(tg,o)}catch(x){}tgUI();renderCal()}if(e.key===CALK&&e.newValue){try{const o=JSON.parse(e.newValue);if(o&&Array.isArray(o.events)){cal.updatedAt=o.updatedAt||cal.updatedAt;cal.from=o.from||"";cal.through=o.through||"";cal.events=o.events;renderCal()}}catch(x){}}});
 setInterval(()=>{if(!document.hidden)tgUI()},60e3);
-addEventListener("storage",e=>{if(e.key===SRK){try{const o=JSON.parse(e.newValue||"null");if(o){pref=prefFrom(o);if(!ui.ed)render()}}catch(x){}}if(e.key===SYK)meta=metaLoad();if(e.key===KEY){T=load();if(!ui.ed)render();syUI()}if(e.key===WBK){WB=wbLoad();if(!ui.ed)render()}if(e.key===WBSK){try{const o=JSON.parse(e.newValue||"null");if(o&&typeof o==="object")WBS={v:1,init:!!o.init,items:o.items&&typeof o.items==="object"?o.items:{},del:o.del&&typeof o.del==="object"?o.del:{}}}catch(x){}}if(e.key===OPK)syUI();if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!ui.ed){render();nfCheck()}if(tg.k){tgSync({auto:true,retry:true});calFetch();wbsQueue(2500)}syUI()}});
+addEventListener("storage",e=>{if(e.key===SRK){try{const o=JSON.parse(e.newValue||"null");if(o){pref=prefFrom(o);if(!ui.ed)render()}}catch(x){}}if(e.key===SYK)meta=metaLoad();if(e.key===KEY){T=load();if(!ui.ed)render();syUI()}if(e.key===WBK){WB=wbLoad();if(!ui.ed)render()}if(e.key===EPK){EP=bdLoad(EPK);if(!ui.ed)render()}if(e.key===CTK){CT=bdLoad(CTK);if(!ui.ed)render()}if(e.key===BTK){try{const v=JSON.parse(e.newValue||"null");if(BTABS.some(t=>t[0]===v)){BT=v;wbRender()}}catch(x){}}if(e.key===BDSK){try{const o=JSON.parse(e.newValue||"null");if(o&&typeof o==="object")BDS={v:1,init:!!o.init,items:o.items&&typeof o.items==="object"?o.items:{}}}catch(x){}}if(e.key===WBSK){try{const o=JSON.parse(e.newValue||"null");if(o&&typeof o==="object")WBS={v:1,init:!!o.init,items:o.items&&typeof o.items==="object"?o.items:{},del:o.del&&typeof o.del==="object"?o.del:{}}}catch(x){}}if(e.key===OPK)syUI();if(e.key===VK){ui.vw=loadView();if(!ui.ed)render()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!ui.ed){render();nfCheck()}if(tg.k){tgSync({auto:true,retry:true});calFetch();wbsQueue(2500);bdsQueue(2700)}syUI()}});
 setInterval(()=>{if(!ui.ed&&!document.hidden){render();nfCheck()}},60e3);
-setInterval(()=>{if(!document.hidden&&tg.k)tgSync({auto:true})},60e3);setInterval(()=>{if(!document.hidden&&tg.k)wbsSync()},60e3);setInterval(()=>{if(!document.hidden)syUI()},30e3);
+setInterval(()=>{if(!document.hidden&&tg.k)tgSync({auto:true})},60e3);setInterval(()=>{if(!document.hidden&&tg.k)wbsSync()},60e3);setInterval(()=>{if(!document.hidden&&tg.k)bdsSync()},60e3);setInterval(()=>{if(!document.hidden)syUI()},30e3);
 setInterval(()=>{if(!document.hidden&&tg.k)calFetch()},15*60e3);
-calLoad();T=load();track();if(T.length)save();render();renderCal();nfUI();nfCheck();tgUI();syUI();if(tg.k){tgSync({auto:true,retry:true});calFetch();wbsQueue(3000)}if(tgFromLink){const p=$("#tkTg");if(p)p.open=true;toast("Telegram reminders on")}
+calLoad();T=load();track();if(T.length)save();render();renderCal();nfUI();nfCheck();tgUI();syUI();if(tg.k){tgSync({auto:true,retry:true});calFetch();wbsQueue(3000);bdsQueue(3200)}if(tgFromLink){const p=$("#tkTg");if(p)p.open=true;toast("Telegram reminders on")}
 return{render,add,get T(){return T}};
 })();
 
