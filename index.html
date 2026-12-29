@@ -4276,6 +4276,22 @@ async function bdsSync(){if(!tg.k||!crypto.subtle)return;if(navigator.onLine===f
    }
   }
   for(const sid of Object.keys(BDS.items)){const rid=await bdsRid(sid),v=recs.get(rid);if(v&&!push.some(p=>p.sid===sid))BDS.items[sid].sn=v.n}
+  /* Server text-merge can join two ciphertexts of one record ("a\n— from other device —\nb") when two devices edit it
+     concurrently. bdsDec already reads the newer part; rewrite the record as that single ciphertext so the store converges.
+     The joined text is sent as the merge base, so the server replaces it instead of joining again. */
+  try{
+   const fin=await tgPost({a:"dsync",k:tg.k,ns:"test",ops:[]});
+   if(fin&&fin.ok&&Array.isArray(fin.tasks)){
+    const cops=[];
+    for(const r of fin.tasks){if(!r||!bdsIsRec(r.id)||typeof r.n!=="string"||!r.n.includes(WBS_SEP))continue;
+     const o=await bdsDec(r.id,r.n);if(!o||!o._ct||o._ct.includes(WBS_SEP))continue;
+     const m=BDS.items[o.s];if(m&&m.p!=null)continue;/* a local change is still waiting: clean up on a later sync */
+     const at=Math.max(NOW(),+((r.ua&&r.ua.n)||0)+1,(+o.u||0)+1);
+     cops.push({opId:uid()+uid(),kind:"upd",id:r.id,at,f:{n:o._ct},ts:{n:at},b:{n:r.n}})}
+    if(cops.length){const cr=await tgPost({a:"dsync",k:tg.k,ns:"test",ops:cops});
+     if(cr&&cr.ok&&Array.isArray(cr.tasks))for(const sid of Object.keys(BDS.items)){const rid=await bdsRid(sid),r=cr.tasks.find(t=>t&&t.id===rid);if(r){BDS.items[sid].sn=r.n;BDS.items[sid].sh=await wbsHash(r.n)}}}
+   }
+  }catch(e){}
   if(!BDS.init)BDS.init=true;
   bdsSave();bdsErr="";
  }catch(e){bdsErr="net"}
