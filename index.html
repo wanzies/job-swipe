@@ -461,6 +461,14 @@ body.sf-cine[data-tab=stormfront] #hd,body.sf-cine[data-tab=stormfront] #tabbar{
 .wb-pn{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0 2px}
 .wb-pn[hidden]{display:none}
 .wb-pn:focus{outline:none}
+.wb-tabs .wb-pn.wb-oc{background:none;box-shadow:none;border:0;padding:0 2px}
+.wb-tabs .wb-pn.wb-oc::before{content:none}
+.wb-tabs .wb-hd{gap:6px}
+@media (min-width:361px){
+ .wb-tabs .wb-td .wb-hd h2{white-space:nowrap;letter-spacing:.02em;font-size:12.5px}
+ .wb-tabs .wb-td .wb-hd{flex-wrap:wrap}
+ .wb-tabs .wb-day,.wb-tabs .wb-n{white-space:nowrap}
+}
 .bd-epir .wb-hd h2{color:#1d4ed8}.bd-court .wb-hd h2{color:#6d28d9}
 .bd-lock{margin-left:auto;font-size:11px;font-weight:700;color:#5f6472;display:flex;align-items:center;gap:3px;white-space:nowrap}
 .bd-lock svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2}
