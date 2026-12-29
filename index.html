@@ -1322,7 +1322,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 @media (min-width:900px){.mz-lead{display:grid;grid-template-columns:1.15fr 1fr;column-gap:20px;align-content:start}.mz-lead>*:not(.mz-img){grid-column:2}.mz-lead .mz-img{grid-column:1;grid-row:1/span 8;margin:-16px 0 -16px -14px;aspect-ratio:auto;min-height:320px}.mz-lead .mz-meta{margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.mz-load,#now .pt .st.brd{animation:none}}
 </style>
-<link href="faith2.css?v=57" rel="stylesheet"></head>
+<link href="faith2.css?v=57" rel="stylesheet"><link href="diary.css?v=61" rel="stylesheet"></head>
 <body data-tab="now">
 <!--
   MODERN DASHBOARD · calm warm redo (14 Dec 2026): 4 screens Faith, Doa, Tasks, Gym. Older screens below are hidden, not deleted. Was: per-tab themes (Now = airport departures board, World = 80s city-pop magazine, Redline = endless chase-cam street race, Flights = live flights in 3D) · 9 screens (Now, Tasks, Faith, Career, World, Redline, Garage, Flights, Gym), swipe sideways or use the tabs.
@@ -1482,6 +1482,8 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
 <section class="screen-off" id="flights" aria-label="Flights" hidden></section>
 <!-- ============ GYM (workouts; data in localStorage only, rendered by GYM while this tab is open) ============ -->
 <section class="screen" id="gym" aria-label="Gym"></section>
+<!-- ============ DIARY (ring-binder daily diary + Ideas visual roadmap; data in dash-diary-v1 & dash-ideas-v1, rendered by diary.js) ============ -->
+<section class="screen" id="diary" aria-label="Diary"><div id="diaryRoot"></div></section>
 <!-- ============ STORMFRONT (storm-city screensaver: stormfront.js; 2D storm layers + the Harbour Standoff (kaiju + mech) on its own WebGL layer during strike event 0 only; WebGL is freed when the tab closes) ============ -->
 <section class="screen-off" id="stormfront" aria-label="Stormfront" hidden></section>
 </main>
@@ -1492,6 +1494,7 @@ body[data-tab=race] #tabbar::after{background:linear-gradient(to left,rgba(8,8,1
  <button role="tab" data-i="1" aria-selected="false" aria-label="Doa: prayers for the anxious heart"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13"/></svg>Doa</button>
  <button role="tab" data-i="2" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg>Tasks</button>
  <button role="tab" data-i="3" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Gym</button>
+ <button role="tab" data-i="4" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM9 4.5v15M3.5 8.5h2M3.5 12h2M3.5 15.5h2"/></svg>Diary</button>
 </nav>
 </div>
 
@@ -1537,7 +1540,7 @@ const safeUrl=u=>/^https?:\/\//i.test(u||"")?esc(u):"#";
    Caches (not progress, safe to evict): ptCache, jobswipe-mag-v1, dash-cal-cache-v1
 */
 const QPOS_KEY="qpos",QPOS_OLD=["quran","quranPos","lastRead","quran-progress","qProgress"],QSEED_KEY="quran-seed-2-256-v1",QSEED_POS={page:42,ref:"2:256"};
-const USER_KEYS=["qpos","quran-seed-2-256-v1","dhikr","dash-tasks-v1","dash-tasks-view-v1","dash-tasks-notify-v1","dash-tasks-notified-v1","rest","jobswipe-todo","jobswipe-gym-v1","jobswipe-frigate-v1","sheetUrl","pendLog","dash-faith-v1","dash-doa-v1","dash-whiteboard-v1","dash-epir-v1","dash-court-v1"];
+const USER_KEYS=["qpos","quran-seed-2-256-v1","dhikr","dash-tasks-v1","dash-tasks-view-v1","dash-tasks-notify-v1","dash-tasks-notified-v1","rest","jobswipe-todo","jobswipe-gym-v1","jobswipe-frigate-v1","sheetUrl","pendLog","dash-faith-v1","dash-doa-v1","dash-whiteboard-v1","dash-epir-v1","dash-court-v1","dash-diary-v1","dash-ideas-v1"];
 function LS(k,v){if(v===undefined){try{const s=localStorage.getItem(k);return s==null?null:JSON.parse(s)}catch(e){return null}}try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return v}
 function qAskPersist(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
 function qValid(raw){if(raw==null)return null;if(typeof raw==="string"){const m=raw.trim().match(/^(\d+)\s*[:：]\s*(\d+)$/);if(!m)return null;raw={ref:m[1]+":"+m[2]}}if(typeof raw!=="object")return null;
@@ -1727,7 +1730,7 @@ function bind(){
  addEventListener("storage",e=>{if(e.key===SK){try{st=Object.assign({},DEF,JSON.parse(e.newValue||"null")||{})}catch(x){}ui()}if(e.key===TGK)ui()});
  setInterval(()=>{if(!document.hidden)ui()},60e3);
  ui();kick()}
-return{bind,upload,build,restoreObj,restoreFile,setPass,checkPass,devKey,decryptEnv,unseal,master,collect,state:()=>st,ui,_ub:ub};
+return{bind,upload,build,restoreObj,restoreFile,setPass,checkPass,devKey,decryptEnv,unseal,master,collect,state:()=>st,ui,_ub:ub,url:URL_};
 })();
 function bakMsg(t){const el=document.getElementById("bakMsg");if(el)el.textContent=t||""}
 qAskPersist();qApplySeed();BAK.bind();
@@ -1760,7 +1763,7 @@ const THEMEC={now:"#050506",world:"#1a0833",race:"#06060f",garage:"#03050b",flig
 function setTheme(id){document.body.dataset.tab=id;const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",THEMEC[id]||"#0b0c10")}
 function setCur(i){if(i===cur&&inited.has(i))return;cur=i;const id=SCR[i].id;TABS.forEach((t,k)=>t.setAttribute("aria-selected",k===i?"true":"false"));$("hdT").textContent=NAMES[i];setTheme(id);
  history.replaceState(null,"","#"+id);/* Redline, Garage, Flights, Stormfront, Now, Career and World are off the nav (14 Dec 2026); their code stays but never activates, so their scripts never load */
- GYM.active(id==="gym");if(typeof FAITH2!=="undefined")FAITH2.active(id);initScreen(i);revealTab(i)}
+ GYM.active(id==="gym");if(typeof FAITH2!=="undefined")FAITH2.active(id);if(typeof DIARY!=="undefined")DIARY.active(id==="diary");initScreen(i);revealTab(i)}
 TABS.forEach(t=>t.onclick=()=>go(+t.dataset.i));
 /* Tab swipe helper: overflow-x:clip on .screen stops 2D list panning. A clearly horizontal swipe still drives #pager. Do not set touch-action:pan-y on .screen — that blocks tab swipes. */
 (function(){let st=null;const MIN=14,LOCK=1.15;
@@ -1778,7 +1781,7 @@ tabsEl.addEventListener("scroll",updateTabFades,{passive:true});
 addEventListener("resize",()=>{pager.scrollTo({left:cur*pager.clientWidth});revealTab(cur)});
 updateTabFades();
 addEventListener("keydown",e=>{if(document.querySelector(".shm.on,.cbt.on"))return;if(document.querySelector(".ov.on")){if(e.key==="Escape"){if($("qr").classList.contains("on"))qStop();else jClose()}return}
- if(e.target.closest&&e.target.closest("input,textarea,select"))return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1)});
+ if(e.target.closest&&e.target.closest("input,textarea,select"))return;if(typeof DIARY!=="undefined"&&DIARY.key(e))return;if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1)});
 function lazyFrames(root){root.querySelectorAll("iframe[data-src]").forEach(f=>{f.src=f.dataset.src;f.removeAttribute("data-src")})}
 function initScreen(i){if(i!==cur)return;lazyFrames(SCR[i]);if(inited.has(i))return;inited.add(i);
  if(SCR[i].id==="career")loadJobs()}
@@ -4327,11 +4330,12 @@ return{render,add,get T(){return T}};
 
 
 /* ================= START ================= */
-(function(){/* hash name -> screen id. Old hashes (#now, #race, #flights, #stormfront, ...) fall back to Faith */const alias={faith:"faith",fastS:"faith",quranS:"faith",dhikrS:"faith",verseS:"faith",namesS:"faith",scholarS:"faith",watchS:"faith",notes:"faith",journal:"faith",feelings:"faith",reminders:"faith",doa:"doa",dua:"doa",doas:"doa",duas:"doa",prayers:"doa",booklet:"doa",tasks:"tasks",tasksS:"tasks",taskS:"tasks",task:"tasks",tasklist:"tasks",todo:"tasks",todoS:"tasks",gym:"gym",gymS:"gym",workout:"gym",fitness:"gym",ippt:"gym"},sid=alias[location.hash.slice(1)]||"faith",i=Math.max(0,SCR.findIndex(x=>x.id===sid));
+(function(){/* hash name -> screen id. Old hashes (#now, #race, #flights, #stormfront, ...) fall back to Faith */const alias={faith:"faith",fastS:"faith",quranS:"faith",dhikrS:"faith",verseS:"faith",namesS:"faith",scholarS:"faith",watchS:"faith",notes:"faith",journal:"faith",feelings:"faith",reminders:"faith",doa:"doa",dua:"doa",doas:"doa",duas:"doa",prayers:"doa",booklet:"doa",tasks:"tasks",tasksS:"tasks",taskS:"tasks",task:"tasks",tasklist:"tasks",todo:"tasks",todoS:"tasks",gym:"gym",gymS:"gym",workout:"gym",fitness:"gym",ippt:"gym",diary:"diary",ideas:"diary",binder:"diary"},sid=alias[location.hash.slice(1)]||"faith",i=Math.max(0,SCR.findIndex(x=>x.id===sid));
  cur=-1;requestAnimationFrame(()=>{go(i,true);requestAnimationFrame(()=>revealTab(i))})})();
 tick();setInterval(tick,1000);
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 <script src="doa-data.js?v=53"></script>
 <script src="faith2.js?v=57"></script>
+<script src="diary.js?v=61"></script>
 </body></html>
