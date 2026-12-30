@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-31",
+  "hijri": "21 Rejab 1448",
+  "fast": {
+    "type": "Thursday sunnah fast",
+    "date": "2026-12-31",
+    "why": "Today, Thursday 31 Dec (21 Rejab), is a sunnah fast: deeds are presented to Allah on Mondays and Thursdays, and the Prophet ﷺ loved his deeds to be presented while fasting. Next is Monday 4 Jan. Isra' Mi'raj (27 Rejab) is about 6 Jan 2027; follow MUIS for the exact date.",
+    "src": "Jami' at-Tirmidhi 747",
+    "url": "https://sunnah.com/tirmidhi:747"
+  },
+  "blessing": "Your five daily prayers. Salah was not sent down through an angel like the rest of the law; it was given to the Prophet ﷺ directly, above the heavens, on the night of Mi'raj. Five times a day you get a private meeting with your Lord, with no appointment needed. Show shukr today: pray one salah slowly, as if it is your last, and after it say \"Allahumma a'inni 'ala dhikrika wa shukrika wa husni 'ibadatik.\"",
+  "verse": {
+    "ref": "An-Naml 27:40",
+    "text": "So when Solomon saw it placed before him, he exclaimed, “This is by the grace of my Lord to test me whether I am grateful or ungrateful. And whoever is grateful, it is only for their own good. But whoever is ungrateful, surely my Lord is Self-Sufficient, Most Generous.”",
+    "url": "https://quran.com/27/40"
+  },
+  "hadith": {
+    "ref": "Sahih Muslim 2963c",
+    "text": "Abu Huraira reported Allah's Messenger ﷺ as saying: \"Look at those who stand at a lower level than you but don't look at those who stand at a higher level than you, for that is better-suited that you do not disparage Allah's favors.\"",
+    "url": "https://sunnah.com/muslim:2963c"
+  },
+  "lesson": {
+    "title": "Seerah: Isra' Mi'raj and the gift of salah",
+    "text": "Isra' Mi'raj (27 Rejab, about 6 Jan) came after the Year of Sorrow, when the Prophet ﷺ had lost Khadijah and Abu Talib and been rejected at Ta'if. Allah took him by night from Masjid al-Haram to Masjid al-Aqsa (Al-Isra 17:1), then up through the heavens. There, salah was made obligatory: fifty prayers at first, reduced at Musa's urging until five remained, with Allah saying they are five in number and fifty in reward (Sahih al-Bukhari 349). The lesson for a tiring season: Allah's greatest gifts often come right after the hardest stretch, and the gift He chose was a daily way back to Him.",
+    "url": "https://sunnah.com/bukhari:349"
+  },
+  "quote": {
+    "by": "Mufti Menk",
+    "date": "27 Nov 2026",
+    "text": "Almighty. We pray for healing. Only You can heal us in a heartbeat. Forgive us for trying to fix our situations on our own when true help & healing is from You. Forgive us for forgetting how much we need You above all else. Aameen.",
+    "url": "https://x.com/muftimenk/status/2126233655664116090"
+  },
+  "name": {
+    "ar": "الكريم",
+    "tr": "Al-Karim",
+    "meaning": "The Most Generous, who gives without being asked and beyond what is deserved",
+    "text": "\"Surely my Lord is Self-Sufficient, Most Generous\" (An-Naml 27:40). Al-Karim gave you salah, health and family before you ever asked. Gratitude doesn't add to Him; it opens your eyes to what He already gave.",
+    "url": "https://quran.com/27/40"
+  },
+  "pm": {
+    "name": {
+      "ar": "الرزاق",
+      "tr": "Ar-Razzaq",
+      "meaning": "The Supreme Provider",
+      "text": "\"Indeed, it is Allah ˹alone˺ who is the Supreme Provider—Lord of all Power, Ever Mighty\" (Adh-Dhariyat 51:58). Your salary, your iftar tonight and every open door come from Him, not from any one job. Break your fast with that thought.",
+      "url": "https://quran.com/51/58"
+    },
+    "quote": {
+      "by": "Mufti Menk",
+      "date": "21 Nov 2026",
+      "text": "It can be hard for people to own up to their mistakes because they do not want to be seen negatively. In reality, it takes a strong person with integrity to admit a mistake. Those who are quick to realize, admit and apologize are more likely to gain respect.",
+      "url": "https://x.com/muftimenk/status/2124226368317845583"
+    }
+  },
+  "world": [
+    {
+      "src": "DOOMSDAY CLOCK",
+      "kind": "clock",
+      "big": "85 SEC",
+      "text": "Bulletin of the Atomic Scientists set it at 85 seconds to midnight on 27 Jan 2026, the closest ever, citing nuclear risk, AI and great-power rivalry.",
+      "url": "https://thebulletin.org/doomsday-clock/2026-statement/"
+    },
+    {
+      "src": "METACULUS FORECAST",
+      "kind": "bar",
+      "pct": 22,
+      "big": "22%",
+      "text": "Forecasters' chance of a 'World War Three' before 2050 (10M+ deaths, major powers involved).",
+      "url": "https://www.metaculus.com/questions/2534/"
+    },
+    {
+      "src": "PREDICTIVE HISTORY · PROF JIANG",
+      "kind": "globe",
+      "vid": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "text": "Prof Jiang's latest lectures on geopolitics and where great-power conflict is heading.",
+      "url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    {
+      "src": "APP DEVELOPER'S GAME THEORY MODEL",
+      "kind": "game",
+      "level": 2,
+      "big": "LOW–MODERATE",
+      "text": "Nuclear deterrence makes all-out war a losing move for every major power, so the stable outcome (flashing) is 'compete, don't fight': trade wars, arms races and proxy conflicts. The real danger is a misread in a crisis like Taiwan or Ukraine, which is why the clock and the forecast are rising. Meter: 2 of 5.",
+      "note": "My own illustrative model, not a forecast from a source."
+    }
+  ]
+}
