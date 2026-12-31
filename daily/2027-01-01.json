@@ -1,0 +1,87 @@
+{
+  "date": "2027-01-01",
+  "hijri": "22 Rejab 1448",
+  "fast": {
+    "type": "Monday sunnah fast",
+    "date": "2027-01-04",
+    "why": "Today is Jumu'ah, so don't fast Friday on its own. Next sunnah fast is Monday 4 Jan (25 Rejab): deeds are presented to Allah on Mondays and Thursdays. Isra' Mi'raj (27 Rejab) is about 6 Jan 2027; follow MUIS for the exact date. We are still in Rejab, one of the four sacred months.",
+    "src": "Jami' at-Tirmidhi 747",
+    "url": "https://sunnah.com/tirmidhi:747"
+  },
+  "blessing": "Time itself. Allah has let you see the start of a new year, with health and family still around you. The khutbah today warns that many are deceived by two blessings, free time and well-being. Show shukr today: give 15 unhurried minutes to someone at home with your phone away, and give a small sadaqah as a thank-you for another year of life.",
+  "verse": {
+    "ref": "Al-Baqarah 2:152",
+    "text": "Remember Me; I will remember you. And thank Me, and never be ungrateful.",
+    "url": "https://quran.com/2/152"
+  },
+  "hadith": {
+    "ref": "Sahih Muslim 2999",
+    "text": "Suhaib reported that Allah's Messenger (ﷺ) said: Strange are the ways of a believer for there is good in every affair of his and this is not the case with anyone else except in the case of a believer for if he has an occasion to feel delight, he thanks (God), thus there is a good for him in it, and if he gets into trouble and shows resignation (and endures it patiently), there is a good for him in it.",
+    "url": "https://sunnah.com/muslim:2999"
+  },
+  "lesson": {
+    "title": "Friday khutbah (MUIS): Al-'Asr, navigating time through three reminders",
+    "text": "Today's MUIS khutbah (1 Jan 2027 / 22 Rejab 1448) treats the new year as a time for muhasabah: \"O son of Adam, you are but a collection of days. With each passing day, a part of you passes away\" (attributed to Abu al-Darda' r.a.). In sacred Rejab, it warns that we can wrong ourselves by being deceived by two blessings, free time and well-being, as digital noise and daily demands wear on our mental health, family ties and worship. From Surah Al-'Asr it gives three guidelines: (1) nurture relationships and offer good counsel (at-tawasi); (2) foster an environment guided by truth (al-haq), especially amid misinformation and misleading AI content; (3) strengthen our spirituality through patience (as-sabr), staying steadfast on the path of goodness even when it is hard. Closing advice, quoting Ibn 'Ata'illah: \"Among the signs of success at the end is turning to Allah at the beginning.\" Begin every endeavour with Bismillah, pair your efforts with dua, do your best and entrust the outcome to Allah. Friday sunnah: ghusl, go early to Jumaat, read Surah Al-Kahf, send more selawat on the Prophet ﷺ, and make dua in the last hour before Maghrib.",
+    "url": "https://www.muis.gov.sg/resources/khutbah-and-religious-advice/khutbah/al-asr-navigating-time-through-three-reminders-/"
+  },
+  "quote": {
+    "by": "Mufti Menk",
+    "date": "29 Dec 2026",
+    "text": "When bad things and injustice befall you, don't cave in. Be patient. Nothing that happens in your life is random. The Almighty knows and sees everything. He is the best of Planners. He will surely take care of things.",
+    "url": "https://x.com/muftimenk/status/2137728392082366795"
+  },
+  "name": {
+    "ar": "الشكور",
+    "tr": "Ash-Shakur",
+    "meaning": "The Most Appreciative, who rewards small deeds with great reward",
+    "text": "Allah calls Himself All-Forgiving, Most Appreciative (Fatir 35:30). He notices the tired salah, the quiet patience at work and the small kindness at home, and multiplies them. When you thank Him, you meet the One who thanks His servants first.",
+    "url": "https://quran.com/35/30"
+  },
+  "pm": {
+    "name": {
+      "ar": "الحق",
+      "tr": "Al-Haqq",
+      "meaning": "The Truth, the Real, whose existence and promise never fail",
+      "text": "Allah alone is the Truth, and whatever else people call on is falsehood (Al-Hajj 22:62). Today's khutbah asked us to stand for al-haq amid noise and misleading content. End the day anchored to what is real: your Lord, your family, your deeds.",
+      "url": "https://quran.com/22/62"
+    },
+    "quote": {
+      "by": "Mufti Menk",
+      "date": "13 Dec 2026",
+      "text": "If you've been blessed with more, find ways to give it back to those who need it more. The Almighty did not bless you so you can sit on what you have. He showed you a favour so you could go ahead and create ease for others.",
+      "url": "https://x.com/muftimenk/status/2131943447825174979"
+    }
+  },
+  "world": [
+    {
+      "src": "DOOMSDAY CLOCK",
+      "kind": "clock",
+      "big": "85 SEC",
+      "text": "Bulletin of the Atomic Scientists set it at 85 seconds to midnight on 27 Jan 2026, the closest ever, citing nuclear risk, AI and great-power rivalry.",
+      "url": "https://thebulletin.org/doomsday-clock/2026-statement/"
+    },
+    {
+      "src": "METACULUS FORECAST",
+      "kind": "bar",
+      "pct": 22,
+      "big": "22%",
+      "text": "Forecasters' chance of a 'World War Three' before 2050 (10M+ deaths, major powers involved).",
+      "url": "https://www.metaculus.com/questions/2534/"
+    },
+    {
+      "src": "PREDICTIVE HISTORY · PROF JIANG",
+      "kind": "globe",
+      "vid": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "text": "Prof Jiang's latest lectures on geopolitics and where great-power conflict is heading.",
+      "url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    {
+      "src": "APP DEVELOPER'S GAME THEORY MODEL",
+      "kind": "game",
+      "level": 2,
+      "big": "LOW–MODERATE",
+      "text": "Nuclear deterrence makes all-out war a losing move for every major power, so the stable outcome (flashing) is 'compete, don't fight': trade wars, arms races and proxy conflicts. The real danger is a misread in a crisis like Taiwan or Ukraine, which is why the clock and the forecast are rising. Meter: 2 of 5.",
+      "note": "My own illustrative model, not a forecast from a source."
+    }
+  ]
+}
