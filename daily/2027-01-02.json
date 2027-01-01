@@ -1,0 +1,87 @@
+{
+  "date": "2027-01-02",
+  "hijri": "23 Rejab 1448",
+  "fast": {
+    "type": "Monday sunnah fast",
+    "date": "2027-01-04",
+    "why": "Next sunnah fast is Monday 4 Jan (25 Rejab): deeds are presented to Allah on Mondays and Thursdays. Isra' Mi'raj (27 Rejab) falls around Wed 6 Jan; follow MUIS for the exact date. We are still in Rejab, a sacred month, so good deeds weigh heavier.",
+    "src": "Jami' at-Tirmidhi 747",
+    "url": "https://sunnah.com/tirmidhi:747"
+  },
+  "blessing": "Waking up safe, healthy and fed. The Prophet ﷺ said that whoever has these three has been given the whole world, yet on a busy Saturday we hardly notice them. Show shukr today: as you eat your first meal, say Alhamdulillah slowly and mean it, then buy or share a meal with someone who doesn't have one.",
+  "verse": {
+    "ref": "Luqman 31:12",
+    "text": "And We had certainly given Luqmān wisdom [and said], \"Be grateful to Allāh.\" And whoever is grateful is grateful for [the benefit of] himself. And whoever denies [His favor] - then indeed, Allāh is Free of need and Praiseworthy.",
+    "url": "https://quran.com/31/12"
+  },
+  "hadith": {
+    "ref": "Jami' at-Tirmidhi 2346",
+    "text": "\"The Messenger of Allah (s.a.w) said: \"Whoever among you wakes up in the morning secured in his dwelling, healthy in his body, having his food for the day, then it is as if the world has been gathered for him.\"",
+    "url": "https://sunnah.com/tirmidhi:2346"
+  },
+  "lesson": {
+    "title": "Names of Allah: Al-Wahhab, the Bestower",
+    "text": "Al-Wahhab is the One who gives freely, without being asked and without expecting anything back. Every gift you have, your iman, your wife, your family, your health, your job and even your next breath, came from Him before you ever earned it. The believers' dua in Ali 'Imran 3:8 calls on this Name: \"Rabbana la tuzigh qulubana ba'da idh hadaitana wa hab lana min ladunka rahmah, innaka antal-Wahhab\" (Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower). Prophet Sulayman also asked using this Name (Sad 38:35). When you feel stuck or short of something, ask Al-Wahhab directly, because He gives beyond what we deserve.",
+    "url": "https://quran.com/3/8"
+  },
+  "quote": {
+    "by": "Mufti Menk",
+    "date": "9 Nov 2026",
+    "text": "Say this prayer. \"Almighty. Grant me contentment. Don’t let my mind believe that everyone seems to have a better life than I do. Teach me to be grateful for all that You have given me and all that You took away. Aameen.\"",
+    "url": "https://x.com/muftimenk/status/2119597685514633279"
+  },
+  "name": {
+    "ar": "الوهاب",
+    "tr": "Al-Wahhab",
+    "meaning": "The Bestower, who gives freely and abundantly without being asked",
+    "text": "Nothing you hold today was owed to you; Al-Wahhab gave it (Ali 'Imran 3:8). Recite the dua \"Rabbana la tuzigh qulubana...\" after a salah today and ask Him for mercy and steady hearts.",
+    "url": "https://quran.com/3/8"
+  },
+  "pm": {
+    "name": {
+      "ar": "الغني",
+      "tr": "Al-Ghani",
+      "meaning": "The Free of Need, the Self-Sufficient",
+      "text": "\"O mankind, you are those in need of Allah, while Allah is the Free of need, the Praiseworthy\" (Fatir 35:15). He gains nothing from our thanks and loses nothing from our forgetfulness; shukr is for our own good. Tonight, rest in the One who never runs out.",
+      "url": "https://quran.com/35/15"
+    },
+    "quote": {
+      "by": "Mufti Menk",
+      "date": "27 Nov 2026",
+      "text": "Be careful how you treat people. The Almighty is close to the broken-hearted & those who are crushed in spirit. Remember, if you can’t help, don’t hurt. That’s a general rule to live by.",
+      "url": "https://x.com/muftimenk/status/2126075611240177848"
+    }
+  },
+  "world": [
+    {
+      "src": "DOOMSDAY CLOCK",
+      "kind": "clock",
+      "big": "85 SEC",
+      "text": "Bulletin of the Atomic Scientists set it at 85 seconds to midnight on 27 Jan 2026, the closest ever, citing nuclear risk, AI and great-power rivalry.",
+      "url": "https://thebulletin.org/doomsday-clock/2026-statement/"
+    },
+    {
+      "src": "METACULUS FORECAST",
+      "kind": "bar",
+      "pct": 22,
+      "big": "22%",
+      "text": "Forecasters' chance of a 'World War Three' before 2050 (10M+ deaths, major powers involved).",
+      "url": "https://www.metaculus.com/questions/2534/"
+    },
+    {
+      "src": "PREDICTIVE HISTORY · PROF JIANG",
+      "kind": "globe",
+      "vid": "UC11aHtNnc5bEPLI4jf6mnYg",
+      "text": "Prof Jiang's latest lectures on geopolitics and where great-power conflict is heading.",
+      "url": "https://www.youtube.com/@PredictiveHistory"
+    },
+    {
+      "src": "APP DEVELOPER'S GAME THEORY MODEL",
+      "kind": "game",
+      "level": 2,
+      "big": "LOW–MODERATE",
+      "text": "Nuclear deterrence makes all-out war a losing move for every major power, so the stable outcome (flashing) is 'compete, don't fight': trade wars, arms races and proxy conflicts. The real danger is a misread in a crisis like Taiwan or Ukraine, which is why the clock and the forecast are rising. Meter: 2 of 5.",
+      "note": "My own illustrative model, not a forecast from a source."
+    }
+  ]
+}
